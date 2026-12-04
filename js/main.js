@@ -85,10 +85,52 @@
   } else $$('.aparece').forEach(el => el.classList.add('visto'));
 
   const carril = $('.carril');
+  // Cada clic avanza una tarjeta desde donde iba a parar el anterior: así varios clics
+  // seguidos se suman en vez de cortar el desplazamiento suave a medio camino
+  let destino = null, soltarDestino = 0;
   $$('[data-mover]').forEach(b => b.addEventListener('click', () => {
     const paso = carril.firstElementChild.offsetWidth + 16;
-    carril.scrollBy({ left: paso * Number(b.dataset.mover), behavior: quieto ? 'auto' : 'smooth' });
+    const maximo = carril.scrollWidth - carril.clientWidth;
+    const base = Math.min(destino ?? carril.scrollLeft, maximo);
+    destino = Math.max(0, Math.min(maximo, (Math.round(base / paso) + Number(b.dataset.mover)) * paso));
+    carril.scrollTo({ left: destino, behavior: quieto ? 'auto' : 'smooth' });
+    clearTimeout(soltarDestino);
+    soltarDestino = setTimeout(() => { destino = null; }, 900);
   }));
+
+  // Carril de «Cómo trabajo»: barra de progreso (solo transform), flechas que se apagan
+  // en los extremos, gráficos parados fuera de pantalla y, en pantallas táctiles,
+  // el icono de cada tarjeta se anima al quedar a la vista (no hay «hover»).
+  const barra = $('.progreso i');
+  if (carril && barra) {
+    const [atras, alante] = $$('[data-mover]');
+    let fraccion = 1, maximo = 0, pendienteB = false;
+    const pintarB = () => {
+      pendienteB = false;
+      const p = maximo > 0 ? Math.min(1, Math.max(0, carril.scrollLeft / maximo)) : 0;
+      barra.style.transform = `translateX(${(p * (1 / fraccion - 1) * 100).toFixed(2)}%)`;
+      const ini = p < 0.01, fin = p > 0.99;
+      if (atras && atras.disabled !== ini) atras.disabled = ini;
+      if (alante && alante.disabled !== fin) alante.disabled = fin;
+    };
+    new ResizeObserver(() => {
+      maximo = carril.scrollWidth - carril.clientWidth;
+      fraccion = Math.min(1, carril.clientWidth / carril.scrollWidth);
+      barra.style.width = `${(fraccion * 100).toFixed(2)}%`;
+      pintarB();
+    }).observe(carril);
+    carril.addEventListener('scroll', () => {
+      if (!pendienteB) { pendienteB = true; requestAnimationFrame(pintarB); }
+    }, { passive: true });
+  }
+  if (carril && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => carril.classList.toggle('anda', e.isIntersecting && !quieto)).observe(carril);
+    if (matchMedia('(hover: none)').matches) {
+      const enVista = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('en-vista', e.isIntersecting)),
+        { root: carril, threshold: 0.7 });
+      $$('.carta', carril).forEach(c => enVista.observe(c));
+    }
+  }
 
   // Comparador antes / después: la web de antes va encima dentro de una máscara;
   // máscara y contenido se desplazan en sentidos opuestos (solo transform, sin repintar)

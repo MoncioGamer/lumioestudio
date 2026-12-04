@@ -102,17 +102,67 @@ h3{font-size:22px}
 .proceso{background:radial-gradient(60% 40% at 20% 80%,#e9ddd2 0,transparent 70%),radial-gradient(50% 45% at 85% 20%,#dedbd8 0,transparent 70%),var(--suave)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:60px}
 .dos .entradilla{margin-bottom:30px}
-.carril{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none}
+.etiqueta.niebla{gap:8px;padding:8px 48px 8px 18px}
+.etiqueta.niebla::before{position:absolute;inset:0;right:-40px;z-index:0;width:auto;height:auto;border-radius:9999px;background:linear-gradient(90deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,.08) 45%,rgba(0,0,0,0) 100%);filter:blur(6px);pointer-events:none}
+.etiqueta.niebla::after{content:none}
+.etiqueta.niebla>span{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;color:#111}
+.etiqueta.niebla>span::before{content:"";width:5px;height:5px;border-radius:50%;background:#111;flex:none}
+.proceso .dos .boton{gap:8px}
+.proceso .dos .boton .texto,.proceso .dos .boton .flecha,.proceso .dos .boton .flecha svg{transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s ease,color .3s ease}
+.proceso .dos .boton:is(:hover,:focus-visible) .texto{transform:translateX(3px)}
+.proceso .dos .boton:is(:hover,:focus-visible) .flecha{transform:translateX(-3px);background:var(--naranja);color:var(--tinta)}
+.proceso .dos .boton:is(:hover,:focus-visible) .flecha svg{transform:translate(2px,-2px)}
+.carril{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margen);scrollbar-width:none;list-style:none;padding:12px var(--margen) 44px;margin:-12px calc(var(--margen) * -1) -44px}
 .carril::-webkit-scrollbar{display:none}
-.carta{flex:0 0 min(300px,82%);scroll-snap-align:start;background:#0b0b0b;color:#fff;border-radius:22px;padding:28px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
-.carta.destacada{background:var(--naranja);color:var(--tinta)}
+.carta{--grano:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.04'/%3E%3C/svg%3E");position:relative;flex:0 0 min(300px,82%);scroll-snap-align:start;color:#fff;border-radius:22px;padding:28px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  background:var(--grano),radial-gradient(140% 90% at 0 0,rgba(255,255,255,.1),rgba(255,255,255,0) 55%),#0b0b0b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.carta.destacada{background:var(--grano),radial-gradient(140% 90% at 0 0,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),var(--naranja);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);color:var(--tinta)}
+.carta::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 24px 44px -20px rgba(0,0,0,.5);opacity:0;transition:opacity .45s ease;pointer-events:none}
+@media (hover:hover){.carta:hover{transform:translateY(-4px)}.carta:hover::after{opacity:1}}
 .carta p{font-size:15px;opacity:.85}
 .carta.destacada p{opacity:1}
-.carta small{font-size:13px;font-weight:600;display:block;margin-bottom:6px}
-.puntos{width:160px;margin:auto;fill:none;stroke:currentColor}
-.mandos{display:flex;gap:10px;margin-top:28px}
-.mandos button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--tinta);box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.mandos button svg{width:18px;height:18px}
+.carta-cabeza{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.carta small{font-size:12px;font-weight:600;letter-spacing:.01em;line-height:1;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.1)}
+.carta.destacada small{background:rgba(0,0,0,.08)}
+.indice{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:12px;letter-spacing:.08em;opacity:.5}
+.grafico{width:160px;aspect-ratio:1;margin:auto;flex:none;fill:none;stroke:currentColor;opacity:.85;transition:opacity .4s ease}
+:is(.carta:hover,.anda .en-vista) .grafico{opacity:1}
+.radar{position:relative}
+.radar>*,.radar svg{position:absolute;inset:0;width:100%;height:100%}
+.radar svg{fill:none;stroke:currentColor}
+.radar .orbita{animation:radar-gira 60s linear infinite paused}
+.radar .orbita.inversa{animation-duration:42s;animation-direction:reverse}
+.radar .orbita>svg{animation:radar-gira 8s linear infinite paused}
+.radar .orbita.inversa>svg{animation-duration:6s;animation-direction:reverse}
+.radar .nucleo{animation:radar-respira 3.6s ease-in-out infinite paused}
+.anda .radar :is(.orbita,.nucleo),.anda .carta:hover .radar .orbita>svg{animation-play-state:running}
+@keyframes radar-gira{to{rotate:360deg}}
+@keyframes radar-respira{50%{scale:1.45;opacity:.55}}
+.icono{stroke-width:1.5}
+.icono .traza{stroke-dasharray:1}
+.icono :is(.nodo,.pulso,.onda,.vigia){transform-box:fill-box;transform-origin:center}
+.icono .nodo,.icono .foto rect{fill:#0b0b0b}
+.icono .celda{opacity:.18}
+:is(.carta:hover,.anda .en-vista) .icono .traza{animation:trazar 1s cubic-bezier(.6,0,.2,1) calc(var(--i,0) * 90ms) both}
+:is(.carta:hover,.anda .en-vista) .icono .nodo{animation:nodo-aparece .6s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0) * 90ms + .25s) both}
+:is(.carta:hover,.anda .en-vista) .icono .pulso{animation:latido 1.8s ease-in-out infinite}
+:is(.carta:hover,.anda .en-vista) .icono .celda{animation:celda .6s ease .55s both}
+:is(.carta:hover,.anda .en-vista) .icono .foto{animation:foto-cae .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 160ms) both}
+:is(.carta:hover,.anda .en-vista) .icono .onda{animation:onda 2.4s ease-out calc(var(--i,0) * 400ms) infinite both}
+:is(.carta:hover,.anda .en-vista) .icono .vigia{animation:radar-gira 9s linear infinite}
+@keyframes trazar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nodo-aparece{from{scale:.3;opacity:0}}
+@keyframes latido{50%{scale:1.35}}
+@keyframes celda{from{opacity:0}}
+@keyframes foto-cae{from{translate:0 -16px;opacity:0}}
+@keyframes onda{0%{scale:.55;opacity:0}35%{opacity:1}100%{scale:1.12;opacity:0}}
+.mandos{display:flex;align-items:center;gap:10px;margin-top:30px}
+.progreso{flex:1;height:2px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden;margin-right:14px}
+.progreso i{display:block;height:100%;width:30%;border-radius:inherit;background:var(--naranja);will-change:transform}
+.mandos button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.16);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--tinta);transition:background-color .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
+.mandos button:not(:disabled):hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.mandos button:disabled{opacity:.35;cursor:default}
+.mandos button svg{width:16px;height:16px}
 .comparar{background:#1b1815;color:#fff;overflow-x:clip}
 .comparar .etiqueta::after{background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.13) 42%,rgba(255,255,255,.06) 72%,rgba(255,255,255,0))}
 .comparar .entradilla{color:#e9e4de}
@@ -320,8 +370,10 @@ mark{background:#ffe08a;padding:0 4px}
   .dos{gap:20px;margin-bottom:32px}
   .dos .entradilla{margin-bottom:22px}
   .carta{flex-basis:80%;min-height:300px;padding:24px}
-  .puntos{width:110px}
-  .mandos{display:none}
+  .grafico{width:110px}
+  .mandos{margin-top:22px}
+  .mandos button{display:none}
+  .progreso{margin-right:0}
   .titulo-fila{margin-bottom:24px}
   .planes{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px var(--margen) 10px;scroll-padding:0 var(--margen);scrollbar-width:none}
   .js .planes .aparece{translate:none}
@@ -348,6 +400,7 @@ mark{background:#ffe08a;padding:0 4px}
   html{scroll-behavior:auto}
   *{transition:none!important}
   .js .aparece{opacity:1;translate:0 0}
+  .grafico,.grafico *{animation:none!important}
 }
 .precarga-capa{display:none}
 html.precarga{overflow:hidden}
@@ -432,7 +485,7 @@ html.precarga .precarga-capa{
 <section class="seccion proceso" id="proceso">
   <div class="dos">
     <div>
-      <p class="etiqueta">Cómo trabajo</p>
+      <p class="etiqueta niebla"><span>Cómo trabajo</span></p>
       <h2>Del análisis a los clientes</h2>
     </div>
     <div>
@@ -441,9 +494,10 @@ html.precarga .precarga-capa{
     </div>
   </div>
   <ul class="carril" tabindex="0" aria-label="Pasos del trabajo">
-    <li class="carta destacada"><div><small>Gratis · 48 horas</small><h3>Análisis de tu negocio</h3></div><svg class="puntos" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><circle cx="60" cy="60" r="39" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg><p>Una hoja con lo que ve un cliente cuando te busca y tres arreglos concretos.</p></li><li class="carta"><div><small>Paso 1</small><h3>Hablamos 20 minutos</h3></div><svg class="puntos" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/><circle cx="60" cy="60" r="39" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 8"/><circle cx="60" cy="60" r="26" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 10"/></svg><p>Qué vendes, a quién y qué clientes quieres que te lleguen.</p></li><li class="carta"><div><small>Paso 2</small><h3>Boceto antes de pagar el total</h3></div><svg class="puntos" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/><circle cx="60" cy="60" r="39" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 9"/><circle cx="60" cy="60" r="26" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 11"/><circle cx="60" cy="60" r="13" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 13"/></svg><p>Ves la portada de tu web y la corriges. Se empieza con el 50 % de señal.</p></li><li class="carta"><div><small>Paso 3</small><h3>Me mandas fotos y datos</h3></div><svg class="puntos" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 5"/><circle cx="60" cy="60" r="39" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg><p>Por WhatsApp, tal como los tengas. Los textos los escribo yo.</p></li><li class="carta"><div><small>Paso 4</small><h3>Publicación</h3></div><svg class="puntos" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/><circle cx="60" cy="60" r="39" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 8"/><circle cx="60" cy="60" r="26" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 10"/></svg><p>Tu web en internet, tu ficha de Google al día y el contacto probado.</p></li><li class="carta"><div><small>Después</small><h3>Cuidado</h3></div><svg class="puntos" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 7"/><circle cx="60" cy="60" r="39" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 9"/><circle cx="60" cy="60" r="26" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 11"/><circle cx="60" cy="60" r="13" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 13"/></svg><p>Cambios pequeños, copias y alguien que contesta. Sin permanencia.</p></li>
+    <li class="carta destacada"><div><div class="carta-cabeza"><small>Gratis · 48 horas</small><span class="indice">00</span></div><h3>Análisis de tu negocio</h3></div><div class="grafico radar" aria-hidden="true"><svg viewBox="0 0 120 120" class="fijo-radar"><path d="M60 8v18M60 94v18M8 60h18M94 60h18" stroke-width="1.5" opacity=".45"/><circle cx="60" cy="60" r="20" stroke-width="1.5" opacity=".7"/></svg><span class="orbita"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><path d="M60 6a54 54 0 0 1 46.8 27" stroke-width="2.4" stroke-linecap="round"/><circle cx="106.8" cy="33" r="3.2" fill="currentColor" stroke="none"/></svg></span><span class="orbita inversa"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" stroke-width="1.5" stroke-dasharray="10 6"/><path d="M22 60a38 38 0 0 1 11.1-26.9" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nucleo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="5" fill="currentColor" stroke="none"/></svg></span></div><p>Una hoja con lo que ve un cliente cuando te busca y tres arreglos concretos.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 1</small><span class="indice">01</span></div><h3>Hablamos 20 minutos</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><path class="traza" pathLength="1" style="--i:0" d="M60 60L28 38"/><path class="traza" pathLength="1" style="--i:1" d="M60 60L86 26"/><path class="traza" pathLength="1" style="--i:2" d="M60 60L94 80"/><path class="traza" pathLength="1" style="--i:3" d="M60 60L38 92"/><path class="traza" pathLength="1" style="--i:4" d="M28 38L86 26"/><path class="traza" pathLength="1" style="--i:5" d="M94 80L38 92"/><circle class="nodo" style="--i:0" cx="28" cy="38" r="4.5"/><circle class="nodo" style="--i:1" cx="86" cy="26" r="4.5"/><circle class="nodo" style="--i:2" cx="94" cy="80" r="4.5"/><circle class="nodo" style="--i:3" cx="38" cy="92" r="4.5"/><circle class="pulso" cx="60" cy="60" r="6" fill="currentColor"/></svg><p>Qué vendes, a quién y qué clientes quieres que te lleguen.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 2</small><span class="indice">02</span></div><h3>Boceto antes de pagar el total</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><rect class="celda" x="46.7" y="20" width="26.6" height="26.7" fill="currentColor" stroke="none"/><path class="traza" pathLength="1" style="--i:0" d="M26 20h68a6 6 0 0 1 6 6v68a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"/><path class="traza" pathLength="1" style="--i:1" d="M46.7 20v80"/><path class="traza" pathLength="1" style="--i:2" d="M73.3 20v80"/><path class="traza" pathLength="1" style="--i:3" d="M20 46.7h80"/><path class="traza" pathLength="1" style="--i:4" d="M20 73.3h80"/></svg><p>Ves la portada de tu web y la corriges. Se empieza con el 50 % de señal.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 3</small><span class="indice">03</span></div><h3>Me mandas fotos y datos</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 74v20a4 4 0 0 0 4 4h76a4 4 0 0 0 4-4V74M18 74h22l6 8h28l6-8h22"/><g class="foto" style="--i:0"><rect x="30" y="22" width="40" height="32" rx="4" transform="rotate(-8 50 38)"/></g><g class="foto" style="--i:1"><g transform="rotate(6 68 46)"><rect x="48" y="30" width="40" height="32" rx="4"/><path d="M52 58l11-11 8 8 6-5 9 8"/><circle cx="78" cy="40" r="3"/></g></g></svg><p>Por WhatsApp, tal como los tengas. Los textos los escribo yo.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 4</small><span class="indice">04</span></div><h3>Publicación</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><circle class="onda" style="--i:0" cx="60" cy="60" r="20" opacity="0.9"/><circle class="onda" style="--i:1" cx="60" cy="60" r="34" opacity="0.55"/><circle class="onda" style="--i:2" cx="60" cy="60" r="48" opacity="0.3"/><circle cx="60" cy="60" r="5" fill="currentColor"/></svg><p>Tu web en internet, tu ficha de Google al día y el contacto probado.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Después</small><span class="indice">05</span></div><h3>Cuidado</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><circle class="vigia" cx="60" cy="60" r="44" stroke-dasharray="3 6" stroke-linecap="round"/><path class="traza" pathLength="1" style="--i:0" d="M42 61l12 12 26-28"/></svg><p>Cambios pequeños, copias y alguien que contesta. Sin permanencia.</p></li>
   </ul>
   <div class="mandos">
+    <div class="progreso" aria-hidden="true"><i></i></div>
     <button type="button" data-mover="-1" aria-label="Paso anterior"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 9H3m5-5L3 9l5 5"/></svg></button>
     <button type="button" data-mover="1" aria-label="Paso siguiente"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h12m-5-5 5 5-5 5"/></svg></button>
   </div>
@@ -589,6 +643,6 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/main.js?v=d1c4d0d8" defer></script>
+<script src="js/main.js?v=c9cd41d6" defer></script>
 </body>
 </html>
