@@ -431,7 +431,7 @@ mark{background:#ffe08a;padding:0 4px}
 
   /* Precios: se deslizan de lado, el principal primero */
   .titulo-fila{margin-bottom:24px}
-  .planes{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px 7.5vw 10px;scrollbar-width:none}
+  .planes{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px 7.5vw 10px;scrollbar-width:none}
   /* Dentro del carrusel las tarjetas solo se funden: si subieran, sobresaldrían y el carrusel dejaría de mover la página en vertical */
   .js .planes .aparece{translate:none}
   .planes::-webkit-scrollbar{display:none}
@@ -443,7 +443,8 @@ mark{background:#ffe08a;padding:0 4px}
   .plan .check{margin-top:0}
   .plan .boton .texto{min-height:44px;padding-block:0;font-size:14px}
   .plan .boton .flecha{width:44px;height:44px}
-  .plan-abajo{padding-bottom:0}
+  .plan-abajo{padding-bottom:28px}
+  .plan.principal .plan-abajo{padding-bottom:0}
   .plan .micro{margin-top:10px}
   .plan.principal{order:-1}
   .planes-progreso{display:block;max-width:180px;margin:18px auto 0}
