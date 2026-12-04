@@ -169,7 +169,8 @@
       // Letras: emergen desde la línea de la barra, escalonadas 0,03 s
       letras.forEach((l, i) => {
         const p = ease.expo(tramo(t, 1.55 + i * 0.03, 2.15 + i * 0.03));
-        l.style.transform = `translateY(${((1 - p) * 115).toFixed(1)}%)`;
+        const v = `translateY(${((1 - p) * 115).toFixed(1)}%)`;
+        if (l._v !== v) l.style.transform = l._v = v;   // quietas: no se toca nada
       });
 
       // Cortinilla: toda la pantalla sube y deja ver la web
@@ -206,14 +207,19 @@
     if (!loop) escuchas.forEach(e => addEventListener(e, saltar));
     addEventListener('resize', alCambiarTamano);
 
-    medir();
-    pintar();
-    requestAnimationFrame(fotograma);
+    // La primera medida espera a que la capa blanca ya esté en pantalla
+    requestAnimationFrame(() => { medir(); pintar(); requestAnimationFrame(fotograma); });
     // Espera a la tipografía (máximo medio segundo) para medir el logo con la letra buena
-    Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 500))])
-      .then(() => { medir(); listo = true; });
+    // y a que la página acabe de cargar (máximo 1,5 s) más dos fotogramas: así el primer
+    // maquetado completo de la web pasa con la pantalla aún en blanco, no en mitad del baile
+    const cargada = document.readyState === 'complete' ? null : new Promise(r => addEventListener('load', r, { once: true }));
+    const fotogramas = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+    Promise.all([
+      Promise.race([document.fonts?.ready, new Promise(r => setTimeout(r, 500))]),
+      Promise.race([cargada, new Promise(r => setTimeout(r, 1500))])
+    ]).then(fotogramas).then(() => { medir(); listo = true; });
 
-    function ver(s) { pausado = s !== undefined; if (pausado) { t = s; pintar(); } }
+    function ver(s) { pausado = s !== undefined; if (pausado && M) { t = s; pintar(); } }
     return { saltar, ver, detener: terminar };
   }
 
@@ -225,7 +231,7 @@
   if (!capa) return;
   if (!raiz.classList.contains('precarga')) { capa.remove(); return; }
   clearTimeout(window.__precargaSeguro);
-  try { sessionStorage.setItem('lumio-precarga', '1'); } catch {}
+  try { localStorage.setItem('lumio-precarga', Date.now()); } catch {}
   window.LumioPrecarga.actual = LumioPrecarga(capa, {
     loop: /[?&]precarga=loop\b/.test(location.search),
     onComplete() {

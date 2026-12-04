@@ -11,33 +11,48 @@
   const movil = matchMedia('(max-width: 900px)');
   const atajo = $('.atajo');
   const pie = $('.pie');
+  const menu = $('.menu');
 
   const wa = $('[data-wa]');
   if (wa && whatsapp) { wa.href = `https://wa.me/${whatsapp}`; wa.hidden = false; }
 
-  // Primero se mide todo y después se cambian clases, una sola vez por fotograma:
-  // mezclar medidas y cambios obliga al navegador a recalcular la página en cada evento.
+  // Las posiciones se miden solo al cargar y al cambiar de tamaño; al hacer scroll
+  // solo se compara con números guardados y se tocan clases si algo cambia,
+  // así cada fotograma de scroll no obliga al navegador a recalcular la página.
+  let pieArriba = Infinity, centros = [], enCarrusel = false, anchoCarrusel = 0;
+  function medir() {
+    enCarrusel = movil.matches && !!carrusel;
+    const y = scrollY;
+    pieArriba = pie ? pie.getBoundingClientRect().top + y : Infinity;
+    // Escritorio: centro vertical de cada círculo en la página.
+    // Móvil: centro horizontal dentro del carrusel (con su scroll ya descontado).
+    anchoCarrusel = carrusel ? carrusel.clientWidth : 0;
+    const base = enCarrusel ? carrusel.getBoundingClientRect().left - carrusel.scrollLeft : 0;
+    centros = circulos.map(c => {
+      const r = c.getBoundingClientRect();
+      return enCarrusel ? r.left - base + r.width / 2 : r.top + y + r.height / 2;
+    });
+    alDesplazar();
+  }
+  let fija = null, visible = null, activo = -1;
   function actualizar() {
     pendiente = false;
     const y = scrollY, alto = innerHeight;
+    const centro = enCarrusel ? carrusel.scrollLeft + anchoCarrusel / 2 : y + alto / 2;
+    let mejor = -1, distancia = Infinity;
+    centros.forEach((c, i) => { const d = Math.abs(c - centro); if (d < distancia) { distancia = d; mejor = i; } });
+    const f = y > 60;
     // Aparece tras la portada y se esconde al llegar al pie
-    const antesDelPie = !pie || pie.getBoundingClientRect().top > alto - 20;
-    // El círculo más cercano al centro queda activo: en escritorio el centro vertical
-    // de la pantalla; en móvil, el centro del carrusel que se desliza de lado
-    const enCarrusel = movil.matches && carrusel;
-    const centro = enCarrusel ? (() => { const r = carrusel.getBoundingClientRect(); return r.left + r.width / 2; })() : alto / 2;
-    let mejor, distancia = Infinity;
-    for (const c of circulos) {
-      const r = c.getBoundingClientRect();
-      const d = Math.abs(enCarrusel ? r.left + r.width / 2 - centro : r.top + r.height / 2 - centro);
-      if (d < distancia) { distancia = d; mejor = c; }
+    const v = y > alto * 0.6 && pieArriba - y > alto - 20 && !menu?.classList.contains('abierto');
+    if (f !== fija) cabecera?.classList.toggle('fija', fija = f);
+    if (v !== visible) atajo?.classList.toggle('visible', visible = v);
+    if (mejor !== activo) {
+      circulos[activo]?.classList.remove('activo');
+      puntosCarrusel[activo]?.classList.remove('activo');
+      circulos[mejor]?.classList.add('activo');
+      puntosCarrusel[mejor]?.classList.add('activo');
+      activo = mejor;
     }
-    const menuAbierto = $('.menu.abierto');
-    cabecera?.classList.toggle('fija', y > 60);
-    atajo?.classList.toggle('visible', y > alto * 0.6 && antesDelPie && !menuAbierto);
-    circulos.forEach(c => c.classList.toggle('activo', c === mejor));
-    const indice = circulos.indexOf(mejor);
-    puntosCarrusel.forEach((p, i) => p.classList.toggle('activo', i === indice));
   }
   let pendiente = false;
   function alDesplazar() {
@@ -45,12 +60,14 @@
   }
   addEventListener('scroll', alDesplazar, { passive: true });
   carrusel?.addEventListener('scroll', alDesplazar, { passive: true });
-  movil.addEventListener?.('change', alDesplazar);
-  actualizar();
+  movil.addEventListener?.('change', medir);
+  // La primera medida la hace el propio ResizeObserver (llega con la página ya maquetada):
+  // medir al cargar el script obligaría a maquetar todo de golpe en mitad de la precarga
+  new ResizeObserver(medir).observe(document.body);
+  if (carrusel) new ResizeObserver(medir).observe(carrusel);
 
   const boton = $('.abrir-menu');
-  const menu = $('.menu');
-  const cerrar = () => { menu.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); };
+  const cerrar = () => { menu.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); alDesplazar(); };
   if (boton && menu) {
     boton.addEventListener('click', () => {
       boton.setAttribute('aria-expanded', menu.classList.toggle('abierto'));
@@ -73,19 +90,22 @@
     carril.scrollBy({ left: paso * Number(b.dataset.mover), behavior: quieto ? 'auto' : 'smooth' });
   }));
 
-  // Comparador antes / después: la web de antes va encima y se recorta con clip-path,
-  // así las dos miden lo mismo y el texto nunca se recoloca al arrastrar.
+  // Comparador antes / después: la web de antes va encima dentro de una máscara;
+  // máscara y contenido se desplazan en sentidos opuestos (solo transform, sin repintar)
+  // y las dos webs miden lo mismo, así el texto nunca se recoloca al arrastrar.
   const comparador = $('.comparador');
   if (comparador) {
+    const mascara = $('.antes-mascara', comparador);
     const antes = $('.vista.antes', comparador);
     const divisor = $('.divisor', comparador);
     const rango = $('.comparador-rango', comparador);
     const impacto = $('.impacto');
-    let pct = 50, ancho = comparador.clientWidth, pendienteC = false, pista = null;
+    let pct = 50, ancho = 0, pendienteC = false, pista = null, caja = null;
 
     const pintarC = () => {
       pendienteC = false;
-      antes.style.clipPath = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`;
+      mascara.style.transform = `translateX(${(pct - 100).toFixed(2)}%)`;
+      antes.style.transform = `translateX(${(100 - pct).toFixed(2)}%)`;
       divisor.style.transform = `translateX(${(pct / 100 * ancho).toFixed(1)}px)`;
       // Las métricas cambian al cruzar la mitad (en el empate gana «después»)
       const estado = pct > 50 ? 'antes' : 'despues';
@@ -93,14 +113,12 @@
     };
     const poner = v => {
       pct = Math.min(100, Math.max(0, v));
-      rango.value = Math.round(pct);
       if (!pendienteC) { pendienteC = true; requestAnimationFrame(pintarC); }
     };
-    const desde = e => {
-      const r = comparador.getBoundingClientRect();
-      poner(((e.clientX - r.left) / r.width) * 100);
-    };
-    const pararPista = () => { if (pista) { cancelAnimationFrame(pista); pista = null; } };
+    // El recuadro se mide al pulsar, no en cada movimiento
+    const desde = e => poner(((e.clientX - caja.left) / caja.width) * 100);
+    const fijarValor = () => { rango.value = Math.round(pct); };
+    const pararPista = () => { if (pista) { cancelAnimationFrame(pista); pista = null; fijarValor(); } };
 
     // Ratón: mueve al pulsar. Dedo: espera a ver si el gesto es horizontal
     // (si es vertical, el navegador hace scroll y cancela), y un toque sin mover salta ahí.
@@ -108,6 +126,7 @@
     comparador.addEventListener('pointerdown', e => {
       pararPista();
       arrastre = { id: e.pointerId, tactil: e.pointerType !== 'mouse', movido: false };
+      caja = comparador.getBoundingClientRect();
       try { comparador.setPointerCapture(e.pointerId); } catch {}
       comparador.classList.add('arrastrando');
       if (!arrastre.tactil) desde(e);
@@ -122,6 +141,7 @@
       if (e.type === 'pointerup' && arrastre.tactil && !arrastre.movido) desde(e);
       arrastre = null;
       comparador.classList.remove('arrastrando');
+      fijarValor();
     };
     comparador.addEventListener('pointerup', soltar);
     comparador.addEventListener('pointercancel', soltar);
@@ -129,8 +149,14 @@
     rango.addEventListener('input', () => { pararPista(); poner(+rango.value); });
     rango.addEventListener('focus', pararPista);
 
-    new ResizeObserver(() => { ancho = comparador.clientWidth; pintarC(); }).observe(comparador);
-    pintarC();
+    new ResizeObserver(([e]) => { ancho = e.contentRect.width; pintarC(); }).observe(comparador);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        comparador.classList.toggle('cerca', e.isIntersecting);
+        // Sin capas no se anima: si la invitación sigue en marcha, se corta y vuelve al centro
+        if (!e.isIntersecting && pista) { pararPista(); poner(50); fijarValor(); }
+      }, { rootMargin: '300px 0px' }).observe(comparador);
+    } else comparador.classList.add('cerca');
 
     // Invitación: al aparecer en pantalla se mueve solo una vez (50 → 68 → 32 → 50)
     if (!quieto && 'IntersectionObserver' in window) {
@@ -143,7 +169,7 @@
           const [de, a, dur] = tramos[i];
           const u = Math.min(1, (ahora - t0) / dur);
           poner(de + (a - de) * suave(u));
-          if (u >= 1) { i++; t0 = ahora; if (i === tramos.length) { pista = null; return; } }
+          if (u >= 1) { i++; t0 = ahora; if (i === tramos.length) { pista = null; fijarValor(); return; } }
           pista = requestAnimationFrame(paso);
         };
         pista = requestAnimationFrame(paso);
