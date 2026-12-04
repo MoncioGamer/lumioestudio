@@ -103,7 +103,7 @@ h3{font-size:22px}
 .proceso{background:radial-gradient(60% 40% at 20% 80%,#e9ddd2 0,transparent 70%),radial-gradient(50% 45% at 85% 20%,#dedbd8 0,transparent 70%),var(--suave)}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:60px}
 .dos .entradilla{margin-bottom:30px}
-.carril{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none}
+.carril{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none}
 .carril::-webkit-scrollbar{display:none}
 .carta{flex:0 0 min(300px,82%);scroll-snap-align:start;background:#0b0b0b;color:#fff;border-radius:22px;padding:28px;min-height:400px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .carta.destacada{background:var(--naranja);color:var(--tinta)}
@@ -338,7 +338,7 @@ mark{background:#ffe08a;padding:0 4px}
   .fijo h2{margin-bottom:14px}
   .fijo .entradilla{margin-bottom:24px}
   /* Servicios en móvil: carrusel de círculos que se desliza; el del centro se enciende */
-  .circulos{flex-direction:row;align-items:center;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:34px calc(50vw - min(33vw,140px));overscroll-behavior-x:contain}
+  .circulos{flex-direction:row;align-items:center;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:34px calc(50vw - min(33vw,140px));overscroll-behavior-x:contain}
   .circulos::-webkit-scrollbar{display:none}
   .circulos li,.circulos li:nth-child(even){flex:0 0 min(66vw,280px);width:auto;margin:0;translate:none;scroll-snap-align:center;background:#fff;box-shadow:0 0 44px rgba(0,0,0,.08);padding:26px;scale:.9;transition:scale .35s ease}
   .circulos li{isolation:isolate}
@@ -367,7 +367,9 @@ mark{background:#ffe08a;padding:0 4px}
 
   /* Precios: se deslizan de lado, el principal primero */
   .titulo-fila{margin-bottom:24px}
-  .planes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px var(--margen) 10px;scroll-padding:0 var(--margen);scrollbar-width:none}
+  .planes{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px var(--margen) 10px;scroll-padding:0 var(--margen);scrollbar-width:none}
+  /* Dentro del carrusel las tarjetas solo se funden: si subieran, sobresaldrían y el carrusel dejaría de mover la página en vertical */
+  .js .planes .aparece{translate:none}
   .planes::-webkit-scrollbar{display:none}
   .plan{flex:0 0 86%;scroll-snap-align:start;padding:24px;gap:14px}
   .plan.principal{order:-1}
