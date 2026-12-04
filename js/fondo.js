@@ -1,74 +1,130 @@
-// Fondo de la portada: estrella cinética de 12 ramas alrededor de un centro vacío.
-// Cada rama tiene un carril ancho y muy tenue (siempre a la vista) por el que una bola
-// naranja va y viene dejando una estela detrás que se estrecha y se desvanece. Al darse
-// la vuelta, la estela vieja se apaga mientras nace la nueva. Las bolas van desfasadas,
-// así que unas suben mientras otras bajan; la figura gira muy despacio y se desplaza un
-// poco con el ratón. Se pinta en un <canvas> con requestAnimationFrame y se detiene fuera
-// de pantalla, con la pestaña oculta y con «reducir movimiento».
+// Fondo de la portada: anillo orgánico de gotas líquidas (metaballs) naranja #F95722.
+// Ocho gotas ovaladas de tamaños distintos se mecen despacio a lo largo de una
+// circunferencia; cuando dos vecinas se acercan se unen con un puente líquido y al
+// alejarse vuelven a separarse. El anillo gira casi imperceptiblemente y las gotas
+// cercanas al ratón se acercan un poco a él, con inercia.
+// Se pinta con WebGL: un único rectángulo cuyo sombreador suma el campo de las 8 gotas
+// y recorta con borde nítido y suavizado (sin halo). Es trabajo de la tarjeta gráfica,
+// casi nada en el hilo principal. Se detiene fuera de pantalla y con «reducir movimiento».
 (() => {
   const caja = document.querySelector('.fondo-optico');
   if (!caja) return;
   const portada = caja.parentElement;
-  const lienzo = document.createElement('canvas');
-  const ctx = lienzo.getContext('2d');
-  if (!ctx) { caja.remove(); return; }
-  lienzo.className = 'estrella';
-
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raton = matchMedia('(hover: hover) and (pointer: fine)');
-  const RAYOS = 12;
-  const DESFASE = Math.PI * 5 / 6;   // desfase entre vecinos: unos van, otros vuelven
-  const ONDA = 6000;                 // ms que tarda cada bola en ir y volver
-  const ESTELA = 0.3;                // duración de la estela, en fracción de ONDA
-  const GIRO = 52000;                // ms por vuelta completa de la figura
-  const PARALAJE = 12;               // px máximos de desplazamiento con el ratón
-  const HOLGURA = PARALAJE + 8;      // aire alrededor dentro del canvas
+  const GOTAS = 8;
+  const GIRO = 72000;              // ms por vuelta completa del anillo
+  const ATRAE = 14;                // px máximos que el ratón acerca una gota
+  const HOLGURA = ATRAE + 10;      // aire alrededor dentro del canvas
+  const AIRE = 36;                 // distancia mínima al texto
+  const ALCANCE = 1.75;            // alcance del campo de cada gota, en radios
+  const UMBRAL = (1 - 1 / (ALCANCE * ALCANCE)) ** 3;   // así una gota sola mide su radio
   const VUELTA = Math.PI * 2;
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
+  // Cada gota con su tamaño, amplitud y ritmo propios (fijos, para que siempre se vea igual)
+  const TAM = [1.06, 0.74, 0.97, 0.66, 1.1, 0.86, 0.72, 0.96];
+  const gotas = TAM.map((tam, i) => ({
+    tam,
+    base: (i / GOTAS) * VUELTA + 0.12 * Math.sin(i * 2.3),
+    amp: 0.15 + 0.05 * ((i * 5) % 3),                  // vaivén por la circunferencia (rad)
+    ritmo: VUELTA / (9000 + ((i * 7) % 5) * 1400),     // de 9 a 14,6 s por vaivén
+    fase: i * 1.9,
+    ox: 0, oy: 0, tx: 0, ty: 0,                        // desplazamiento por el ratón
+  }));
+
   // ---------- Tamaño y sitio (solo al cargar y al cambiar de tamaño) ----------
-  // Centro (x, y) y diámetro d de la estrella, en coordenadas de la portada
+  // Rectángulos de cada línea del texto de la portada (en coordenadas de la portada)
+  function textos(conBoton) {
+    const base = portada.getBoundingClientRect(), lineas = [];
+    const sel = conBoton ? '.logotipo, h1, .portada-pie p, .boton' : '.logotipo, h1, .portada-pie p';
+    for (const el of portada.querySelectorAll(sel)) {
+      const rango = document.createRange();
+      rango.selectNodeContents(el);
+      for (const r of rango.getClientRects())
+        lineas.push({ left: r.left - base.left, right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top });
+    }
+    return lineas;
+  }
+  // Centro (x, y) y diámetro d del anillo, en coordenadas de la portada
   function colocar(w, h) {
     if (innerWidth <= 900) {
-      // Móvil: 85vw, abajo a la derecha y más tenue (la opacidad la pone el CSS)
-      const d = innerWidth * 0.85;
-      return { x: w - 0.06 * d, y: h - 0.42 * d, d };
+      // Móvil: 80vw abajo a la derecha. Baja lo justo para no tapar el texto; el botón
+      // es opaco, así que puede quedar detrás de él.
+      const d = innerWidth * 0.8, r = d / 2 + AIRE / 2, x = w - 0.06 * d;
+      let y = h - 0.3 * d;
+      for (const l of textos(false)) {
+        const dx = Math.max(l.left - x, 0, x - l.right);
+        if (dx < r && l.bottom > y - r) y = Math.max(y, l.bottom + Math.sqrt(r * r - dx * dx));
+      }
+      return { x, y: Math.min(y, h + 0.12 * d), d };
     }
-    // Escritorio: unos 80vh de diámetro, centrada en vertical y asomando por la
-    // derecha (right: -12vw). Con poco ancho se encoge para no pisar el titular.
-    let d = clamp(innerHeight * 0.8, 380, 900);
-    const y = h / 2, lineas = textos();
-    for (let intento = 0; intento < 8; intento++, d *= 0.92) {
-      // Si alguna línea de texto queda a menos de AIRE del borde, se empuja a la derecha
-      let x = w + 0.12 * innerWidth - d / 2;
+    // Escritorio: unos 75vh, centrado en vertical y asomando por la derecha (right: -10vw).
+    // Si alguna línea queda a menos de AIRE, se empuja a la derecha; si así se viera
+    // menos del 58 % del anillo, se encoge un poco y se prueba otra vez.
+    let d = clamp(innerHeight * 0.75, 380, 880);
+    const y = h / 2, lineas = textos(true);
+    for (let intento = 0; intento < 30; intento++, d *= 0.92) {
+      let x = w + 0.1 * innerWidth - d / 2;
       const r = d / 2 + AIRE;
       for (const l of lineas) {
         const dy = Math.max(l.top - y, 0, y - l.bottom);
         if (dy < r) x = Math.max(x, l.right + Math.sqrt(r * r - dy * dy));
       }
-      if (x <= w + 0.04 * d) return { x, y, d };   // más de media figura a la vista
+      if (x <= w - 0.08 * d || d * 0.92 < 380) return { x, y, d };
     }
-    return { x: w + 0.04 * d, y, d };
+    return { x: w - 0.08 * d, y, d };
   }
-  // Rectángulos de cada línea del texto de la portada (en coordenadas de la portada)
-  const AIRE = 36;
-  function textos() {
-    const base = portada.getBoundingClientRect(), lineas = [];
-    for (const el of portada.querySelectorAll('.logotipo, h1, .portada-pie p, .boton')) {
-      const rango = document.createRange();
-      rango.selectNodeContents(el);
-      for (const r of rango.getClientRects())
-        lineas.push({ right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top });
-    }
-    return lineas;
+
+  // ---------- WebGL ----------
+  const lienzo = document.createElement('canvas');
+  lienzo.className = 'gotas';
+  const gl = lienzo.getContext('webgl', { antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
+  if (!gl || !gl.getExtension('OES_standard_derivatives')) { caja.remove(); return; }
+
+  const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FRAG = `#extension GL_OES_standard_derivatives : enable
+precision highp float;
+uniform vec4 uG[${GOTAS}];   // centro (x, y) y radios (rx, ry) en px CSS, origen en el centro
+uniform vec2 uR[${GOTAS}];   // coseno y seno del giro propio de cada gota
+uniform vec2 uL;             // lado del canvas en px CSS y píxeles de pantalla por px CSS
+void main(){
+  vec2 p = vec2(gl_FragCoord.x / uL.y - uL.x * .5, uL.x * .5 - gl_FragCoord.y / uL.y);
+  float f = 0.;
+  for (int i = 0; i < ${GOTAS}; i++) {
+    vec2 q = p - uG[i].xy;
+    q = vec2(q.x * uR[i].x + q.y * uR[i].y, q.y * uR[i].x - q.x * uR[i].y) / (uG[i].zw * ${ALCANCE.toFixed(3)});
+    float w = max(0., 1. - dot(q, q));
+    f += w * w * w;
   }
+  float a = clamp((f - ${UMBRAL.toFixed(5)}) / max(fwidth(f), 1e-5) + .5, 0., 1.);
+  gl_FragColor = vec4(vec3(.976, .341, .133) * a, a);   // #F95722, borde suavizado 1 px
+}`;
+  function sombreador(tipo, src) {
+    const s = gl.createShader(tipo);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sombreador(gl.VERTEX_SHADER, VERT));
+  gl.attachShader(prog, sombreador(gl.FRAGMENT_SHADER, FRAG));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { caja.remove(); return; }
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uG = gl.getUniformLocation(prog, 'uG'), uR = gl.getUniformLocation(prog, 'uR'), uL = gl.getUniformLocation(prog, 'uL');
+  const datosG = new Float32Array(GOTAS * 4), datosR = new Float32Array(GOTAS * 2);
 
   let d = 0, lado = 0;
   function medir() {
     const { x, y, d: diametro } = colocar(portada.clientWidth, portada.clientHeight);
     d = diametro;
     lado = d + 2 * HOLGURA;
-    // Nitidez de pantalla (hasta x2) sin pasar de 2000 px de lienzo
     const pixeles = Math.round(lado * Math.min(2, devicePixelRatio || 1, 2000 / lado));
     if (lienzo.width !== pixeles) lienzo.width = lienzo.height = pixeles;
     lienzo.style.width = lienzo.style.height = `${lado.toFixed(1)}px`;
@@ -77,104 +133,51 @@
     pintar();
   }
 
-  // ---------- Dibujo ----------
-  // Cápsula cónica: círculo de radio a en (x1, y1) unido por tangentes al de radio b en (x2, y2)
-  function capsula(x1, y1, a, x2, y2, b) {
-    const dx = x2 - x1, dy = y2 - y1, dist = Math.hypot(dx, dy);
-    ctx.beginPath();
-    if (dist <= Math.abs(b - a) + 0.01) {
-      ctx.arc(dist ? x2 : x1, dist ? y2 : y1, Math.max(a, b), 0, VUELTA);
-    } else {
-      const eje = Math.atan2(dy, dx), g = Math.acos((b - a) / dist);
-      ctx.arc(x1, y1, a, eje + g, eje - g);
-      ctx.arc(x2, y2, b, eje - g, eje + g);
-    }
-    ctx.closePath();
-    ctx.fill();
-  }
+  // Ángulo de cada gota en el anillo en el instante t
+  const angulo = (g, giro) => g.base + giro + g.amp * Math.sin(g.ritmo * t + g.fase);
 
-  // Posición de la bola en su carril (-1 dentro, 1 fuera): casi a velocidad constante,
-  // frenando suave en los extremos (onda triangular redondeada)
-  const SUAVE = 0.96, NORMA = Math.asin(SUAVE);
-  const sitio = f => Math.asin(SUAVE * Math.sin(f)) / NORMA;
-
-  let t = ONDA * 0.12, ox = 0, oy = 0, objX = 0, objY = 0;
+  let t = 4000;
   function pintar() {
     if (!d) return;
-    const k = lienzo.width / lado;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
-    ctx.setTransform(k, 0, 0, k, (lado / 2 + ox) * k, (lado / 2 + oy) * k);
-
-    const R = d / 2;
-    const ancho = clamp(R * 0.095, 14, 30);        // ancho del carril
-    const bola = ancho * 0.36;                     // radio de la bola
-    const dentro = R * 0.38 + ancho / 2, fuera = R - ancho / 2;   // centro vacío
-    const medio = (dentro + fuera) / 2, largo = (fuera - dentro) / 2;
-    const giro = (t / GIRO) * VUELTA, fase = (t / ONDA) * VUELTA;
-    const cola = ESTELA * VUELTA;                  // duración de la estela, en fase
-    // La estela se estrecha y se apaga con la edad (0 = recién pasada, 1 = la más vieja)
-    const grosor = e => bola * (0.9 - 0.65 * e);
-    const tinta = e => `rgba(249,87,34,${(0.6 * (1 - e)).toFixed(3)})`;
-    ctx.lineCap = 'round';
-
-    for (let i = 0; i < RAYOS; i++) {
-      const ang = giro + (i / RAYOS) * VUELTA, ux = Math.cos(ang), uy = Math.sin(ang);
-      const punto = u => medio + largo * u;
-
-      // Carril: siempre entero, gris cálido muy suave
-      ctx.strokeStyle = 'rgba(200,180,170,0.14)';
-      ctx.lineWidth = ancho;
-      ctx.beginPath();
-      ctx.moveTo(ux * dentro, uy * dentro);
-      ctx.lineTo(ux * fuera, uy * fuera);
-      ctx.stroke();
-
-      // Trozo de estela entre dos posiciones del carril, con sus edades
-      const trozo = (u1, e1, u2, e2) => {
-        const r1 = punto(u1), r2 = punto(u2);
-        if (Math.abs(r2 - r1) < 0.5) return;
-        const g = ctx.createLinearGradient(ux * r1, uy * r1, ux * r2, uy * r2);
-        g.addColorStop(0, tinta(e1));
-        g.addColorStop(1, tinta(e2));
-        ctx.fillStyle = g;
-        capsula(ux * r1, uy * r1, grosor(e1), ux * r2, uy * r2, grosor(e2));
-      };
-
-      const f = fase - i * DESFASE, u = sitio(f), atras = sitio(f - cola);
-      // ¿Se dio la vuelta hace menos de lo que dura la estela? Entonces la estela va de la
-      // bola al extremo donde giró y desde ahí vuelve, ya vieja, hasta donde estaba antes.
-      const desde = (((f - Math.PI / 2) % Math.PI) + Math.PI) % Math.PI;
-      if (desde < cola) {
-        const extremo = Math.cos(f) >= 0 ? -1 : 1;   // de donde viene
-        const e = desde / cola;
-        trozo(extremo, e, atras, 1);
-        trozo(u, 0, extremo, e);
-      } else {
-        trozo(u, 0, atras, 1);
-      }
-
-      // Bola: naranja de marca con un núcleo más profundo para darle volumen
-      const r = punto(u), bx = ux * r, by = uy * r;
-      const luz = ctx.createRadialGradient(bx - bola * 0.3, by - bola * 0.3, 0, bx, by, bola);
-      luz.addColorStop(0, '#ff7a4a');
-      luz.addColorStop(0.55, '#f95722');
-      luz.addColorStop(1, '#d93d0b');
-      ctx.fillStyle = luz;
-      ctx.beginPath();
-      ctx.arc(bx, by, bola, 0, VUELTA);
-      ctx.fill();
-    }
+    // Radio del anillo y de las gotas: lo más exterior (gota grande, estirada y abultada
+    // al fundirse) queda dentro del diámetro d
+    const anillo = d / 3, radio = anillo * 0.33;
+    const giro = (t / GIRO) * VUELTA;
+    gotas.forEach((g, i) => {
+      const s = g.ritmo * t + g.fase;
+      const ang = angulo(g, giro);
+      const dist = anillo * (1 + 0.05 * Math.sin(0.7 * s + i));
+      const r = radio * g.tam * (1 + 0.06 * Math.sin(1.3 * s + 2 * i));
+      const estira = 0.12 * Math.sin(0.9 * s + i * 1.1);    // ovalada: rx y ry respiran
+      const rot = ang + 0.35 * Math.sin(0.6 * s + i);
+      datosG.set([Math.cos(ang) * dist + g.ox, Math.sin(ang) * dist + g.oy, r * (1 + estira), r * (1 - estira)], i * 4);
+      datosR.set([Math.cos(rot), Math.sin(rot)], i * 2);
+    });
+    gl.viewport(0, 0, lienzo.width, lienzo.height);
+    gl.uniform4fv(uG, datosG);
+    gl.uniform2fv(uR, datosR);
+    gl.uniform2f(uL, lado, lienzo.width / lado);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   // ---------- Animación ----------
-  let id = 0, previo = 0;
+  let id = 0, previo = 0, mx = 0, my = 0, hayRaton = false;
   function fotograma(ahora) {
     id = requestAnimationFrame(fotograma);
     t += Math.min(50, previo ? ahora - previo : 16);   // sin saltos al volver de una pausa
     previo = ahora;
-    ox += (objX - ox) * 0.06;
-    oy += (objY - oy) * 0.06;
+    // Las gotas cercanas al cursor se acercan un poco, con inercia
+    const anillo = d / 3, giro = (t / GIRO) * VUELTA, zona = d * 0.35;
+    for (const g of gotas) {
+      g.tx = g.ty = 0;
+      if (hayRaton) {
+        const ang = angulo(g, giro);
+        const dx = mx - Math.cos(ang) * anillo, dy = my - Math.sin(ang) * anillo, n = Math.hypot(dx, dy);
+        if (n > 1 && n < zona) { const f = ATRAE * (1 - n / zona) / n; g.tx = dx * f; g.ty = dy * f; }
+      }
+      g.ox += (g.tx - g.ox) * 0.05;
+      g.oy += (g.ty - g.oy) * 0.05;
+    }
     pintar();
   }
 
@@ -191,18 +194,21 @@
     setTimeout(destapar, 9500);   // por si la pantalla de carga no llegara a arrancar
   }
 
-  // Paralaje suave con el ratón (solo con puntero fino y si hay movimiento)
   if (!quieto) {
     portada.addEventListener('pointermove', e => {
       if (!raton.matches) return;
-      objX = (e.clientX / innerWidth - 0.5) * 2 * PARALAJE;
-      objY = (e.clientY / innerHeight - 0.5) * 2 * PARALAJE;
+      const r = lienzo.getBoundingClientRect();
+      mx = e.clientX - r.left - lado / 2;
+      my = e.clientY - r.top - lado / 2;
+      hayRaton = true;
     }, { passive: true });
-    portada.addEventListener('pointerleave', () => { objX = objY = 0; });
+    portada.addEventListener('pointerleave', () => { hayRaton = false; });
   }
+  lienzo.addEventListener('webglcontextlost', () => { cancelAnimationFrame(id); id = 0; caja.remove(); });
 
   medir();
   caja.prepend(lienzo);
+  requestAnimationFrame(() => lienzo.classList.add('lista'));   // aparece con un fundido
   new ResizeObserver(medir).observe(portada);
   document.fonts?.ready.then(medir);   // el titular cambia de ancho al llegar la fuente
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; andar(); }).observe(portada);
