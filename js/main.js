@@ -98,31 +98,33 @@
     soltarDestino = setTimeout(() => { destino = null; }, 900);
   }));
 
-  // Carril de «Cómo trabajo»: barra de progreso (solo transform), flechas que se apagan
-  // en los extremos, gráficos parados fuera de pantalla y, en pantallas táctiles,
-  // el icono de cada tarjeta se anima al quedar a la vista (no hay «hover»).
-  const barra = $('.progreso i');
-  if (carril && barra) {
-    const [atras, alante] = $$('[data-mover]');
+  // Barra de progreso de un carril (solo transform) y flechas que se apagan en los extremos
+  function progreso(pista, barra, atras, alante) {
+    if (!pista || !barra) return;
     let fraccion = 1, maximo = 0, pendienteB = false;
     const pintarB = () => {
       pendienteB = false;
-      const p = maximo > 0 ? Math.min(1, Math.max(0, carril.scrollLeft / maximo)) : 0;
+      const p = maximo > 0 ? Math.min(1, Math.max(0, pista.scrollLeft / maximo)) : 0;
       barra.style.transform = `translateX(${(p * (1 / fraccion - 1) * 100).toFixed(2)}%)`;
       const ini = p < 0.01, fin = p > 0.99;
       if (atras && atras.disabled !== ini) atras.disabled = ini;
       if (alante && alante.disabled !== fin) alante.disabled = fin;
     };
     new ResizeObserver(() => {
-      maximo = carril.scrollWidth - carril.clientWidth;
-      fraccion = Math.min(1, carril.clientWidth / carril.scrollWidth);
+      maximo = pista.scrollWidth - pista.clientWidth;
+      fraccion = Math.min(1, pista.clientWidth / pista.scrollWidth);
       barra.style.width = `${(fraccion * 100).toFixed(2)}%`;
       pintarB();
-    }).observe(carril);
-    carril.addEventListener('scroll', () => {
+    }).observe(pista);
+    pista.addEventListener('scroll', () => {
       if (!pendienteB) { pendienteB = true; requestAnimationFrame(pintarB); }
     }, { passive: true });
   }
+  progreso(carril, $('.mandos .progreso i'), ...$$('[data-mover]'));
+  progreso($('.planes'), $('.planes-progreso i'));
+
+  // «Cómo trabajo»: gráficos parados fuera de pantalla y, en pantallas táctiles,
+  // el icono de cada tarjeta se anima al quedar a la vista (no hay «hover»)
   if (carril && 'IntersectionObserver' in window) {
     new IntersectionObserver(([e]) => carril.classList.toggle('anda', e.isIntersecting && !quieto)).observe(carril);
     if (matchMedia('(hover: none)').matches) {
