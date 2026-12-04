@@ -1,13 +1,13 @@
-@font-face{font-family:'Quicksand';font-weight:300 700;font-display:swap;src:url(../fonts/quicksand.woff2) format('woff2')}
+@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(../fonts/space-grotesk.woff2) format('woff2')}
 
 /* Letras de reserva con las medidas de las buenas (mismo ancho y alto de línea):
-   mientras llega Quicksand, el texto ocupa lo mismo y nada salta */
-@font-face{font-family:'Quicksand Reserva';font-weight:300 499;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Roboto');size-adjust:103.5%;ascent-override:96.6%;descent-override:24.2%;line-gap-override:0%}
-@font-face{font-family:'Quicksand Reserva';font-weight:500 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Bold');size-adjust:101.2%;ascent-override:98.8%;descent-override:24.7%;line-gap-override:0%}
+   mientras llega Space Grotesk, el texto ocupa lo mismo y nada salta */
+@font-face{font-family:'Grotesk Reserva';font-weight:300 499;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('Roboto');size-adjust:108.4%;ascent-override:90.8%;descent-override:26.9%;line-gap-override:0%}
+@font-face{font-family:'Grotesk Reserva';font-weight:500 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('Roboto Bold');size-adjust:102.2%;ascent-override:96.3%;descent-override:28.6%;line-gap-override:0%}
 
 :root{
   --tinta:#111111; --gris:#5c5c5c; --papel:#fff; --suave:#f3f2f0; --naranja:#f95722;
-  --sans:'Quicksand','Quicksand Reserva',system-ui,sans-serif;
+  --sans:'Space Grotesk','Grotesk Reserva',system-ui,sans-serif;
   --margen:clamp(20px,6vw,112px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -15,7 +15,7 @@ html{scroll-behavior:smooth;color-scheme:light;-webkit-tap-highlight-color:trans
 body{font-family:var(--sans);color:var(--tinta);background:var(--papel);font-size:17px;line-height:1.55;overflow-x:clip}
 a{color:inherit}
 img,svg{display:block;max-width:100%}
-/* Palabras destacadas: contraste de grosor dentro de la misma Quicksand */
+/* Palabras destacadas: contraste de grosor dentro de la misma letra */
 em{font-style:normal;font-weight:700}
 h1 em,h2 em{font-weight:300}
 .portada h1 em{font-weight:700}
