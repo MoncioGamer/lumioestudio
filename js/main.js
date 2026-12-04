@@ -6,6 +6,9 @@
 
   const cabecera = $('.cabecera');
   const circulos = $$('.circulos li');
+  const carrusel = $('.circulos');
+  const puntosCarrusel = $$('.circulos-puntos i');
+  const movil = matchMedia('(max-width: 900px)');
   const atajo = $('.atajo');
   const pie = $('.pie');
 
@@ -19,23 +22,30 @@
     const y = scrollY, alto = innerHeight;
     // Aparece tras la portada y se esconde al llegar al pie
     const antesDelPie = !pie || pie.getBoundingClientRect().top > alto - 20;
-    // El círculo más cercano al centro de la pantalla queda activo
+    // El círculo más cercano al centro queda activo: en escritorio el centro vertical
+    // de la pantalla; en móvil, el centro del carrusel que se desliza de lado
+    const enCarrusel = movil.matches && carrusel;
+    const centro = enCarrusel ? (() => { const r = carrusel.getBoundingClientRect(); return r.left + r.width / 2; })() : alto / 2;
     let mejor, distancia = Infinity;
     for (const c of circulos) {
       const r = c.getBoundingClientRect();
-      const d = Math.abs(r.top + r.height / 2 - alto / 2);
+      const d = Math.abs(enCarrusel ? r.left + r.width / 2 - centro : r.top + r.height / 2 - centro);
       if (d < distancia) { distancia = d; mejor = c; }
     }
     const menuAbierto = $('.menu.abierto');
     cabecera?.classList.toggle('fija', y > 60);
     atajo?.classList.toggle('visible', y > alto * 0.6 && antesDelPie && !menuAbierto);
     circulos.forEach(c => c.classList.toggle('activo', c === mejor));
+    const indice = circulos.indexOf(mejor);
+    puntosCarrusel.forEach((p, i) => p.classList.toggle('activo', i === indice));
   }
   let pendiente = false;
   function alDesplazar() {
     if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); }
   }
   addEventListener('scroll', alDesplazar, { passive: true });
+  carrusel?.addEventListener('scroll', alDesplazar, { passive: true });
+  movil.addEventListener?.('change', alDesplazar);
   actualizar();
 
   const boton = $('.abrir-menu');
