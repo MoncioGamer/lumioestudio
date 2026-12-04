@@ -60,7 +60,7 @@ h3{font-size:22px}
 .fondo-optico canvas{position:absolute;opacity:0;transition:opacity .8s ease}
 .fondo-optico canvas.lista{opacity:1}
 .fondo-optico::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(rgba(255,255,255,0),#fff);will-change:transform}
-@media (max-width:900px){.fondo-optico canvas.lista{opacity:.85}.fondo-optico::after{height:7%}}
+@media (max-width:900px){.fondo-optico canvas{filter:blur(12px)}.fondo-optico canvas.lista{opacity:.6}.fondo-optico::after{height:7%}}
 .logotipo{font-size:clamp(34px,4vw,56px);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
 .logotipo i{font-style:normal;color:var(--naranja)}
 .portada h1{font-weight:400;font-size:clamp(40px,6vw,86px);max-width:11em;letter-spacing:-.025em}

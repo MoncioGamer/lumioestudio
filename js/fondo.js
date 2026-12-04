@@ -15,7 +15,8 @@
   const GOTAS = 8;
   const GIRO = 72000;              // ms por vuelta completa del anillo
   const ATRAE = 14;                // px máximos que el ratón acerca una gota
-  const HOLGURA = ATRAE + 10;      // aire alrededor dentro del canvas
+  // Aire alrededor dentro del canvas (en móvil más, para que el desenfoque no se corte)
+  const holgura = () => (innerWidth <= 900 ? 48 : ATRAE + 10);
   const AIRE = 36;                 // distancia mínima al texto
   const ALCANCE = 1.75;            // alcance del campo de cada gota, en radios
   const UMBRAL = (1 - 1 / (ALCANCE * ALCANCE)) ** 3;   // así una gota sola mide su radio
@@ -35,10 +36,9 @@
 
   // ---------- Tamaño y sitio (solo al cargar y al cambiar de tamaño) ----------
   // Rectángulos de cada línea del texto de la portada (en coordenadas de la portada)
-  function textos(conBoton) {
+  function textos() {
     const base = portada.getBoundingClientRect(), lineas = [];
-    const sel = conBoton ? '.logotipo, h1, .portada-pie p, .boton' : '.logotipo, h1, .portada-pie p';
-    for (const el of portada.querySelectorAll(sel)) {
+    for (const el of portada.querySelectorAll('.logotipo, h1, .portada-pie p, .boton')) {
       const rango = document.createRange();
       rango.selectNodeContents(el);
       for (const r of rango.getClientRects())
@@ -49,21 +49,16 @@
   // Centro (x, y) y diámetro d del anillo, en coordenadas de la portada
   function colocar(w, h) {
     if (innerWidth <= 900) {
-      // Móvil: 80vw abajo a la derecha. Baja lo justo para no tapar el texto; el botón
-      // es opaco, así que puede quedar detrás de él.
-      const d = innerWidth * 0.8, r = d / 2 + AIRE / 2, x = w - 0.06 * d;
-      let y = h - 0.3 * d;
-      for (const l of textos(false)) {
-        const dx = Math.max(l.left - x, 0, x - l.right);
-        if (dx < r && l.bottom > y - r) y = Math.max(y, l.bottom + Math.sqrt(r * r - dx * dx));
-      }
-      return { x, y: Math.min(y, h + 0.12 * d), d };
+      // Móvil: 80vw, centrado en vertical y asomando por la derecha. Va desenfocado y
+      // más tenue (lo pone el CSS), así que puede quedar detrás del texto.
+      const d = innerWidth * 0.8;
+      return { x: w - 0.1 * d, y: h / 2, d };
     }
     // Escritorio: unos 75vh, centrado en vertical y asomando por la derecha (right: -10vw).
     // Si alguna línea queda a menos de AIRE, se empuja a la derecha; si así se viera
     // menos del 58 % del anillo, se encoge un poco y se prueba otra vez.
     let d = clamp(innerHeight * 0.75, 380, 880);
-    const y = h / 2, lineas = textos(true);
+    const y = h / 2, lineas = textos();
     for (let intento = 0; intento < 30; intento++, d *= 0.92) {
       let x = w + 0.1 * innerWidth - d / 2;
       const r = d / 2 + AIRE;
@@ -124,7 +119,7 @@ void main(){
   function medir() {
     const { x, y, d: diametro } = colocar(portada.clientWidth, portada.clientHeight);
     d = diametro;
-    lado = d + 2 * HOLGURA;
+    lado = d + 2 * holgura();
     const pixeles = Math.round(lado * Math.min(2, devicePixelRatio || 1, 2000 / lado));
     if (lienzo.width !== pixeles) lienzo.width = lienzo.height = pixeles;
     lienzo.style.width = lienzo.style.height = `${lado.toFixed(1)}px`;
