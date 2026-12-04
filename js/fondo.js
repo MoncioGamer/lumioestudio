@@ -1,10 +1,11 @@
-// Fondo de la portada: estrella cinética de 12 rayos cónicos alrededor de un centro vacío.
-// Cada rayo es una cápsula que va de una punta fina y naranja intensa a una cola ancha que
-// se desvanece. Los rayos «voltean» en perspectiva: la punta se desliza del borde interior
-// al exterior y la estela cambia de sentido, con una onda desfasada que recorre los 12.
+// Fondo de la portada: estrella cinética de 12 rayos alrededor de un centro vacío.
+// Cada rayo tiene un carril ancho y muy tenue (siempre a la vista) y, dentro, un trazo
+// fino y sólido naranja con una estela que se ensancha hasta el ancho del carril y se
+// desvanece. Los rayos «voltean» en perspectiva: el trazo se desliza de un extremo al
+// otro y la estela cambia de sentido, con una onda desfasada que recorre los 12.
 // Además la figura entera gira muy despacio y se desplaza un poco con el ratón.
-// Se pinta en un <canvas> con requestAnimationFrame (unas 12 formas por fotograma) y se
-// detiene fuera de pantalla, con la pestaña oculta y con «reducir movimiento».
+// Se pinta en un <canvas> con requestAnimationFrame y se detiene fuera de pantalla,
+// con la pestaña oculta y con «reducir movimiento».
 (() => {
   const caja = document.querySelector('.fondo-optico');
   if (!caja) return;
@@ -17,7 +18,7 @@
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const raton = matchMedia('(hover: hover) and (pointer: fine)');
   const RAYOS = 12;
-  const DESFASE = Math.PI / 3;       // desfase entre rayos vecinos: dos ondas por vuelta
+  const DESFASE = Math.PI * 5 / 6;   // desfase entre vecinos: unos van, otros vuelven
   const ONDA = 7000;                 // ms que tarda cada rayo en ir y volver
   const GIRO = 52000;                // ms por vuelta completa de la figura
   const PARALAJE = 12;               // px máximos de desplazamiento con el ratón
@@ -101,35 +102,56 @@
     ctx.setTransform(k, 0, 0, k, (lado / 2 + ox) * k, (lado / 2 + oy) * k);
 
     const R = d / 2;
-    const a = clamp(d * 0.005, 2.6, 4);      // radio de la punta fina (6–8 px de grosor)
-    const b = clamp(d * 0.0165, 8, 14);      // radio de la cola ancha (22–28 px)
-    const dentro = R * 0.3 + b, fuera = R - b; // el centro queda vacío
+    const ancho = clamp(R * 0.095, 14, 30);       // ancho del carril y de la estela
+    const fino = clamp(ancho * 0.26, 4, 8);       // grosor del trazo sólido (6–8 px)
+    const dentro = R * 0.38 + ancho / 2, fuera = R - ancho / 2;   // centro vacío
     const medio = (dentro + fuera) / 2, largo = (fuera - dentro) / 2;
     const giro = (t / GIRO) * VUELTA, fase = (t / ONDA) * VUELTA;
+    ctx.lineCap = 'round';
 
     for (let i = 0; i < RAYOS; i++) {
       const ang = giro + (i / RAYOS) * VUELTA, ux = Math.cos(ang), uy = Math.sin(ang);
+
+      // Carril: siempre entero, gris cálido muy suave
+      ctx.strokeStyle = 'rgba(200,180,170,0.13)';
+      ctx.lineWidth = ancho;
+      ctx.beginPath();
+      ctx.moveTo(ux * dentro, uy * dentro);
+      ctx.lineTo(ux * fuera, uy * fuera);
+      ctx.stroke();
+
+      // Volteo en perspectiva: la punta va de un extremo al otro y la cola al contrario.
+      // La curva pasa rápido por el cruce para que el trazo no se quede en nada.
       const onda = Math.sin(fase - i * DESFASE);
-      // Volteo en perspectiva: la punta recorre el rayo de dentro a fuera y la cola va al
-      // lado contrario. La curva pasa rápido por el cruce para que nunca se quede en nada.
-      const s = Math.sign(onda) * Math.abs(onda) ** 0.6;
+      const s = Math.sign(onda) * Math.abs(onda) ** 0.7;
       const rp = medio + largo * s, rc = medio - largo * s;
       const px = ux * rp, py = uy * rp, cx = ux * rc, cy = uy * rc;
-      // Sentido punta → cola (si casi coinciden, el que tendrá la cola)
-      let vx = cx - px, vy = cy - py;
+      let vx = cx - px, vy = cy - py;              // sentido punta → cola
       const n = Math.hypot(vx, vy);
       if (n > 0.5) { vx /= n; vy /= n; } else { const sg = s >= 0 ? -1 : 1; vx = ux * sg; vy = uy * sg; }
-      const grad = ctx.createLinearGradient(px - vx * a, py - vy * a, cx + vx * b, cy + vy * b);
-      grad.addColorStop(0, '#d93d0b');
-      grad.addColorStop(0.1, '#f95722');
-      grad.addColorStop(0.48, 'rgba(249,87,34,0.28)');
-      grad.addColorStop(0.8, 'rgba(200,180,170,0.08)');
-      grad.addColorStop(1, 'rgba(249,87,34,0)');
-      ctx.fillStyle = grad;
-      ctx.globalAlpha = 0.84 + 0.16 * Math.abs(onda);   // un punto de volumen al girar
-      capsula(px, py, a, cx, cy, b);
+
+      // Estela: se ensancha desde la punta hasta el ancho del carril y se desvanece
+      const estela = ctx.createLinearGradient(px, py, cx + vx * ancho / 2, cy + vy * ancho / 2);
+      estela.addColorStop(0, 'rgba(249,87,34,0.62)');
+      estela.addColorStop(0.42, 'rgba(249,87,34,0.36)');
+      estela.addColorStop(0.78, 'rgba(200,180,170,0.1)');
+      estela.addColorStop(1, 'rgba(249,87,34,0)');
+      ctx.fillStyle = estela;
+      capsula(px, py, fino / 2, cx, cy, ancho / 2);
+
+      // Trazo sólido: ocupa la primera mitad, del núcleo profundo al naranja de marca
+      const ex = px + (cx - px) * 0.5, ey = py + (cy - py) * 0.5;
+      const nucleo = ctx.createLinearGradient(px - vx * fino, py - vy * fino, ex + vx * fino, ey + vy * fino);
+      nucleo.addColorStop(0, '#d93d0b');
+      nucleo.addColorStop(0.7, '#f95722');
+      nucleo.addColorStop(1, 'rgba(249,87,34,0.55)');
+      ctx.strokeStyle = nucleo;
+      ctx.lineWidth = fino;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
     }
-    ctx.globalAlpha = 1;
   }
 
   // ---------- Animación ----------
