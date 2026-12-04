@@ -15,8 +15,8 @@
   const GOTAS = 8;
   const GIRO = 72000;              // ms por vuelta completa del anillo
   const ATRAE = 14;                // px máximos que el ratón acerca una gota
-  // Aire alrededor dentro del canvas (en móvil más, para que el desenfoque no se corte)
-  const holgura = () => (innerWidth <= 900 ? 48 : ATRAE + 10);
+  // Aire alrededor dentro del canvas, para que el desenfoque (CSS blur) no se corte
+  const holgura = () => 48;
   const AIRE = 36;                 // distancia mínima al texto
   const ALCANCE = 1.75;            // alcance del campo de cada gota, en radios
   const UMBRAL = (1 - 1 / (ALCANCE * ALCANCE)) ** 3;   // así una gota sola mide su radio
