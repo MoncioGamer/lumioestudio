@@ -258,10 +258,7 @@ h3{font-size:22px}
 .planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .plan{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 14px 36px -18px rgba(0,0,0,.12)}
 .plan-arriba{display:flex;flex-direction:column;gap:20px;flex:1}
-.plan-cabeza{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
-.plan-precio{display:grid;grid-template-rows:20px auto;gap:8px}
-.plan s{grid-row:1;align-self:end;font-size:14px;line-height:20px;color:#8a8a8a;text-decoration-thickness:1px}
-.plan .cifra{grid-row:2;display:flex;align-items:baseline;gap:8px;font-size:clamp(40px,4vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.plan .cifra{display:flex;align-items:baseline;gap:8px;font-size:clamp(40px,4vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
 .plan .cifra small{font-size:14px;font-weight:400;letter-spacing:0;color:var(--gris)}
 .plan ul{list-style:none;font-size:15px;flex:1}
 .plan li{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-top:1px solid rgba(0,0,0,.06);line-height:1.4}
@@ -272,15 +269,8 @@ h3{font-size:22px}
 .plan .micro{margin-top:12px;height:18px;font-size:12.5px;line-height:18px;text-align:center;color:rgba(255,255,255,.55)}
 .plan.principal{background:var(--grano),radial-gradient(80% 55% at 100% 0,rgba(249,87,34,.2),rgba(249,87,34,0) 70%),var(--tinta);color:#fff;border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(17,17,17,.55)}
 .plan.principal .plan-abajo{padding-bottom:0}
-.plan.principal s{color:rgba(255,255,255,.45)}
 .plan.principal .cifra small{color:rgba(255,255,255,.6)}
 .plan.principal li{border-top-color:rgba(255,255,255,.08)}
-.ahorro{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:99px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
-.ahorro i{position:relative;width:6px;height:6px;border-radius:50%;background:var(--naranja);flex:none}
-.ahorro i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--naranja);animation:ahorro-late 2.2s ease-out infinite}
-@keyframes ahorro-late{from{scale:1;opacity:.75}to{scale:3.2;opacity:0}}
-.fundadora{background:rgba(249,87,34,.12);border:1px solid rgba(249,87,34,.35);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;color:#f4ebe4}
-.fundadora strong{color:#fff;font-weight:600}
 .planes-progreso{display:none}
 .extra{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:center;margin-top:20px;background:#fff;border-radius:22px;padding:26px 32px}
 .extra strong{font-size:26px;white-space:nowrap}
@@ -387,10 +377,19 @@ mark{background:#ffe08a;padding:0 4px}
   .mandos button{display:none}
   .progreso{margin-right:0}
   .titulo-fila{margin-bottom:24px}
-  .planes{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px var(--margen) 10px;scroll-padding:0 var(--margen);scrollbar-width:none}
+  .planes{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--margen) * -1);padding:6px 7.5vw 10px;scrollbar-width:none}
   .js .planes .aparece{translate:none}
   .planes::-webkit-scrollbar{display:none}
-  .plan{flex:0 0 86%;scroll-snap-align:start;padding:24px;gap:14px}
+  .plan{flex:0 0 85vw;scroll-snap-align:center;padding:20px 18px;gap:16px;border-radius:20px}
+  .plan-arriba{gap:14px}
+  .plan .cifra{font-size:36px}
+  .plan ul{font-size:14px}
+  .plan li{padding-block:8px;line-height:1.3;gap:10px}
+  .plan .check{margin-top:0}
+  .plan .boton .texto{min-height:44px;padding-block:0;font-size:14px}
+  .plan .boton .flecha{width:44px;height:44px}
+  .plan-abajo{padding-bottom:0}
+  .plan .micro{margin-top:10px}
   .plan.principal{order:-1}
   .planes-progreso{display:block;max-width:180px;margin:18px auto 0}
   .extra{padding:22px;gap:8px}
@@ -412,7 +411,7 @@ mark{background:#ffe08a;padding:0 4px}
   html{scroll-behavior:auto}
   *{transition:none!important}
   .js .aparece{opacity:1;translate:0 0}
-  .grafico,.grafico *,.ahorro i::after{animation:none!important}
+  .grafico,.grafico *{animation:none!important}
 }
 .precarga-capa{display:none}
 html.precarga{overflow:hidden}
@@ -590,9 +589,8 @@ html.precarga .precarga-capa{
   <div class="planes">
     <article class="plan aparece">
   <div class="plan-arriba">
-    <div class="plan-cabeza"><h3>Presencia</h3></div>
-    <div class="plan-precio"><p class="cifra">390 € <small>+ IVA</small></p></div>
-    
+    <h3>Presencia</h3>
+    <p class="cifra">390 € <small>+ IVA</small></p>
     <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Web de una página</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Ficha de Google puesta a punto</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Botón de WhatsApp</span></li></ul>
   </div>
   <div class="plan-abajo">
@@ -602,9 +600,8 @@ html.precarga .precarga-capa{
 </article>
     <article class="plan aparece principal">
   <div class="plan-arriba">
-    <div class="plan-cabeza"><h3>Escaparate</h3><span class="ahorro"><i></i>Ahorras 300 €</span></div>
-    <div class="plan-precio"><s>Precio normal 890 €</s><p class="cifra">590 € <small>+ IVA</small></p></div>
-    <p class="fundadora"><strong>Oferta fundadora:</strong> 3 plazas hasta el 31 de enero de 2027, a cambio de tu testimonio y permiso para enseñar el trabajo. Incluye el primer mes de Cuidado.</p>
+    <h3>Escaparate</h3>
+    <p class="cifra">590 € <small>+ IVA</small></p>
     <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Hasta 5 páginas</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Galería de trabajos o productos</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Textos escritos para ti</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>WhatsApp y formulario</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Ficha de Google puesta a punto</span></li></ul>
   </div>
   <div class="plan-abajo">
@@ -614,10 +611,9 @@ html.precarga .precarga-capa{
 </article>
     <article class="plan aparece">
   <div class="plan-arriba">
-    <div class="plan-cabeza"><h3>Escaparate Plus</h3></div>
-    <div class="plan-precio"><p class="cifra">1.690 € <small>+ IVA</small></p></div>
-    
-    <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Todo lo de Escaparate a precio normal</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Páginas por servicio y por zona</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3 meses de redes sociales y reseñas</span></li></ul>
+    <h3>Escaparate Plus</h3>
+    <p class="cifra">1.690 € <small>+ IVA</small></p>
+    <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Todo lo de Escaparate</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Páginas por servicio y por zona</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3 meses de redes sociales y reseñas</span></li></ul>
   </div>
   <div class="plan-abajo">
     <a class="boton" href="analisis.html"><span class="texto">Pedir análisis gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
@@ -673,6 +669,6 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/main.js?v=6e576bf2" defer></script>
+<script src="js/main.js?v=cb098e3e" defer></script>
 </body>
 </html>

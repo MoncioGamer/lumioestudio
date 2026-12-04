@@ -34,7 +34,14 @@
     });
     alDesplazar();
   }
-  let fija = null, visible = null, activo = -1;
+  let fija = null, visible = null, activo = -1, enPrecios = false;
+  // La barra flotante se esconde mientras las tarjetas de precio están en pantalla:
+  // así nunca tapa sus botones ni la barra de progreso del carrusel
+  const planes = $('.planes');
+  if (planes && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { enPrecios = e.isIntersecting; alDesplazar(); },
+      { rootMargin: '0px 0px 60px 0px' }).observe(planes);
+  }
   function actualizar() {
     pendiente = false;
     const y = scrollY, alto = innerHeight;
@@ -43,7 +50,7 @@
     centros.forEach((c, i) => { const d = Math.abs(c - centro); if (d < distancia) { distancia = d; mejor = i; } });
     const f = y > 60;
     // Aparece tras la portada y se esconde al llegar al pie
-    const v = y > alto * 0.6 && pieArriba - y > alto - 20 && !menu?.classList.contains('abierto');
+    const v = y > alto * 0.6 && pieArriba - y > alto - 20 && !enPrecios && !menu?.classList.contains('abierto');
     if (f !== fija) cabecera?.classList.toggle('fija', fija = f);
     if (v !== visible) atajo?.classList.toggle('visible', visible = v);
     if (mejor !== activo) {
