@@ -59,11 +59,9 @@ h3{font-size:22px}
 .portada{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px var(--margen) 70px;position:relative;overflow:clip}
 .portada > :not(.fondo-optico){position:relative;z-index:1}
 .fondo-optico{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.fondo-optico canvas{position:absolute;opacity:.95;animation:fondo-gira 40s linear infinite paused}
-.fondo-optico.anda canvas{animation-play-state:running}
+.fondo-optico canvas{position:absolute}
 .fondo-optico::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(rgba(255,255,255,0),#fff);will-change:transform}
-@keyframes fondo-gira{to{rotate:360deg}}
-@media (max-width:900px){.fondo-optico canvas{opacity:.85}.fondo-optico::after{height:7%}}
+@media (max-width:900px){.fondo-optico canvas{opacity:.55}.fondo-optico::after{height:7%}}
 .logotipo{font-size:clamp(34px,4vw,56px);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
 .logotipo i{font-style:normal;color:var(--naranja)}
 .portada h1{font-weight:400;font-size:clamp(40px,6vw,86px);max-width:11em;letter-spacing:-.025em}
@@ -458,7 +456,7 @@ html.precarga .precarga-capa{
 <main id="contenido">
 
 <section class="portada">
-  <div class="fondo-optico" aria-hidden="true"></div><script src="js/fondo.js?v=813d490c" defer></script>
+  <div class="fondo-optico" aria-hidden="true"></div><script src="js/fondo.js?v=40011d7e" defer></script>
   <p class="logotipo">Lumio Estudio<i>.</i></p>
   <h1>Webs y marketing que traen <em>clientes</em> a tu <em>negocio</em></h1>
   <div class="portada-pie">

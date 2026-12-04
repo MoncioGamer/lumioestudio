@@ -1,98 +1,175 @@
-// Fondo de la portada: un anillo naranja completo (360°) que gira despacio.
-// Mitad inferior: un arco sólido grueso. Mitad superior: dos filas concéntricas de
-// puntos del mismo ancho y curvatura, así al girar siempre hay naranja a la vista.
-// Por rendimiento el anillo se dibuja UNA vez, ya con su ligero desenfoque, en un
-// <canvas>; el giro es una animación CSS que hace el compositor (cero trabajo por
-// fotograma en el hilo principal). Se para fuera de pantalla y con «reducir movimiento».
+// Fondo de la portada: estrella cinética de 12 rayos cónicos alrededor de un centro vacío.
+// Cada rayo es una cápsula que va de una punta fina y naranja intensa a una cola ancha que
+// se desvanece. Los rayos «voltean» en perspectiva: la punta se desliza del borde interior
+// al exterior y la estela cambia de sentido, con una onda desfasada que recorre los 12.
+// Además la figura entera gira muy despacio y se desplaza un poco con el ratón.
+// Se pinta en un <canvas> con requestAnimationFrame (unas 12 formas por fotograma) y se
+// detiene fuera de pantalla, con la pestaña oculta y con «reducir movimiento».
 (() => {
   const caja = document.querySelector('.fondo-optico');
   if (!caja) return;
   const portada = caja.parentElement;
+  const lienzo = document.createElement('canvas');
+  const ctx = lienzo.getContext('2d');
+  if (!ctx) { caja.remove(); return; }
+  lienzo.className = 'estrella';
+
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const COLOR = '#f95722';
-  // Geometría sobre un lienzo de 1000 unidades con el centro en (500, 500)
-  const R = 440;          // radio del anillo (al centro de la banda)
-  const GRUESO = 38;      // ancho de la banda: arco sólido y filas de puntos
-  const PUNTO = 12;       // diámetro de cada punto
-  const MARGEN = 60;      // aire alrededor para que el desenfoque no se corte
-  const DESENFOQUE = 4.5; // en unidades del lienzo (≈ 4 px en escritorio)
-  const LADO = Math.min(1400, Math.round(1100 * Math.min(2, devicePixelRatio || 1)));
-
-  function svgAnillo() {
-    const p = (r, g) => [500 + r * Math.cos(g * Math.PI / 180), 500 + r * Math.sin(g * Math.PI / 180)];
-    // Arco sólido: de 0° a 180° pasando por abajo (en SVG los ángulos crecen hacia abajo)
-    const [x0, y0] = p(R, 0), [x1, y1] = p(R, 180);
-    let dentro = `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${COLOR}" stroke-width="${GRUESO}" stroke-linecap="round"/>`;
-    // Dos filas de puntos por arriba (de 180° a 360°), alineadas por parejas.
-    // Junto a las uniones los puntos crecen un poco para fundirse con el arco.
-    const filas = [R - (GRUESO - PUNTO) / 2, R + (GRUESO - PUNTO) / 2];
-    const paso = 3.4, n = Math.round(180 / paso);
-    for (let i = 1; i < n; i++) {
-      const g = 180 + i * (180 / n);
-      const borde = Math.min(i, n - i);                       // distancia a la unión, en puntos
-      const radio = PUNTO / 2 * (borde <= 2 ? 1 + (3 - borde) * 0.12 : 1);
-      for (const r of filas) {
-        const [x, y] = p(r, g);
-        dentro += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radio.toFixed(2)}"/>`;
-      }
-    }
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${LADO}" height="${LADO}" viewBox="${-MARGEN} ${-MARGEN} ${1000 + 2 * MARGEN} ${1000 + 2 * MARGEN}">` +
-      `<filter id="b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${DESENFOQUE}"/></filter>` +
-      `<g fill="${COLOR}" filter="url(#b)">${dentro}</g></svg>`;
-  }
-
-  async function pieza(svg) {
-    const img = new Image();
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    await img.decode();
-    const c = document.createElement('canvas');
-    c.width = c.height = LADO;
-    c.className = 'anillo';
-    c.getContext('2d').drawImage(img, 0, 0, LADO, LADO);
-    return c;
-  }
+  const raton = matchMedia('(hover: hover) and (pointer: fine)');
+  const RAYOS = 12;
+  const DESFASE = Math.PI / 3;       // desfase entre rayos vecinos: dos ondas por vuelta
+  const ONDA = 7000;                 // ms que tarda cada rayo en ir y volver
+  const GIRO = 52000;                // ms por vuelta completa de la figura
+  const PARALAJE = 12;               // px máximos de desplazamiento con el ratón
+  const HOLGURA = PARALAJE + 8;      // aire alrededor dentro del canvas
+  const VUELTA = Math.PI * 2;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   // ---------- Tamaño y sitio (solo al cargar y al cambiar de tamaño) ----------
-  // Devuelve el centro (x, y) y el diámetro d del anillo en coordenadas de la portada
+  // Centro (x, y) y diámetro d de la estrella, en coordenadas de la portada
   function colocar(w, h) {
-    const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
     if (innerWidth <= 900) {
-      // Móvil: 90 % del ancho, en la esquina inferior derecha
-      const d = innerWidth * 0.9;
-      return { x: w - 0.02 * d, y: h + 0.04 * d, d };
+      // Móvil: 85vw, abajo a la derecha y más tenue (la opacidad la pone el CSS)
+      const d = innerWidth * 0.85;
+      return { x: w - 0.06 * d, y: h - 0.42 * d, d };
     }
-    // Escritorio: unos 82vh de diámetro, asomando por la derecha (right: -18vw)
-    // y por abajo (bottom: -15vh): más de la mitad siempre a la vista
-    const d = clamp(Math.min(innerHeight * 0.82, innerWidth * 0.5), 420, 920);
-    return { x: w + 0.18 * innerWidth - d / 2, y: h + 0.15 * innerHeight - d / 2, d };
+    // Escritorio: unos 80vh de diámetro, centrada en vertical y asomando por la
+    // derecha (right: -12vw). Con poco ancho se encoge para no pisar el titular.
+    let d = clamp(innerHeight * 0.8, 380, 900);
+    const y = h / 2, lineas = textos();
+    for (let intento = 0; intento < 8; intento++, d *= 0.92) {
+      // Si alguna línea de texto queda a menos de AIRE del borde, se empuja a la derecha
+      let x = w + 0.12 * innerWidth - d / 2;
+      const r = d / 2 + AIRE;
+      for (const l of lineas) {
+        const dy = Math.max(l.top - y, 0, y - l.bottom);
+        if (dy < r) x = Math.max(x, l.right + Math.sqrt(r * r - dy * dy));
+      }
+      if (x <= w + 0.04 * d) return { x, y, d };   // más de media figura a la vista
+    }
+    return { x: w + 0.04 * d, y, d };
   }
-  let anillo = null;
-  function medir() {
-    if (!anillo) return;
-    const { x, y, d } = colocar(portada.clientWidth, portada.clientHeight);
-    const lado = d * (1000 + 2 * MARGEN) / (2 * R + GRUESO);
-    anillo.style.width = anillo.style.height = `${lado.toFixed(1)}px`;
-    anillo.style.left = `${(x - lado / 2).toFixed(1)}px`;
-    anillo.style.top = `${(y - lado / 2).toFixed(1)}px`;
+  // Rectángulos de cada línea del texto de la portada (en coordenadas de la portada)
+  const AIRE = 36;
+  function textos() {
+    const base = portada.getBoundingClientRect(), lineas = [];
+    for (const el of portada.querySelectorAll('.logotipo, h1, .portada-pie p, .boton')) {
+      const rango = document.createRange();
+      rango.selectNodeContents(el);
+      for (const r of rango.getClientRects())
+        lineas.push({ right: r.right - base.left, top: r.top - base.top, bottom: r.bottom - base.top });
+    }
+    return lineas;
   }
 
-  // Mientras la pantalla de carga tapa la portada no gira: arranca al subir la cortinilla
+  let d = 0, lado = 0;
+  function medir() {
+    const { x, y, d: diametro } = colocar(portada.clientWidth, portada.clientHeight);
+    d = diametro;
+    lado = d + 2 * HOLGURA;
+    // Nitidez de pantalla (hasta x2) sin pasar de 2000 px de lienzo
+    const pixeles = Math.round(lado * Math.min(2, devicePixelRatio || 1, 2000 / lado));
+    if (lienzo.width !== pixeles) lienzo.width = lienzo.height = pixeles;
+    lienzo.style.width = lienzo.style.height = `${lado.toFixed(1)}px`;
+    lienzo.style.left = `${(x - lado / 2).toFixed(1)}px`;
+    lienzo.style.top = `${(y - lado / 2).toFixed(1)}px`;
+    pintar();
+  }
+
+  // ---------- Dibujo ----------
+  // Cápsula cónica: círculo de radio a en (x1, y1) unido por tangentes al de radio b en (x2, y2)
+  function capsula(x1, y1, a, x2, y2, b) {
+    const dx = x2 - x1, dy = y2 - y1, dist = Math.hypot(dx, dy);
+    ctx.beginPath();
+    if (dist <= Math.abs(b - a) + 0.01) {
+      ctx.arc(x2, y2, Math.max(a, b), 0, VUELTA);
+    } else {
+      const eje = Math.atan2(dy, dx), g = Math.acos((b - a) / dist);
+      ctx.arc(x1, y1, a, eje + g, eje - g);   // vuelta larga por detrás de la punta
+      ctx.arc(x2, y2, b, eje - g, eje + g);   // vuelta corta por la cola
+    }
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  let t = ONDA * 0.12, ox = 0, oy = 0, objX = 0, objY = 0;
+  function pintar() {
+    if (!d) return;
+    const k = lienzo.width / lado;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+    ctx.setTransform(k, 0, 0, k, (lado / 2 + ox) * k, (lado / 2 + oy) * k);
+
+    const R = d / 2;
+    const a = clamp(d * 0.005, 2.6, 4);      // radio de la punta fina (6–8 px de grosor)
+    const b = clamp(d * 0.0165, 8, 14);      // radio de la cola ancha (22–28 px)
+    const dentro = R * 0.3 + b, fuera = R - b; // el centro queda vacío
+    const medio = (dentro + fuera) / 2, largo = (fuera - dentro) / 2;
+    const giro = (t / GIRO) * VUELTA, fase = (t / ONDA) * VUELTA;
+
+    for (let i = 0; i < RAYOS; i++) {
+      const ang = giro + (i / RAYOS) * VUELTA, ux = Math.cos(ang), uy = Math.sin(ang);
+      const onda = Math.sin(fase - i * DESFASE);
+      // Volteo en perspectiva: la punta recorre el rayo de dentro a fuera y la cola va al
+      // lado contrario. La curva pasa rápido por el cruce para que nunca se quede en nada.
+      const s = Math.sign(onda) * Math.abs(onda) ** 0.6;
+      const rp = medio + largo * s, rc = medio - largo * s;
+      const px = ux * rp, py = uy * rp, cx = ux * rc, cy = uy * rc;
+      // Sentido punta → cola (si casi coinciden, el que tendrá la cola)
+      let vx = cx - px, vy = cy - py;
+      const n = Math.hypot(vx, vy);
+      if (n > 0.5) { vx /= n; vy /= n; } else { const sg = s >= 0 ? -1 : 1; vx = ux * sg; vy = uy * sg; }
+      const grad = ctx.createLinearGradient(px - vx * a, py - vy * a, cx + vx * b, cy + vy * b);
+      grad.addColorStop(0, '#d93d0b');
+      grad.addColorStop(0.1, '#f95722');
+      grad.addColorStop(0.48, 'rgba(249,87,34,0.28)');
+      grad.addColorStop(0.8, 'rgba(200,180,170,0.08)');
+      grad.addColorStop(1, 'rgba(249,87,34,0)');
+      ctx.fillStyle = grad;
+      ctx.globalAlpha = 0.84 + 0.16 * Math.abs(onda);   // un punto de volumen al girar
+      capsula(px, py, a, cx, cy, b);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------- Animación ----------
+  let id = 0, previo = 0;
+  function fotograma(ahora) {
+    id = requestAnimationFrame(fotograma);
+    t += Math.min(50, previo ? ahora - previo : 16);   // sin saltos al volver de una pausa
+    previo = ahora;
+    ox += (objX - ox) * 0.06;
+    oy += (objY - oy) * 0.06;
+    pintar();
+  }
+
+  // Mientras la pantalla de carga tapa la portada no se anima: arranca al subir la cortinilla
   let tapado = document.documentElement.classList.contains('precarga'), visible = true;
-  const andar = () => caja.classList.toggle('anda', !quieto && !tapado && visible);
+  function andar() {
+    const toca = !quieto && !tapado && visible;
+    if (toca && !id) { previo = 0; id = requestAnimationFrame(fotograma); }
+    else if (!toca && id) { cancelAnimationFrame(id); id = 0; }
+  }
   if (tapado) {
     const destapar = () => { tapado = false; andar(); };
     addEventListener('lumio:revela', destapar, { once: true });
     setTimeout(destapar, 9500);   // por si la pantalla de carga no llegara a arrancar
   }
 
-  pieza(svgAnillo())
-    .then(c => {
-      anillo = c;
-      medir();
-      caja.prepend(c);
-      new ResizeObserver(medir).observe(portada);
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; andar(); }).observe(portada);
-      andar();
-    })
-    .catch(() => caja.remove());
+  // Paralaje suave con el ratón (solo con puntero fino y si hay movimiento)
+  if (!quieto) {
+    portada.addEventListener('pointermove', e => {
+      if (!raton.matches) return;
+      objX = (e.clientX / innerWidth - 0.5) * 2 * PARALAJE;
+      objY = (e.clientY / innerHeight - 0.5) * 2 * PARALAJE;
+    }, { passive: true });
+    portada.addEventListener('pointerleave', () => { objX = objY = 0; });
+  }
+
+  medir();
+  caja.prepend(lienzo);
+  new ResizeObserver(medir).observe(portada);
+  document.fonts?.ready.then(medir);   // el titular cambia de ancho al llegar la fuente
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; andar(); }).observe(portada);
+  andar();
 })();
