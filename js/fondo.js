@@ -206,6 +206,7 @@ void main(){
   requestAnimationFrame(() => lienzo.classList.add('lista'));   // aparece con un fundido
   new ResizeObserver(medir).observe(portada);
   document.fonts?.ready.then(medir);   // el titular cambia de ancho al llegar la fuente
+  addEventListener('lumio:idioma', medir);   // y al cambiar de idioma
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; andar(); }).observe(portada);
   andar();
 })();

@@ -35,12 +35,17 @@
     alDesplazar();
   }
   let fija = null, visible = null, activo = -1, enPrecios = false;
-  // La barra flotante se esconde mientras las tarjetas de precio están en pantalla:
-  // así nunca tapa sus botones ni la barra de progreso del carrusel
-  const planes = $('.planes');
-  if (planes && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { enPrecios = e.isIntersecting; alDesplazar(); },
-      { rootMargin: '0px 0px 60px 0px' }).observe(planes);
+  // La barra flotante se esconde mientras hay un carrusel en pantalla (precios, proyectos,
+  // opiniones): así nunca tapa sus botones ni su barra de progreso
+  const tapables = $$('.planes, .proyectos-rejilla, .resenas');
+  if (tapables.length && 'IntersectionObserver' in window) {
+    const dentro = new Set();
+    const ojoBarra = new IntersectionObserver(es => {
+      es.forEach(e => (e.isIntersecting ? dentro.add(e.target) : dentro.delete(e.target)));
+      enPrecios = dentro.size > 0;
+      alDesplazar();
+    }, { rootMargin: '0px 0px 60px 0px' });
+    tapables.forEach(t => ojoBarra.observe(t));
   }
   function actualizar() {
     pendiente = false;
@@ -117,18 +122,65 @@
       if (atras && atras.disabled !== ini) atras.disabled = ini;
       if (alante && alante.disabled !== fin) alante.disabled = fin;
     };
-    new ResizeObserver(() => {
+    const medirB = () => {
       maximo = pista.scrollWidth - pista.clientWidth;
-      fraccion = Math.min(1, pista.clientWidth / pista.scrollWidth);
+      fraccion = Math.min(1, pista.clientWidth / (pista.scrollWidth || 1));
       barra.style.width = `${(fraccion * 100).toFixed(2)}%`;
       pintarB();
-    }).observe(pista);
+    };
+    new ResizeObserver(medirB).observe(pista);
     pista.addEventListener('scroll', () => {
       if (!pendienteB) { pendienteB = true; requestAnimationFrame(pintarB); }
     }, { passive: true });
+    return medirB;   // para volver a medir si cambia el contenido (filtros)
   }
   progreso(carril, $('.mandos .progreso i'), ...$$('[data-mover]'));
   progreso($('.planes'), $('.planes-progreso i'));
+  progreso($('.resenas'), $('.resenas-progreso i'));
+
+  // Proyectos de muestra: filtros por sector y ficha en una ventana
+  const rejilla = $('.proyectos-rejilla');
+  const ficha = $('.ficha');
+  if (rejilla) {
+    const tarjetas = $$('.proyecto', rejilla);
+    const filtros = $$('[data-filtro]');
+    const remedir = progreso(rejilla, $('.proyectos-progreso i'));
+    filtros.forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.filtro;
+      filtros.forEach(o => o.setAttribute('aria-pressed', o === b));
+      let n = 0;
+      for (const t of tarjetas) {
+        const ver = f === 'todos' || t.dataset.cat === f;
+        t.hidden = !ver;
+        // Las que quedan entran con un fundido corto, una detrás de otra
+        if (ver && !quieto && t.animate) t.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 420, delay: n++ * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      }
+      rejilla.scrollLeft = 0;
+      remedir?.();
+    }));
+
+    if (ficha?.showModal) {
+      const cuerpo = $('.ficha-cuerpo', ficha);
+      let origen = null;
+      rejilla.addEventListener('click', e => {
+        const t = e.target.closest('.proyecto');
+        if (!t) return;
+        const datos = $('.ficha-datos', t).cloneNode(true);
+        cuerpo.replaceChildren($('.p-vista', t).cloneNode(true), ...datos.childNodes);
+        $('h3', cuerpo).id = 'ficha-titulo';
+        origen = $('.proyecto-abrir', t);
+        ficha.showModal();
+        $('.ficha-caja', ficha).scrollTop = 0;
+      });
+      $('.ficha-cerrar', ficha).addEventListener('click', () => ficha.close());
+      // Clic fuera de la caja (en el velo): cierra
+      ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
+      ficha.addEventListener('close', () => origen?.focus({ preventScroll: true }));
+      // Al cambiar de idioma, la copia abierta quedaría en el idioma anterior
+      addEventListener('lumio:idioma', () => { if (ficha.open) ficha.close(); });
+    }
+  }
 
   // «Cómo trabajo»: gráficos parados fuera de pantalla y, en pantallas táctiles,
   // el icono de cada tarjeta se anima al quedar a la vista (no hay «hover»)
@@ -273,15 +325,16 @@
       `Contacto: ${d.get('contacto')}`
     ].join('\n');
     const aviso = $('.aviso', form);
+    const t = window.lumioTexto || (s => s);
     if (whatsapp || email) form.reset();
     if (whatsapp) {
       location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
-      aviso.textContent = 'Se abre WhatsApp con el mensaje preparado. Pulsa enviar para que me llegue.';
+      aviso.textContent = t('Se abre WhatsApp con el mensaje preparado. Pulsa enviar para que me llegue.');
     } else if (email) {
       location.href = `mailto:${email}?subject=${encodeURIComponent('Análisis gratis')}&body=${encodeURIComponent(mensaje)}`;
-      aviso.textContent = 'Se abre tu correo con el mensaje preparado. Pulsa enviar para que me llegue.';
+      aviso.textContent = t('Se abre tu correo con el mensaje preparado. Pulsa enviar para que me llegue.');
     } else {
-      aviso.textContent = 'El formulario aún no tiene destino: falta rellenar js/config.js. No se ha enviado nada.';
+      aviso.textContent = t('El formulario aún no tiene destino: falta rellenar js/config.js. No se ha enviado nada.');
     }
   });
 })();
