@@ -169,6 +169,8 @@
         const datos = $('.ficha-datos', t).cloneNode(true);
         cuerpo.replaceChildren($('.p-vista', t).cloneNode(true), ...datos.childNodes);
         $('h3', cuerpo).id = 'ficha-titulo';
+        // Lo que va debajo del botón (la nota de «muestra»; el proyecto real no la lleva)
+        $('.ficha-pie-extra', ficha).replaceChildren(...$$('.al-pie', cuerpo));
         origen = $('.proyecto-abrir', t);
         ficha.showModal();
         $('.ficha-caja', ficha).scrollTop = 0;

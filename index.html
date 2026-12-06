@@ -397,6 +397,21 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
 .proyecto-pie{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto;padding-top:14px}
 .proyecto-clave{font-size:19px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--naranja)}
 .proyecto .flecha{width:40px;height:40px;border-radius:50%;background:var(--tinta);color:#fff;display:grid;place-items:center;flex:none;transition:transform .35s ease,background-color .3s ease,color .3s ease}
+.p-captura{background:#fff}
+.p-captura .p-pagina{display:block;padding:0;overflow:hidden}
+.p-captura img{width:100%;height:100%;object-fit:cover;object-position:top}
+.p-url-texto{display:flex;align-items:center;justify-content:center;width:auto;min-width:34%;height:16px;padding:0 12px;font-size:10.5px;color:var(--gris);letter-spacing:.01em}
+.muestra.real{background:var(--naranja);border-color:var(--naranja)}
+.proyecto.destacado{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px 28px;align-items:stretch}
+.proyecto.destacado .p-vista{aspect-ratio:16/9.6}
+.proyecto.destacado .proyecto-info{padding:18px 18px 12px 0;justify-content:center}
+.proyecto.destacado h3{font-size:clamp(28px,2.8vw,40px)}
+.proyecto.destacado .proyecto-linea{font-size:16px;max-width:36ch}
+.proyecto.destacado .proyecto-pie{margin-top:14px}
+.ficha-enlace{margin-top:18px}
+.ficha-enlace .boton{gap:8px}
+.ficha-enlace .boton .texto{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 1px rgba(17,17,17,.2)}
+.ficha-pie-extra:empty{display:none}
 .proyectos-progreso{display:none}
 .proyectos .nota{margin-top:24px;color:var(--gris);opacity:1}
 html{scrollbar-gutter:stable}
@@ -453,6 +468,11 @@ html:has(.ficha[open]){overflow:hidden}
   .proyectos-rejilla,.resenas{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margen);gap:12px;margin:0 calc(var(--margen) * -1);padding:6px var(--margen) 10px;scrollbar-width:none}
   .proyectos-rejilla::-webkit-scrollbar,.resenas::-webkit-scrollbar{display:none}
   .proyecto,.resena{flex:0 0 84vw;scroll-snap-align:start}
+  .proyecto.destacado{display:flex;gap:0}
+  .proyecto.destacado .p-vista{aspect-ratio:16/10}
+  .proyecto.destacado .proyecto-info{padding:18px 10px 8px}
+  .proyecto.destacado h3{font-size:22px}
+  .proyecto.destacado .proyecto-linea{font-size:15px}
   .resena,.resena:nth-child(6n+1),.resena:nth-child(6n+6){padding:24px}
   .proyecto h3{font-size:22px}
   .proyecto-clave{font-size:18.7px}
@@ -733,12 +753,34 @@ html.precarga .precarga-capa{
       <p class="etiqueta niebla"><span>Proyectos</span></p>
       <h2>Así podría verse <em>tu negocio</em></h2>
     </div>
-    <p class="entradilla">Proyectos de muestra por sector: lo que haría para un negocio como el tuyo.</p>
+    <p class="entradilla">Un proyecto propio y muestras por sector: lo que haría para un negocio como el tuyo.</p>
   </div>
   <div class="filtros" role="group" aria-label="Filtrar por sector">
     <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button><button type="button" class="filtro" data-filtro="reformas" aria-pressed="false">Construcción y Reformas</button><button type="button" class="filtro" data-filtro="salud" aria-pressed="false">Salud y Clínicas</button><button type="button" class="filtro" data-filtro="inmobiliaria" aria-pressed="false">Inmobiliaria</button><button type="button" class="filtro" data-filtro="locales" aria-pressed="false">Negocios Locales</button>
   </div>
   <div class="proyectos-rejilla aparece">
+  <article class="proyecto destacado" data-cat="locales">
+    <div class="p-vista p-captura" aria-hidden="true">
+      <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url p-url-texto">dimehora.com</span></div>
+      <div class="p-pagina"><img src="img/dimehora.webp?v=c8b49ba9" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="proyecto-info">
+      <p class="proyecto-meta"><span class="muestra real">Proyecto propio</span><span>Recepcionista IA · Toda España</span></p>
+      <h3><button type="button" class="proyecto-abrir" aria-haspopup="dialog">Dimehora</button></h3>
+      <p class="proyecto-linea">Una recepcionista con IA que contesta el WhatsApp de tu negocio, da precios y citas, y te avisa cuando hace falta que hables tú.</p>
+      <div class="proyecto-pie"><p class="proyecto-clave">Contesta al momento, también de noche</p><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></div>
+    </div>
+    <div class="ficha-datos" hidden>
+      <p class="proyecto-meta"><span class="muestra real">Proyecto propio</span><span>Recepcionista IA · Toda España</span></p>
+      <h3>Dimehora</h3>
+      <div class="ficha-bloques">
+        <div><h4>El punto de partida</h4><p>Quien trabaja con las manos ocupadas no puede contestar el WhatsApp a tiempo, y cada mensaje sin respuesta es un cliente que escribe al siguiente.</p></div>
+        <div><h4>Qué hice</h4><p>La web y el producto: una demo para escribirle como si fueras un cliente, una calculadora de lo que cuesta no contestar, planes con precio cerrado y alta con 7 días gratis.</p></div>
+      </div>
+      <p class="ficha-clave"><small>Lo que buscamos</small>Contesta al momento, también de noche</p>
+      <p class="ficha-enlace"><a class="boton" href="https://dimehora.com/" target="_blank" rel="noopener"><span class="texto">Ver dimehora.com</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a></p>
+    </div>
+  </article>
   <article class="proyecto" data-cat="reformas">
     <div class="p-vista" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
@@ -758,6 +800,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Galería de obras por tipo (cocinas, baños, pisos completos) y un formulario de 3 preguntas que llega a tu WhatsApp con fotos y medidas.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Presupuesto por WhatsApp en 3 pasos</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="reformas">
     <div class="p-vista oscura" aria-hidden="true">
@@ -778,6 +821,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Tres paquetes con precio desde, fotos de antes y después de cada obra y cita para medir con día y hora.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Precio orientativo en 1 minuto</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="salud">
     <div class="p-vista oscura" aria-hidden="true">
@@ -798,6 +842,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Botón de cita siempre a la vista, urgencias destacadas y una página por tratamiento con precio orientativo y financiación.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Cita por WhatsApp en 1 clic</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="salud">
     <div class="p-vista" aria-hidden="true">
@@ -818,6 +863,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Reserva por horas libres, bonos explicados y un recordatorio automático para que nadie olvide su cita.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Reserva online las 24 horas</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="inmobiliaria">
     <div class="p-vista" aria-hidden="true">
@@ -838,6 +884,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Web propia con fichas completas y un formulario de valoración gratis que atrae a propietarios, no solo a compradores.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Valoración gratis en 2 minutos</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="inmobiliaria">
     <div class="p-vista oscura" aria-hidden="true">
@@ -858,6 +905,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Fichas traducidas, visita por videollamada y contacto por WhatsApp desde cualquier país.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Web en 4 idiomas</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="locales">
     <div class="p-vista oscura" aria-hidden="true">
@@ -878,6 +926,7 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Ficha de Google al día, carta de servicios con precios y un mensaje tras cada cita para pedir la reseña.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Reseña pedida tras cada cita</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="locales">
     <div class="p-vista" aria-hidden="true">
@@ -898,11 +947,12 @@ html.precarga .precarga-capa{
         <div><h4>Qué haría</h4><p>Servicios con precio desde, cita para revisión o pre-ITV y un botón para mandar la foto de la avería por WhatsApp.</p></div>
       </div>
       <p class="ficha-clave"><small>Lo que buscamos</small>Presupuesto por foto en WhatsApp</p>
+      <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article>
   </div>
   <div class="proyectos-progreso progreso" aria-hidden="true"><i></i></div>
-  <p class="nota">Proyectos de muestra creados para enseñar cómo trabajo. No son clientes reales ni resultados ya conseguidos.</p>
+  <p class="nota">Salvo Dimehora, son proyectos de muestra creados para enseñar cómo trabajo: no son clientes reales ni resultados ya conseguidos.</p>
 </section>
 
 
@@ -981,7 +1031,7 @@ html.precarga .precarga-capa{
     <div class="ficha-cuerpo"></div>
     <div class="ficha-pie">
       <a class="boton naranja" href="analisis.html"><span class="texto">Quiero algo así para mi negocio</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
-      <p class="nota">Proyecto de muestra: no es un cliente real.</p>
+      <div class="ficha-pie-extra"></div>
     </div>
   </div>
 </dialog>
@@ -1008,7 +1058,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=30daf2e6" defer></script>
-<script src="js/main.js?v=e996996f" defer></script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=96bbc7f4" defer></script>
+<script src="js/main.js?v=254d866a" defer></script>
 </body>
 </html>
