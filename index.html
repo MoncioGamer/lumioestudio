@@ -356,36 +356,57 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
   .proyecto:hover .flecha{transform:rotate(45deg);background:var(--naranja);color:var(--tinta)}
 }
 .p-vista{display:flex;flex-direction:column;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#efede8;color:var(--tinta);border:1px solid rgba(17,17,17,.06);container-type:inline-size}
-.p-vista.oscura{background:var(--grano),radial-gradient(70% 90% at 100% 0,rgba(249,87,34,.22),rgba(249,87,34,0) 70%),#111111;color:#fff;border-color:transparent}
 .p-barra{display:flex;align-items:center;gap:10px;height:30px;flex:none;padding:0 12px;border-bottom:1px solid rgba(17,17,17,.06)}
-.oscura .p-barra{border-color:rgba(255,255,255,.08)}
 .p-barra .nav-puntos{width:auto;gap:5px}
 .p-barra .nav-puntos i{width:7px;height:7px;background:rgba(17,17,17,.14)}
-.oscura .p-barra .nav-puntos i{background:rgba(255,255,255,.18)}
 .p-url{width:34%;height:12px;border-radius:6px;background:rgba(17,17,17,.07);margin:0 auto;transform:translateX(-20px)}
-.oscura .p-url{background:rgba(255,255,255,.09)}
 .p-pagina{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:5cqw;padding:5cqw 6cqw;transition:scale .6s cubic-bezier(.2,.7,.2,1)}
 .p-ante{font-size:clamp(9px,2.2cqw,12px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--naranja);margin-bottom:.8em}
 .p-titular{font-weight:600;font-size:clamp(17px,5.4cqw,32px);line-height:1.03;letter-spacing:-.035em}
 .p-cta{display:inline-block;margin-top:1.1em;background:var(--naranja);color:var(--tinta);border-radius:99px;padding:.65em 1.2em;font-weight:600;font-size:clamp(9px,2.3cqw,13px)}
-.p-vista :is(.v-cita,.v-piso,.v-abierto){display:flex;flex-direction:column;gap:.6em;background:#fff;border-radius:12px;padding:3.6cqw;font-size:clamp(9px,2.2cqw,12px);box-shadow:0 12px 26px -16px rgba(0,0,0,.3)}
-.oscura :is(.v-cita,.v-piso,.v-abierto){background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);box-shadow:none}
-.v-obras{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw}
-.v-obras i{aspect-ratio:1;border-radius:2cqw;background:linear-gradient(150deg,#ddd2c4,#bfae99)}
-.v-obras i:nth-child(2){background:linear-gradient(150deg,#e9e3da,#cfc6b9)}
-.v-obras i:nth-child(3){background:linear-gradient(150deg,#f6a07d,var(--naranja))}
-.v-obras i:nth-child(4){background:linear-gradient(150deg,#c9beb0,#9d8f7f)}
-.oscura .v-obras i{filter:brightness(.8)}
-.v-cita b{font-weight:600}
-.v-cita span{display:flex;gap:.4em}
-.v-cita i{font-style:normal;flex:1;text-align:center;border:1px solid rgba(128,128,128,.3);border-radius:99px;padding:.35em 0}
-.v-cita i.si{background:var(--naranja);border-color:var(--naranja);color:var(--tinta);font-weight:600}
-.v-piso i{display:block;aspect-ratio:16/10;border-radius:8px;background:linear-gradient(170deg,#9fc3d6 0 45%,#e9d6bf 45% 100%)}
-.oscura .v-piso i{background:linear-gradient(170deg,#3e6b82 0 45%,#a88d6f 45% 100%)}
-.v-piso b{font-weight:600}
-.v-abierto{align-items:flex-start}
-.v-abierto i{width:.7em;height:.7em;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
-.v-abierto b{font-size:1.5em;font-weight:600;letter-spacing:-.02em}
+.p-web{position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.p-foto{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.proyecto:hover .p-foto{scale:1.05}}
+.p-nav{display:flex;align-items:center;gap:2.6cqw;padding:2.6cqw 4.4cqw;font-size:clamp(7px,1.75cqw,11px);font-weight:500}
+.p-marca{display:flex;align-items:center;gap:.45em;margin-right:auto;font-weight:700;font-size:1.3em;letter-spacing:-.02em;white-space:nowrap}
+.p-marca i{width:.62em;height:.62em;border-radius:50%;background:var(--naranja)}
+.p-links{display:flex;gap:2.2cqw;opacity:.78}
+.p-links i{font-style:normal;white-space:nowrap}
+.p-nav-cta{border:1px solid currentColor;border-radius:99px;padding:.35em .95em;font-weight:600;white-space:nowrap}
+.p-hero{align-self:center;max-width:56%;padding:0 4.4cqw 5cqw}
+.p-ante{font-size:clamp(7px,1.7cqw,11px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja);margin-bottom:.9em}
+.p-titular{font-weight:600;font-size:clamp(15px,4.9cqw,31px);line-height:1.02;letter-spacing:-.035em}
+.p-sub{margin-top:.75em;font-size:clamp(8px,1.95cqw,12.5px);line-height:1.38;opacity:.82}
+.p-cta{display:inline-block;margin-top:1.15em;background:var(--naranja);color:var(--tinta);border-radius:99px;padding:.7em 1.25em;font-weight:600;font-size:clamp(8px,1.9cqw,12.5px);box-shadow:0 8px 20px -10px rgba(249,87,34,.8)}
+.p-vista.fondo{background:#111;color:#fff;border-color:transparent}
+.p-vista.fondo .p-web::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,12,12,.82) 0%,rgba(12,12,12,.55) 45%,rgba(12,12,12,.08) 100%),linear-gradient(rgba(12,12,12,.45),rgba(12,12,12,0) 22%)}
+.p-vista.lado{background:#f6f4f0;color:var(--tinta)}
+.p-vista.lado .p-web{grid-template-columns:minmax(0,1fr) minmax(0,.95fr)}
+.p-vista.lado .p-nav{grid-column:1 / -1}
+.p-vista.lado .p-hero{max-width:none;grid-column:1;grid-row:2;padding-right:2cqw}
+.p-vista.lado .p-foto{position:relative;inset:auto;z-index:0;grid-column:2;grid-row:2;border-radius:2.4cqw 0 0 0}
+.p-vista.fondo .p-barra{border-color:rgba(255,255,255,.08)}
+.p-vista.fondo .p-barra .nav-puntos i{background:rgba(255,255,255,.2)}
+.p-vista.fondo .p-url{background:rgba(255,255,255,.1)}
+@container (max-width:440px){
+  .p-links,.p-sub{display:none}
+  .p-hero{max-width:62%}
+  .p-titular{font-size:clamp(15px,6.2cqw,24px)}
+  .p-vista.lado .p-hero{padding-right:1cqw}
+}
+.p-widget{position:absolute;right:4.4cqw;bottom:4.4cqw;z-index:1;width:29%;display:flex;flex-direction:column;gap:.55em;padding:2.6cqw 2.8cqw;border-radius:2cqw;background:rgba(255,255,255,.94);color:var(--tinta);font-size:clamp(7px,1.75cqw,11px);box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
+.p-vista.lado .p-widget{border:1px solid rgba(17,17,17,.06);right:auto;left:calc(52% - 9cqw);bottom:4.4cqw;width:27%}
+.p-widget b{font-weight:600}
+.w-barra{height:.45em;border-radius:99px;background:rgba(17,17,17,.1);overflow:hidden}
+.w-barra i{display:block;width:66%;height:100%;border-radius:inherit;background:var(--naranja)}
+.p-widget small{font-size:.9em;color:var(--gris)}
+.w-precio b{font-size:1.75em;letter-spacing:-.02em;line-height:1}
+.v-cita>span,.w-idiomas>span{display:flex;gap:.35em}
+.v-cita i,.w-idiomas i{font-style:normal;flex:1;text-align:center;border:1px solid rgba(17,17,17,.16);border-radius:99px;padding:.35em 0}
+:is(.v-cita,.w-idiomas) i.si{background:var(--naranja);border-color:var(--naranja);font-weight:600}
+.v-abierto>span{display:flex;align-items:center;gap:.5em}
+.v-abierto>span i{width:.7em;height:.7em;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
+.v-abierto b{font-size:1.45em;letter-spacing:-.02em}
 .proyecto-info{display:flex;flex-direction:column;gap:6px;flex:1;padding:18px 10px 8px}
 .proyecto-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:13px;font-weight:500;color:var(--gris)}
 .muestra{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--tinta);border:1px solid rgba(17,17,17,.2);border-radius:99px;padding:3px 9px}
@@ -782,9 +803,14 @@ html.precarga .precarga-capa{
     </div>
   </article>
   <article class="proyecto" data-cat="reformas">
-    <div class="p-vista" aria-hidden="true">
+    <div class="p-vista fondo" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Reformas · Alicante</p><p class="p-titular">Tu casa reformada, sin sorpresas.</p><span class="p-cta">Pedir presupuesto</span></div><span class="v-obras"><i></i><i></i><i></i><i></i></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/reformas.webp?v=7aaf848c" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Brisa Reformas</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Reformas · Alicante</p><p class="p-titular">Tu casa reformada, sin sorpresas.</p><p class="p-sub">Cocinas, baños y pisos completos con precio cerrado.</p><span class="p-cta">Pedir presupuesto</span></div>
+        <span class="p-widget w-pasos"><b>Tu presupuesto</b><span class="w-barra"><i></i></span><small>Paso 2 de 3</small></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Reformas · Alicante</span></p>
@@ -803,9 +829,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="reformas">
-    <div class="p-vista oscura" aria-hidden="true">
+    <div class="p-vista lado" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Baños · Elche</p><p class="p-titular">Tu baño nuevo, sin obras eternas.</p><span class="p-cta">Calcular precio</span></div><span class="v-obras"><i></i><i></i><i></i><i></i></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/banos.webp?v=8bccf6f4" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Baño Nou</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Baños · Elche</p><p class="p-titular">Tu baño nuevo, sin obras eternas.</p><p class="p-sub">Plato de ducha, mueble y alicatado en un solo precio.</p><span class="p-cta">Calcular precio</span></div>
+        <span class="p-widget w-precio"><small>Reforma completa</small><b>Desde 4.900 €</b></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Baños · Elche</span></p>
@@ -824,9 +855,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="salud">
-    <div class="p-vista oscura" aria-hidden="true">
+    <div class="p-vista lado" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Clínica dental · Elche</p><p class="p-titular">Sonríe sin miedo al dentista.</p><span class="p-cta">Pedir cita</span></div><span class="v-cita"><b>Mañana</b><span><i>9:30</i><i class="si">10:30</i><i>12:00</i></span></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/dental.webp?v=59425e19" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Dental Palmeral</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Clínica dental · Elche</p><p class="p-titular">Sonríe sin miedo al dentista.</p><p class="p-sub">Primera visita y presupuesto sin compromiso.</p><span class="p-cta">Pedir cita</span></div>
+        <span class="p-widget v-cita"><b>Mañana</b><span><i>9:30</i><i class="si">10:30</i><i>12:00</i></span></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Clínica dental · Elche</span></p>
@@ -845,9 +881,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="salud">
-    <div class="p-vista" aria-hidden="true">
+    <div class="p-vista fondo" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Fisioterapia · San Juan</p><p class="p-titular">Menos dolor, más vida.</p><span class="p-cta">Reservar</span></div><span class="v-cita"><b>Mañana</b><span><i>9:30</i><i class="si">10:30</i><i>12:00</i></span></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/fisio.webp?v=8d53f276" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Fisio Mar</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Fisioterapia · San Juan</p><p class="p-titular">Menos dolor, más vida.</p><p class="p-sub">Valoración el primer día y un plan claro desde la primera sesión.</p><span class="p-cta">Reservar</span></div>
+        <span class="p-widget v-cita"><b>Mañana</b><span><i>9:30</i><i class="si">10:30</i><i>12:00</i></span></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Fisioterapia · San Juan</span></p>
@@ -866,9 +907,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="inmobiliaria">
-    <div class="p-vista" aria-hidden="true">
+    <div class="p-vista fondo" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Inmobiliaria · Benidorm</p><p class="p-titular">Vende tu piso al precio justo.</p><span class="p-cta">Valorar mi piso</span></div><span class="v-piso"><i></i><b>3 hab. · 2 baños · 95 m²</b></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/piso.webp?v=145d658e" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Altura Inmobiliaria</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Inmobiliaria · Benidorm</p><p class="p-titular">Vende tu piso al precio justo.</p><p class="p-sub">Pisos en venta en Benidorm y valoración gratis del tuyo.</p><span class="p-cta">Valorar mi piso</span></div>
+        <span class="p-widget w-precio"><small>3 hab. · 2 baños · 95 m²</small><b>289.000 €</b></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Inmobiliaria · Benidorm</span></p>
@@ -887,9 +933,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="inmobiliaria">
-    <div class="p-vista oscura" aria-hidden="true">
+    <div class="p-vista lado" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Inmobiliaria · Torrevieja</p><p class="p-titular">Tu casa junto al mar.</p><span class="p-cta">Ver pisos</span></div><span class="v-piso"><i></i><b>3 hab. · 2 baños · 95 m²</b></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/mar.webp?v=1407bd4e" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Salinas Homes</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Inmobiliaria · Torrevieja</p><p class="p-titular">Tu casa junto al mar.</p><p class="p-sub">Casas junto al mar con visita por videollamada.</p><span class="p-cta">Ver pisos</span></div>
+        <span class="p-widget w-idiomas"><b>Idiomas</b><span><i class="si">ES</i><i>EN</i><i>FR</i><i>NL</i></span></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Inmobiliaria · Torrevieja</span></p>
@@ -908,9 +959,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="locales">
-    <div class="p-vista oscura" aria-hidden="true">
+    <div class="p-vista lado" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Peluquería · Alicante</p><p class="p-titular">Tu pelo, en buenas manos.</p><span class="p-cta">Pedir cita</span></div><span class="v-abierto"><i></i>Abierto hoy<b>9:00 – 20:00</b></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/pelu.webp?v=7ac9bac0" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Estudio Raíz</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Peluquería · Alicante</p><p class="p-titular">Tu pelo, en buenas manos.</p><p class="p-sub">Corte, color y peinados con cita online.</p><span class="p-cta">Pedir cita</span></div>
+        <span class="p-widget v-abierto"><span><i></i>Abierto hoy</span><b>9:00 – 20:00</b></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Peluquería · Alicante</span></p>
@@ -929,9 +985,14 @@ html.precarga .precarga-capa{
       <p class="nota al-pie">Proyecto de muestra: no es un cliente real.</p>
     </div>
   </article><article class="proyecto" data-cat="locales">
-    <div class="p-vista" aria-hidden="true">
+    <div class="p-vista fondo" aria-hidden="true">
       <div class="p-barra"><span class="nav-puntos"><i></i><i></i><i></i></span><span class="p-url"></span></div>
-      <div class="p-pagina"><div><p class="p-ante">Taller · Mutxamel</p><p class="p-titular">Tu coche listo, sin esperas.</p><span class="p-cta">Pedir cita</span></div><span class="v-abierto"><i></i>Abierto hoy<b>9:00 – 20:00</b></span></div>
+      <div class="p-web">
+        <img class="p-foto" src="img/muestras/taller.webp?v=cecd0610" alt="" width="880" height="563" loading="lazy" decoding="async">
+        <div class="p-nav"><span class="p-marca"><i></i>Taller Ruta</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+        <div class="p-hero"><p class="p-ante">Taller · Mutxamel</p><p class="p-titular">Tu coche listo, sin esperas.</p><p class="p-sub">Revisión, pre-ITV y neumáticos sin esperas.</p><span class="p-cta">Pedir cita</span></div>
+        <span class="p-widget v-abierto"><span><i></i>Abierto hoy</span><b>9:00 – 20:00</b></span>
+      </div>
     </div>
     <div class="proyecto-info">
       <p class="proyecto-meta"><span class="muestra">Muestra</span><span>Taller · Mutxamel</span></p>
@@ -1058,7 +1119,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=96bbc7f4" defer></script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=9269af0a" defer></script>
 <script src="js/main.js?v=254d866a" defer></script>
 </body>
 </html>
