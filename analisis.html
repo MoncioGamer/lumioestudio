@@ -449,6 +449,13 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
 .banda{background:var(--grano),#111111;color:#fff;overflow:hidden}
 .banda::before{content:"";position:absolute;left:64%;top:44%;width:min(1100px,150vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(249,87,34,.16),rgba(249,87,34,.05) 52%,rgba(249,87,34,0));pointer-events:none}
 .banda>*{position:relative}
+.js .banda.sube{opacity:0;translate:0 140px;scale:.92;border-radius:44px;transition:opacity .5s ease,translate 1.2s cubic-bezier(.16,1,.3,1),scale 1.2s cubic-bezier(.16,1,.3,1),border-radius 1.2s cubic-bezier(.16,1,.3,1)}
+.js .banda.sube.visto{opacity:1;translate:0 0;scale:1;border-radius:0}
+.js .banda.sube :is(.banda-eslogan,.banda-eslogan em,.banda-sitio){opacity:0;translate:0 70px;transition:opacity .8s ease,translate 1.1s cubic-bezier(.16,1,.3,1)}
+.js .banda.sube.visto :is(.banda-eslogan,.banda-eslogan em,.banda-sitio){opacity:1;translate:0 0}
+.js .banda.sube.visto .banda-eslogan{transition-delay:.25s}
+.js .banda.sube.visto .banda-eslogan em{transition-delay:.45s}
+.js .banda.sube.visto .banda-sitio{transition-delay:.7s}
 .banda-eslogan{font-size:clamp(36px,5.3vw,82px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:14.5em}
 .banda-eslogan em{display:block;margin-top:.24em;font-weight:500;color:var(--naranja)}
 .banda-sitio{display:flex;align-items:center;gap:12px;margin-top:clamp(36px,5vw,64px);padding-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;line-height:1.45;color:rgba(255,255,255,.64);max-width:760px}
@@ -708,6 +715,7 @@ html:has(.ficha[open]){overflow:hidden}
   html{scroll-behavior:auto}
   *{transition:none!important}
   .js .aparece{opacity:1;translate:0 0}
+  .js .banda.sube,.js .banda.sube *{opacity:1;translate:0 0;scale:1;border-radius:0}
   .grafico,.grafico *{animation:none!important}
 }
 .precarga-capa{display:none}
@@ -780,6 +788,6 @@ html.precarga .precarga-capa{
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
 <script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=42db12dc" defer></script>
-<script src="js/main.js?v=0e23600b" defer></script>
+<script src="js/main.js?v=65f01611" defer></script>
 </body>
 </html>

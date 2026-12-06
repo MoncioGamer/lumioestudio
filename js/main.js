@@ -93,8 +93,8 @@
     const ver = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); }
     }), { threshold: 0.12 });
-    $$('.aparece').forEach(el => ver.observe(el));
-  } else $$('.aparece').forEach(el => el.classList.add('visto'));
+    $$('.aparece, .sube').forEach(el => ver.observe(el));
+  } else $$('.aparece, .sube').forEach(el => el.classList.add('visto'));
 
   const carril = $('.carril');
   // Cada clic avanza una tarjeta desde donde iba a parar el anterior: así varios clics
