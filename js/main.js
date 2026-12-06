@@ -254,7 +254,14 @@
     rango.addEventListener('input', () => { pararPista(); poner(+rango.value); });
     rango.addEventListener('focus', pararPista);
 
-    new ResizeObserver(([e]) => { ancho = e.contentRect.width; pintarC(); }).observe(comparador);
+    // La web de antes no se adapta: se maqueta a 1000 px y se encoge entera si no cabe
+    const antesTodo = $('.a-todo', comparador);
+    new ResizeObserver(([e]) => {
+      ancho = e.contentRect.width;
+      antesTodo.style.setProperty('--esc', Math.min(1, ancho / 1000).toFixed(4));
+      comparador.classList.toggle('escala', ancho < 750);
+      pintarC();
+    }).observe(comparador);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         comparador.classList.toggle('cerca', e.isIntersecting);
@@ -262,6 +269,31 @@
         if (!e.isIntersecting && pista) { pararPista(); poner(50); fijarValor(); }
       }, { rootMargin: '300px 0px' }).observe(comparador);
     } else comparador.classList.add('cerca');
+
+    // La web de antes carga a trozos la primera vez que asoma (sin animaciones, ya cargada)
+    if (quieto || !('IntersectionObserver' in window)) comparador.classList.add('cargada');
+    else {
+      const vigia = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        vigia.disconnect();
+        comparador.classList.add('cargada');
+      }, { threshold: 0.3 });
+      vigia.observe(comparador);
+    }
+
+    // Ver como ordenador o como móvil
+    const navegador = comparador.closest('.navegador');
+    const modos = document.querySelectorAll('[data-modo]');
+    for (const b of modos) b.addEventListener('click', () => {
+      const movil = b.dataset.modo === 'movil';
+      if (movil === navegador.classList.contains('telefono')) return;
+      const cambiar = () => {
+        navegador.classList.toggle('telefono', movil);
+        for (const o of modos) o.setAttribute('aria-pressed', o === b);
+      };
+      if (!quieto && document.startViewTransition) document.startViewTransition(cambiar);
+      else cambiar();
+    });
 
     // Invitación: al aparecer en pantalla se mueve solo una vez (50 → 68 → 32 → 50)
     if (!quieto && 'IntersectionObserver' in window) {
