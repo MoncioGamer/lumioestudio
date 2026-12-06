@@ -187,16 +187,17 @@ h3{font-size:22px}
 .a-titulo{font:clamp(15px,2cqw,22px) Arial,sans-serif;color:#6b7884;margin-bottom:8px}
 .a-texto{text-align:justify;color:#777;margin-bottom:12px;max-width:62ch}
 .a-boton{display:inline-block;background:#dedede;border:1px solid #bdbdbd;color:#8d8d8d;font-size:.95em;padding:4px 10px;border-radius:2px}
-.a-foto{position:relative;aspect-ratio:4/3;border:1px solid #bbb;background:repeating-linear-gradient(45deg,#e2e2e2 0 8px,#d8d8d8 8px 16px);overflow:hidden}
-.a-rota{position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:5px;font-size:.85em;color:#888;z-index:1}
-.a-rota svg{width:14px;height:14px}
-.a-imagen{position:absolute;left:38%;top:42%;width:90%;height:90%;border-radius:4px;background:linear-gradient(160deg,#aeb1ab,#838782 60%,#6b6a66);transform:rotate(-4deg)}
+.a-foto{display:flex;flex-direction:column;gap:4px;padding:4px;background:#fff;border:3px ridge #cfccc3;box-shadow:3px 3px 0 #b9b6ab}
+.a-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:fill;filter:saturate(1.5) contrast(1.2) brightness(1.07) sepia(.14)}
+.a-pie-foto{font:italic .9em 'Times New Roman',Times,serif;color:#7a7a7a;text-align:center}
 .a-pie{font-size:.8em;color:#999;text-align:center;padding:8px 12px 44px;border-top:1px solid #d5d3cb}
-.vista.despues{display:flex;flex-direction:column;padding:clamp(16px,2.6cqw,34px) clamp(18px,3.4cqw,46px) clamp(52px,6cqw,64px);background:#fff;color:#111}
+.vista.despues{isolation:isolate;display:flex;flex-direction:column;padding:clamp(16px,2.6cqw,34px) clamp(18px,3.4cqw,46px) clamp(52px,6cqw,64px);background:#fff;color:#111}
 .d-luz{position:absolute;right:-12%;top:-30%;width:62cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(249,87,34,.16),rgba(249,87,34,.05) 60%,transparent);pointer-events:none}
 .d-cab{position:relative;display:flex;align-items:center;justify-content:space-between}
 .d-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(15px,1.9cqw,21px);letter-spacing:-.02em}
 .d-logo i{width:.62em;height:.62em;border-radius:50%;background:#f95722}
+.d-links{display:none;gap:2.4cqw;margin:0 2.6cqw 0 auto;font-size:clamp(11px,1.2cqw,13.5px);color:#555}
+.d-links i{font-style:normal}
 .d-contactar{border:1px solid #111;border-radius:99px;padding:.45em 1.1em;font-weight:600;font-size:clamp(11px,1.25cqw,14px)}
 .d-hero{position:relative;margin-top:clamp(18px,4.6cqw,58px);max-width:min(560px,100%)}
 .d-ante{font-size:clamp(10px,1.1cqw,13px);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#f95722;margin-bottom:.7em}
@@ -206,7 +207,9 @@ h3{font-size:22px}
 .d-cta svg{width:1.25em;height:1.25em}
 .d-confianza{display:flex;align-items:center;gap:6px;margin-top:.9em;font-size:clamp(10.5px,1.1cqw,12.5px);color:#666}
 .d-confianza i{width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
-.d-bento{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2cqw,14px);margin-top:auto;max-width:620px}
+.d-foto{position:relative;flex:1;min-height:0;margin-top:clamp(14px,2.4cqw,26px);border-radius:clamp(12px,1.6cqw,20px);overflow:hidden;background:#eee}
+.d-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.d-bento{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2cqw,14px);margin:-42px 10px 0;max-width:620px}
 .d-tarjeta{background:#fff;border:1px solid #eaeaea;border-radius:14px;padding:clamp(10px,1.5cqw,18px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -14px rgba(0,0,0,.12)}
 .d-tarjeta small{display:block;font-size:clamp(10px,1.05cqw,12.5px);color:#6b6b6b;line-height:1.3}
 .d-nota{font-weight:600;font-size:clamp(20px,2.8cqw,32px);line-height:1;letter-spacing:-.02em}
@@ -221,15 +224,19 @@ h3{font-size:22px}
 .tirador svg{width:22px;height:22px}
 .comparador:hover .tirador,.comparador.arrastrando .tirador{scale:1.14}
 @container (min-width:700px){
-  .vista.despues{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);grid-template-rows:auto 1fr;column-gap:4cqw}
+  .vista.despues{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:4cqw}
   .d-cab{grid-column:1 / -1}
-  .d-hero{align-self:center;margin-top:0}
-  .d-bento{align-self:center;justify-self:end;width:100%;max-width:340px;grid-template-columns:1fr;margin-top:0}
+  .d-links{display:flex}
+  .d-hero{grid-column:1;grid-row:2;align-self:center;margin-top:0}
+  .d-foto{grid-column:2;grid-row:2}
+  .d-bento{grid-column:2;grid-row:2;align-self:end;justify-self:stretch;max-width:none;margin:0 1.4cqw 1.4cqw}
+  .d-bento .d-tarjeta{padding:clamp(9px,1.2cqw,14px)}
 }
 @container (max-width:560px){
   .a-cab{padding:10px 12px}
   .a-cuerpo{grid-template-columns:1fr;padding:12px;gap:12px}
-  .a-foto{aspect-ratio:16/7}
+  .a-foto img{aspect-ratio:16/6}
+  .d-sub{display:none}
   .a-texto{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
   .a-pie{padding-bottom:46px}
   .d-hero{margin-top:22px}
@@ -721,7 +728,7 @@ html.precarga .precarga-capa{
     <div class="comparador">
       <div class="vista despues" aria-hidden="true">
         <span class="d-luz"></span>
-        <div class="d-cab"><span class="d-logo"><i></i>alba</span><span class="d-contactar">Contactar</span></div>
+        <div class="d-cab"><span class="d-logo"><i></i>alba</span><span class="d-links"><i>Tratamientos</i><i>Equipo</i><i>Precios</i></span><span class="d-contactar">Contactar</span></div>
         <div class="d-hero">
           <p class="d-ante">Fisioterapia · Cita en 24 h</p>
           <p class="d-titulo">Vuelve a moverte sin dolor.</p>
@@ -729,6 +736,7 @@ html.precarga .precarga-capa{
           <span class="d-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1.2-1.2-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg>Escribir por WhatsApp</span>
           <span class="d-confianza"><i></i>Respuesta en menos de 5 min</span>
         </div>
+        <div class="d-foto"><img src="img/comparar/despues.webp?v=ef3a1978" alt="" width="900" height="760" loading="lazy" decoding="async"></div>
         <div class="d-bento">
           <div class="d-tarjeta"><p class="d-nota">4,9 <span>★</span></p><p class="d-estrellas">★★★★★</p><small>128 reseñas verificadas en Google</small></div>
           <div class="d-tarjeta d-reserva"><small>Reserva en 1 clic · Sin llamadas</small><p class="d-hora"><span>Mañana</span><b>10:30</b><em>Reservar</em></p></div>
@@ -749,7 +757,7 @@ html.precarga .precarga-capa{
               <p class="a-texto">Bienvenidos a nuestra web. Somos una empresa con amplia experiencia en el sector, ofreciendo a nuestros clientes un servicio de calidad, profesional y personalizado. Nuestro equipo de profesionales altamente cualificados trabaja día a día para ofrecer las mejores soluciones adaptadas a las necesidades de cada cliente. No dude en contactar con nosotros para solicitar más información sobre nuestros servicios y tarifas.</p>
               <span class="a-boton">Más información</span>
             </div>
-            <div class="a-foto"><span class="a-rota"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2z" fill="#fff" stroke="#999"/><path d="M4 11l3-3 2 2 3-4" fill="none" stroke="#9a7373" stroke-width="1.2"/></svg>foto_clinica_final2.jpg</span><span class="a-imagen"></span></div>
+            <div class="a-foto"><img src="img/comparar/antes.jpg?v=7398edcc" alt="" width="240" height="135" loading="lazy" decoding="async"><span class="a-pie-foto">Nuestras instalaciones</span></div>
           </div>
           <p class="a-pie">© 2014 Alba Fisioterapia S.L. · Todos los derechos reservados · Aviso legal · Mapa web</p>
         </div>
@@ -1119,7 +1127,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=9269af0a" defer></script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=c163b892" defer></script>
 <script src="js/main.js?v=254d866a" defer></script>
 </body>
 </html>
