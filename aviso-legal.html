@@ -132,7 +132,7 @@ h3{font-size:22px}
 @keyframes radar-respira{50%{scale:1.45;opacity:.55}}
 .icono{stroke-width:1.5}
 .icono .traza{stroke-dasharray:1}
-.icono :is(.nodo,.pulso,.onda,.vigia){transform-box:fill-box;transform-origin:center}
+.icono :is(.nodo,.pulso,.onda){transform-box:fill-box;transform-origin:center}
 .icono .nodo,.icono .foto rect{fill:#111111}
 .icono .celda{opacity:.18}
 :is(.carta:hover,.anda .en-vista) .icono .traza{animation:trazar 1s cubic-bezier(.6,0,.2,1) calc(var(--i,0) * 90ms) both}
@@ -141,7 +141,6 @@ h3{font-size:22px}
 :is(.carta:hover,.anda .en-vista) .icono .celda{animation:celda .6s ease .55s both}
 :is(.carta:hover,.anda .en-vista) .icono .foto{animation:foto-cae .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0) * 160ms) both}
 :is(.carta:hover,.anda .en-vista) .icono .onda{animation:onda 2.4s ease-out calc(var(--i,0) * 400ms) infinite both}
-:is(.carta:hover,.anda .en-vista) .icono .vigia{animation:radar-gira 9s linear infinite}
 @keyframes trazar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes nodo-aparece{from{scale:.3;opacity:0}}
 @keyframes latido{50%{scale:1.35}}
@@ -382,8 +381,6 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .plan.principal .cifra small{color:rgba(255,255,255,.6)}
 .plan.principal li{border-top-color:rgba(255,255,255,.08)}
 .planes-progreso{display:none}
-.extra{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:center;margin-top:20px;background:#fff;border-radius:22px;padding:26px 32px}
-.extra strong{font-size:26px;white-space:nowrap}
 .quien{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
 .quien div{border-radius:22px;padding:34px;background:var(--suave)}
 .quien div:first-child{background:var(--tinta);color:#fff}
@@ -640,7 +637,7 @@ html:has(.ficha[open]){overflow:hidden}
   .menu a{font-size:18px;padding:14px 0}
   html:not(.js) .menu,html:not(.js) .abrir-menu{display:none}
   .js .portada-pagina .cabecera:not(.fija) .marca{opacity:0}
-  .servicios,.dos,.quien,.dudas,.columnas,.pie-rejilla,.portada-pie,.extra{grid-template-columns:minmax(0,1fr)}
+  .servicios,.dos,.quien,.dudas,.columnas,.pie-rejilla,.portada-pie{grid-template-columns:minmax(0,1fr)}
   h2{font-size:clamp(30px,8.4vw,40px)}
   .seccion{padding-top:72px;padding-bottom:72px}
   .entradilla{font-size:18px}
@@ -696,7 +693,6 @@ html:has(.ficha[open]){overflow:hidden}
   .plan .micro{margin-top:10px}
   .plan.principal{order:-1}
   .planes-progreso{display:block;max-width:180px;margin:18px auto 0}
-  .extra{padding:22px;gap:8px}
   .quien{margin-top:28px;gap:12px}
   .quien div{padding:24px}
   summary{padding:20px 0;font-size:19px}
@@ -791,7 +787,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=42db12dc" defer></script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=b665267e" defer></script>
 <script src="js/main.js?v=65f01611" defer></script>
 </body>
 </html>
