@@ -169,6 +169,15 @@
         const datos = $('.ficha-datos', t).cloneNode(true);
         cuerpo.replaceChildren($('.p-vista', t).cloneNode(true), ...datos.childNodes);
         $('h3', cuerpo).id = 'ficha-titulo';
+        const demo = $('.demo', cuerpo);
+        if (demo) {
+          // Etiqueta y título van a la columna libre junto a la demo
+          $('.demo-lado', demo).append($('.proyecto-meta', cuerpo), $('h3', cuerpo));
+          prepararDemo(demo, $('.p-vista', cuerpo));
+        }
+        // El botón lleva al análisis con el sector ya escrito
+        const cta = $('.ficha-cta', ficha);
+        if (cta) cta.href = t.dataset.sector ? `analisis.html?sector=${encodeURIComponent(t.dataset.sector)}` : 'analisis.html';
         // Lo que va debajo del botón (la nota de «muestra»; el proyecto real no la lleva)
         $('.ficha-pie-extra', ficha).replaceChildren(...$$('.al-pie', cuerpo));
         origen = $('.proyecto-abrir', t);
@@ -182,6 +191,102 @@
       // Al cambiar de idioma, la copia abierta quedaría en el idioma anterior
       addEventListener('lumio:idioma', () => { if (ficha.open) ficha.close(); });
     }
+  }
+
+  // Cinta de oficios: se para fuera de pantalla y con su botón (también en el móvil)
+  const oficios = $('.oficios');
+  if (oficios) {
+    const pausa = $('.cinta-pausa', oficios);
+    pausa?.addEventListener('click', () => {
+      oficios.classList.toggle('parada');
+    });
+    if ('IntersectionObserver' in window)
+      new IntersectionObserver(([e]) => oficios.classList.toggle('fuera', !e.isIntersecting)).observe(oficios);
+  }
+
+  // Demo de la ficha: un trocito de la web de muestra que se puede tocar.
+  // El HTML trae todos los textos (traducidos por idioma.js); aquí solo se cambian estados.
+  function prepararDemo(demo, vista) {
+    const inicial = $('.demo-caja', demo).cloneNode(true);
+    const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const limpio = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    const latir = el => { if (!quieto) { el.classList.remove('cambia'); void el.offsetWidth; el.classList.add('cambia'); } };
+    const poner = (out, valor) => {
+      if (!out || out.textContent === valor) return;
+      out.textContent = valor;
+      latir(out);
+    };
+    function calcular(caja, aviso) {
+      const pulsados = $$('button[aria-pressed="true"]', caja);
+      const total = pulsados.reduce((s, b) => s + (+b.dataset.precio || 0), 0);
+      if (caja.hasAttribute('data-rango')) {
+        poner($('output[data-min]', caja), miles(Math.round(total * .95 / 1000) * 1000));
+        poner($('output[data-max]', caja), miles(Math.round(total * 1.05 / 1000) * 1000));
+      } else if ($('[data-precio]', caja)) poner($('output', caja), miles(total));
+      const reloj = $('[data-tiempo]', caja);
+      if (reloj) {
+        const m = pulsados.reduce((s, b) => s + (+b.dataset.minutos || 0), 0);
+        reloj.textContent = m >= 60 ? `${Math.floor(m / 60)}\u00a0h${m % 60 ? `\u00a0${m % 60}\u00a0min` : ''}` : `${m}\u00a0min`;
+        $('[data-accion]', caja).disabled = !m;
+      }
+      // Web en otro idioma: cambia el titular y el botón de la vista de arriba
+      const lengua = $('[data-titular][aria-pressed="true"]', caja);
+      if (lengua && vista) {
+        const tit = $('.p-titular', vista);
+        if (tit.textContent !== lengua.dataset.titular) {
+          const d = lengua.dataset;
+          const cambios = [[tit, d.titular], [$('.p-cta', vista), d.cta], [$('.p-ante', vista), d.ante], [$('.p-sub', vista), d.sub]];
+          $$('.p-links i', vista).forEach((el, i) => cambios.push([el, d.links.split('|')[i]]));
+          for (const [el, texto] of cambios) {
+            if (!el || !texto) continue;
+            el.textContent = texto;
+            if (aviso) latir(el);
+          }
+          vista.lang = lengua.lang;
+        }
+      }
+    }
+    function terminar(caja, resumen) {
+      $('.demo-resumen', caja).textContent = resumen;
+      caja.classList.add('hecho');
+      // El foco va al mensaje final: así el lector de pantalla lo lee entero
+      $('.demo-fin p', caja).focus({ preventScroll: true });
+    }
+    demo.onclick = e => {
+      const b = e.target.closest('button');
+      const caja = $('.demo-caja', demo);
+      if (!b || !caja.contains(b)) return;
+      if (b.hasAttribute('data-reinicio')) {
+        const nueva = inicial.cloneNode(true);
+        caja.replaceWith(nueva);
+        calcular(nueva, true);
+        $('button', nueva)?.focus({ preventScroll: true });
+        return;
+      }
+      const grupo = b.closest('[data-grupo]');
+      if (grupo) {
+        $$('button', grupo).forEach(o => o.setAttribute('aria-pressed', o === b));
+        if (b.dataset.dia) caja.dataset.dia = b.dataset.dia;
+        if (b.dataset.i) b.closest('.demo-juego').dataset.i = b.dataset.i;
+      } else if (b.closest('[data-multi]')) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+      if (b.hasAttribute('data-sig')) {
+        b.setAttribute('aria-pressed', 'true');
+        const n = +caja.dataset.paso + 1;
+        if (n > 3) terminar(caja, $$('.demo-paso [aria-pressed="true"]', caja).map(limpio).join(' · '));
+        else {
+          caja.dataset.paso = n;
+          $(`.demo-paso[data-n="${n}"] button`, caja)?.focus({ preventScroll: true });
+        }
+      } else if (b.hasAttribute('data-hora')) {
+        terminar(caja, `${limpio($('[data-grupo] [aria-pressed="true"]', caja))} · ${limpio(b)}`);
+      } else if (b.hasAttribute('data-accion')) {
+        const precio = $$('.demo-precios>span', caja).find(el => getComputedStyle(el).display !== 'none');
+        const partes = [...$$('[data-grupo] [aria-pressed="true"], [data-multi] [aria-pressed="true"] span', caja).map(limpio),
+          limpio(precio || $('.demo-total b', caja)), limpio($('[data-tiempo]', caja))];
+        terminar(caja, partes.filter(Boolean).join(' · '));
+      } else calcular(caja, true);
+    };
+    calcular($('.demo-caja', demo));
   }
 
   // «Cómo trabajo»: gráficos parados fuera de pantalla y, en pantallas táctiles,
@@ -333,6 +438,37 @@
       li.append(a);
       lista.append(li);
     }
+  }
+
+  // A qué se dedica: viene de la cinta de oficios o de una ficha (?sector=…) y hay atajos
+  const sector = $('#sector');
+  if (sector) {
+    const campo = sector.closest('.campo-sector');
+    const t = s => (window.lumioTexto || (x => x))(s);
+    const rapidos = $$('.rapidos [data-sector]');
+    const marcar = () => rapidos.forEach(b => b.setAttribute('aria-pressed', b.textContent.trim() === sector.value.trim()));
+    let pedido = (new URLSearchParams(location.search).get('sector') || '').slice(0, 60).trim();
+    let mostrado = '';
+    if (pedido) {
+      sector.value = mostrado = t(pedido);
+      campo.classList.add('prellenado');
+    }
+    rapidos.forEach(b => b.addEventListener('click', () => {
+      sector.value = b.textContent.trim();
+      pedido = '';
+      campo.classList.remove('prellenado');
+      marcar();
+      $('[name=zona]')?.focus();
+    }));
+    sector.addEventListener('input', () => { campo.classList.remove('prellenado'); marcar(); });
+    // Al cambiar de idioma, lo que puso la web cambia con ella (lo que escribió la persona, no)
+    addEventListener('lumio:idioma', () => {
+      const elegido = rapidos.find(b => b.getAttribute('aria-pressed') === 'true');
+      if (elegido) sector.value = elegido.textContent.trim();
+      else if (pedido && sector.value === mostrado) sector.value = mostrado = t(pedido);
+      marcar();
+    });
+    marcar();
   }
 
   // El formulario no guarda nada: abre WhatsApp o el correo con el mensaje escrito
