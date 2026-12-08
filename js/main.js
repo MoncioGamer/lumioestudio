@@ -13,6 +13,39 @@
   const pie = $('.pie');
   const menu = $('.menu');
 
+  // Portada: entra al subir la cortinilla de la pantalla de carga (o al cargar si no la hay)
+  // y la escena se inclina un poco hacia el ratón
+  const portada = $('.portada');
+  if (portada) {
+    const escena = $('.escena');
+    // La escena (en móvil, bajo el texto) empieza su historia al quedar a la vista
+    const verEscena = () => {
+      if (!escena) return;
+      if (!('IntersectionObserver' in window)) return escena.classList.add('entra');
+      const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { escena.classList.add('entra'); ojo.disconnect(); } }, { threshold: 0.35 });
+      ojo.observe(escena);
+    };
+    let entrada = false;
+    const entrar = () => {
+      if (entrada) return;
+      entrada = true;
+      requestAnimationFrame(() => { portada.classList.add('entra'); verEscena(); });
+    };
+    if (document.documentElement.classList.contains('precarga')) {
+      addEventListener('lumio:revela', entrar, { once: true });
+      setTimeout(entrar, 9500);   // por si la pantalla de carga no llegara a arrancar
+    } else entrar();
+    if (escena && !quieto && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      portada.addEventListener('pointermove', e => {
+        const r = escena.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) / innerWidth, y = (e.clientY - r.top - r.height / 2) / innerHeight;
+        escena.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+        escena.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
+      }, { passive: true });
+      portada.addEventListener('pointerleave', () => { escena.style.removeProperty('--ry'); escena.style.removeProperty('--rx'); });
+    }
+  }
+
   const wa = $('[data-wa]');
   if (wa && whatsapp) { wa.href = `https://wa.me/${whatsapp}`; wa.hidden = false; }
 

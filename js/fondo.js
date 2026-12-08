@@ -48,6 +48,12 @@
   }
   // Centro (x, y) y diámetro d del anillo, en coordenadas de la portada
   function colocar(w, h) {
+    // Con escena (navegador de muestra), el anillo la rodea como un halo
+    const escena = portada.querySelector('.escena');
+    if (escena) {
+      const base = portada.getBoundingClientRect(), r = escena.getBoundingClientRect();
+      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, d: clamp(r.width * 1.22, 320, 1000) };
+    }
     if (innerWidth <= 900) {
       // Móvil: 80vw, centrado en vertical y asomando por la derecha. Va desenfocado y
       // más tenue (lo pone el CSS), así que puede quedar detrás del texto.
