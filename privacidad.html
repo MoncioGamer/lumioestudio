@@ -70,6 +70,9 @@ h3{font-size:22px}
 .portada-botones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:34px}
 .boton-linea{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;border:1.5px solid rgba(17,17,17,.2);font-weight:600;font-size:15px;text-decoration:none;transition:border-color .25s,background .25s}
 .boton-linea:hover{border-color:var(--tinta);background:#fff}
+.portada-plazas{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--gris)}
+.portada-plazas::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18);flex:none}
+.portada-plazas b{color:var(--tinta)}
 .escena{position:relative;perspective:1600px;padding:46px 2% 92px 6%}
 .esc-nav{position:relative;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 50px 90px -40px rgba(17,17,17,.45),0 0 0 1px rgba(17,17,17,.07);transform:rotateY(calc(-11deg + var(--ry,0deg))) rotateX(calc(5deg + var(--rx,0deg)));transition:transform .9s cubic-bezier(.16,1,.3,1)}
 .esc-barra{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#f3f2f0;border-bottom:1px solid rgba(17,17,17,.06)}
@@ -140,7 +143,7 @@ h3{font-size:22px}
 .esc-wa{width:36px;height:36px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}
 .esc-wa svg{width:22px;height:22px}
 .esc-whats time{font-size:11.5px;color:#8a8a8a;white-space:nowrap}
-@media (min-width:901px) and (max-width:1200px){
+@media (min-width:901px) and (max-width:1360px){
   .cabecera{column-gap:28px}
   .menu{gap:22px}
   .esc-tarjeta{font-size:13px;padding:10px 13px;gap:10px}
@@ -160,6 +163,7 @@ h3{font-size:22px}
   .js .portada-texto > :nth-child(2){animation-delay:.08s}
   .js .portada-texto > :nth-child(3){animation-delay:.16s}
   .js .portada-texto > :nth-child(4){animation-delay:.24s}
+  .js .portada-texto > :nth-child(5){animation-delay:.32s}
   .js .cifras li{animation-delay:calc(.5s + var(--i,0) * .08s)}
   .js .cifras li:nth-child(2){--i:1}
   .js .cifras li:nth-child(3){--i:2}
@@ -883,6 +887,23 @@ html:has(.ficha[open]){overflow:hidden}
 .cinta a:hover::after,.cinta a:focus-visible::after{width:1em;opacity:1}
 .oficios-cintas:hover .cinta,.oficios-cintas:focus-within .cinta,.oficios.parada .cinta,.oficios.fuera .cinta{animation-play-state:paused}
 @keyframes cinta{to{translate:-50% 0}}
+.regalo{display:flex;align-items:center;gap:18px;max-width:720px;margin:28px auto 0;padding:18px 22px;border-radius:18px;background:#fff6f1;box-shadow:inset 0 0 0 1.5px rgba(249,87,34,.35)}
+.regalo-icono{width:48px;height:48px;border-radius:14px;background:var(--naranja);display:grid;place-items:center;flex:none}
+.regalo-icono svg{width:26px;height:26px;fill:none;stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.regalo p{font-size:15.5px;line-height:1.45;color:#3a3a3a}
+.regalo b{color:var(--tinta)}
+.radio-incluye .regalo{margin:28px 0 0}
+.yo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.yo-cara{aspect-ratio:4/5;max-width:420px;width:100%;border-radius:28px;overflow:hidden;background:#111;position:relative}
+.yo-cara img{width:100%;height:100%;object-fit:cover}
+.yo-inicial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(120px,16vw,220px);font-weight:700;letter-spacing:-.06em;color:#fff;background:radial-gradient(circle at 70% 25%,rgba(249,87,34,.55),transparent 55%),#111}
+.yo-inicial i{font-style:normal;color:var(--naranja)}
+.yo h2{margin-bottom:18px}
+.yo .entradilla{max-width:40ch}
+.yo-datos{list-style:none;display:grid;gap:14px;margin-top:30px;max-width:52ch}
+.yo-datos li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}
+.yo-datos .check{width:20px;height:20px;flex:none;margin-top:2px;fill:none;stroke:var(--naranja);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.yo-datos a{font-weight:600;text-underline-offset:3px}
 .sinceros{background:var(--grano),#111111;color:#fff;overflow:hidden}
 .sinceros::before{content:"";position:absolute;left:78%;top:62%;width:min(1000px,140vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(249,87,34,.18),rgba(249,87,34,.05) 55%,rgba(249,87,34,0));pointer-events:none}
 .sinceros>*{position:relative}
@@ -1001,6 +1022,10 @@ html:has(.ficha[open]){overflow:hidden}
   .sinceros-ahora .boton{display:flex}
   .sinceros-ahora .boton .texto{flex:1;justify-content:center;white-space:nowrap;padding-inline:18px}
   .garantias{flex-direction:column;align-items:flex-start;gap:12px;margin-top:32px}
+  .regalo{align-items:flex-start;padding:16px;gap:14px}
+  .regalo-icono{width:42px;height:42px}
+  .yo{grid-template-columns:minmax(0,1fr)}
+  .yo-cara{max-width:none;aspect-ratio:16/11}
   .ficha-cuerpo>.demo{grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 14px 0}
   .demo-lado{display:contents}
   .demo-rotulo{order:-1;padding:0 4px}
@@ -1054,7 +1079,7 @@ html.precarga .precarga-capa{
       <li><a href="index.html#proyectos">Proyectos</a></li>
       <li><a href="index.html#precios">Precios</a></li>
       <li><a href="index.html#dudas">Dudas</a></li>
-      <li><a href="analisis.html">Análisis gratis</a></li>
+      <li><a href="analisis.html">Demostración gratis</a></li>
       <li class="menu-idioma"><div class="idioma" role="group" aria-label="Idioma"><button type="button" data-idioma="es" aria-pressed="true" aria-label="Español" lang="es">ES</button><span aria-hidden="true">/</span><button type="button" data-idioma="ro" aria-pressed="false" aria-label="Română" lang="ro">RO</button></div></li>
     </ul>
   </nav>
@@ -1067,7 +1092,7 @@ html.precarga .precarga-capa{
 <h1>Privacidad y cookies</h1>
 
 <h2>Responsable</h2><p>Ramón Voiculescu Padure, NIF 38188946E, Calle Ressol, 7. Email: <a href="mailto:nomaressentials@gmail.com">nomaressentials@gmail.com</a>.</p>
-<h2>Qué datos y para qué</h2><p>Los que escribas en el formulario (nombre, negocio, actividad, zona, web y contacto), para preparar el informe que pides y responderte. La base es tu consentimiento, que puedes retirar cuando quieras.</p>
+<h2>Qué datos y para qué</h2><p>Los que escribas en el formulario (nombre, negocio, actividad, zona, web y contacto), para preparar la demostración que pides y responderte. La base es tu consentimiento, que puedes retirar cuando quieras.</p>
 <h2>Cómo se envían</h2><p>El formulario no guarda nada en esta web: abre WhatsApp o tu programa de correo con el mensaje escrito y tú decides si enviarlo. Al enviarlo, ese proveedor trata los datos según sus propias condiciones.</p>
 <h2>Conservación</h2><p>12 meses desde el último contacto, salvo que antes pidas que se borren o que haya que guardarlos más tiempo por una obligación legal.</p>
 <h2>Tus derechos</h2><p>Acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo al email del responsable. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
@@ -1076,7 +1101,7 @@ html.precarga .precarga-capa{
 </div>
 </main>
 <nav class="atajo" aria-label="Contacto rápido">
-  <a class="atajo-principal" href="analisis.html">Análisis gratis</a>
+  <a class="atajo-principal" href="analisis.html">Demostración gratis</a>
   <a class="atajo-wa" data-wa hidden aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1.2-1.2-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 </nav>
 <footer class="pie">
@@ -1084,7 +1109,7 @@ html.precarga .precarga-capa{
     <h2>Hablemos de tu <em>próximo cliente</em></h2>
     <div>
       <h3>Contacto</h3>
-      <ul data-contacto><li><a href="analisis.html">Pide tu análisis</a></li></ul>
+      <ul data-contacto><li><a href="analisis.html">Pide tu demostración</a></li></ul>
     </div>
     <div>
       <h3>Legal</h3>
@@ -1096,8 +1121,8 @@ html.precarga .precarga-capa{
   </div>
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
-<script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=002ff17f" defer></script>
-<script src="js/main.js?v=6dd0ef07" defer></script>
+<script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=4db93cb0" defer></script>
+<script src="js/main.js?v=1e747ba7" defer></script>
 </body>
 </html>

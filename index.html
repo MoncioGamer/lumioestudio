@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Lumio Estudio · Webs y marketing para negocios locales</title>
-<meta name="description" content="Webs, ficha de Google y marketing para negocios locales y autónomos. Análisis gratis en 48 horas.">
+<meta name="description" content="Webs, ficha de Google y marketing para negocios locales y autónomos. Demostración gratis de tu negocio en 48 horas.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Lumio Estudio">
 <meta property="og:title" content="Lumio Estudio · Webs y marketing para negocios locales">
-<meta property="og:description" content="Webs, ficha de Google y marketing para negocios locales y autónomos. Análisis gratis en 48 horas.">
+<meta property="og:description" content="Webs, ficha de Google y marketing para negocios locales y autónomos. Demostración gratis de tu negocio en 48 horas.">
 <link rel="preload" href="fonts/space-grotesk.woff2?v=1cff502a" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ff5a1f' stroke-width='7' stroke-dasharray='8 3'/%3E%3C/svg%3E">
 <style>@font-face{font-family:'Space Grotesk';font-weight:300 700;font-display:swap;src:url(fonts/space-grotesk.woff2?v=1cff502a) format('woff2')}
@@ -70,6 +70,9 @@ h3{font-size:22px}
 .portada-botones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:34px}
 .boton-linea{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;border:1.5px solid rgba(17,17,17,.2);font-weight:600;font-size:15px;text-decoration:none;transition:border-color .25s,background .25s}
 .boton-linea:hover{border-color:var(--tinta);background:#fff}
+.portada-plazas{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:14px;color:var(--gris)}
+.portada-plazas::before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18);flex:none}
+.portada-plazas b{color:var(--tinta)}
 .escena{position:relative;perspective:1600px;padding:46px 2% 92px 6%}
 .esc-nav{position:relative;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 50px 90px -40px rgba(17,17,17,.45),0 0 0 1px rgba(17,17,17,.07);transform:rotateY(calc(-11deg + var(--ry,0deg))) rotateX(calc(5deg + var(--rx,0deg)));transition:transform .9s cubic-bezier(.16,1,.3,1)}
 .esc-barra{display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:#f3f2f0;border-bottom:1px solid rgba(17,17,17,.06)}
@@ -140,7 +143,7 @@ h3{font-size:22px}
 .esc-wa{width:36px;height:36px;border-radius:50%;background:#25d366;display:grid;place-items:center;flex:none}
 .esc-wa svg{width:22px;height:22px}
 .esc-whats time{font-size:11.5px;color:#8a8a8a;white-space:nowrap}
-@media (min-width:901px) and (max-width:1200px){
+@media (min-width:901px) and (max-width:1360px){
   .cabecera{column-gap:28px}
   .menu{gap:22px}
   .esc-tarjeta{font-size:13px;padding:10px 13px;gap:10px}
@@ -160,6 +163,7 @@ h3{font-size:22px}
   .js .portada-texto > :nth-child(2){animation-delay:.08s}
   .js .portada-texto > :nth-child(3){animation-delay:.16s}
   .js .portada-texto > :nth-child(4){animation-delay:.24s}
+  .js .portada-texto > :nth-child(5){animation-delay:.32s}
   .js .cifras li{animation-delay:calc(.5s + var(--i,0) * .08s)}
   .js .cifras li:nth-child(2){--i:1}
   .js .cifras li:nth-child(3){--i:2}
@@ -883,6 +887,23 @@ html:has(.ficha[open]){overflow:hidden}
 .cinta a:hover::after,.cinta a:focus-visible::after{width:1em;opacity:1}
 .oficios-cintas:hover .cinta,.oficios-cintas:focus-within .cinta,.oficios.parada .cinta,.oficios.fuera .cinta{animation-play-state:paused}
 @keyframes cinta{to{translate:-50% 0}}
+.regalo{display:flex;align-items:center;gap:18px;max-width:720px;margin:28px auto 0;padding:18px 22px;border-radius:18px;background:#fff6f1;box-shadow:inset 0 0 0 1.5px rgba(249,87,34,.35)}
+.regalo-icono{width:48px;height:48px;border-radius:14px;background:var(--naranja);display:grid;place-items:center;flex:none}
+.regalo-icono svg{width:26px;height:26px;fill:none;stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.regalo p{font-size:15.5px;line-height:1.45;color:#3a3a3a}
+.regalo b{color:var(--tinta)}
+.radio-incluye .regalo{margin:28px 0 0}
+.yo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.yo-cara{aspect-ratio:4/5;max-width:420px;width:100%;border-radius:28px;overflow:hidden;background:#111;position:relative}
+.yo-cara img{width:100%;height:100%;object-fit:cover}
+.yo-inicial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(120px,16vw,220px);font-weight:700;letter-spacing:-.06em;color:#fff;background:radial-gradient(circle at 70% 25%,rgba(249,87,34,.55),transparent 55%),#111}
+.yo-inicial i{font-style:normal;color:var(--naranja)}
+.yo h2{margin-bottom:18px}
+.yo .entradilla{max-width:40ch}
+.yo-datos{list-style:none;display:grid;gap:14px;margin-top:30px;max-width:52ch}
+.yo-datos li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px;line-height:1.45}
+.yo-datos .check{width:20px;height:20px;flex:none;margin-top:2px;fill:none;stroke:var(--naranja);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.yo-datos a{font-weight:600;text-underline-offset:3px}
 .sinceros{background:var(--grano),#111111;color:#fff;overflow:hidden}
 .sinceros::before{content:"";position:absolute;left:78%;top:62%;width:min(1000px,140vw);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,rgba(249,87,34,.18),rgba(249,87,34,.05) 55%,rgba(249,87,34,0));pointer-events:none}
 .sinceros>*{position:relative}
@@ -1001,6 +1022,10 @@ html:has(.ficha[open]){overflow:hidden}
   .sinceros-ahora .boton{display:flex}
   .sinceros-ahora .boton .texto{flex:1;justify-content:center;white-space:nowrap;padding-inline:18px}
   .garantias{flex-direction:column;align-items:flex-start;gap:12px;margin-top:32px}
+  .regalo{align-items:flex-start;padding:16px;gap:14px}
+  .regalo-icono{width:42px;height:42px}
+  .yo{grid-template-columns:minmax(0,1fr)}
+  .yo-cara{max-width:none;aspect-ratio:16/11}
   .ficha-cuerpo>.demo{grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 14px 0}
   .demo-lado{display:contents}
   .demo-rotulo{order:-1;padding:0 4px}
@@ -1062,7 +1087,7 @@ html.precarga .precarga-capa{
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#precios">Precios</a></li>
       <li><a href="#dudas">Dudas</a></li>
-      <li><a href="analisis.html">Análisis gratis</a></li>
+      <li><a href="analisis.html">Demostración gratis</a></li>
       <li class="menu-idioma"><div class="idioma" role="group" aria-label="Idioma"><button type="button" data-idioma="es" aria-pressed="true" aria-label="Español" lang="es">ES</button><span aria-hidden="true">/</span><button type="button" data-idioma="ro" aria-pressed="false" aria-label="Română" lang="ro">RO</button></div></li>
     </ul>
   </nav>
@@ -1078,9 +1103,10 @@ html.precarga .precarga-capa{
     <h1>Te están buscando.<br><mark>¿Pero te encuentran?</mark></h1>
     <p class="portada-sub">Te ayudo a que quien busca lo que ofreces te encuentre, confíe en ti y te escriba.</p>
     <div class="portada-botones">
-      <a class="boton" href="analisis.html"><span class="texto">Quiero mi análisis gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+      <a class="boton" href="analisis.html"><span class="texto">Quiero mi demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
       <a class="boton-linea" href="#proyectos">Ver proyectos</a>
     </div>
+    <p class="portada-plazas"><b>Gratis</b> · solo 5 demos por semana</p>
   </div>
   <div class="escena" role="img" aria-label="Ejemplo: alguien busca «reforma de baño en Alicante», encuentra el negocio el primero en Google Maps y le escribe por WhatsApp.">
     <div class="esc-nav" aria-hidden="true">
@@ -1110,7 +1136,7 @@ html.precarga .precarga-capa{
   </div>
   <ul class="cifras">
     <li><b>0 €</b><span>por adelantado: pagas al final</span></li>
-    <li><b>48 h</b><span>y tienes tu análisis gratis</span></li>
+    <li><b>48 h</b><span>y tienes tu demo gratis</span></li>
     <li><b>590 €</b><span>tu web completa, precio cerrado</span></li>
     <li><b>ES · RO</b><span>te atiendo en español o en rumano</span></li>
   </ul>
@@ -1125,7 +1151,7 @@ html.precarga .precarga-capa{
   <p class="manifiesto aparece">Quien busca lo que vendes no te encuentra. <em>Encuentra a otro.</em></p>
   <p class="manifiesto aparece">Que te encuentren, que confíen antes de escribir y que lleguen clientes <em>con sentido.</em></p>
   <div class="oficios aparece">
-    <div class="oficios-cab"><p class="oficios-titulo"><b>¿Cuál es tu oficio?</b> Tócalo y empezamos tu análisis con tu oficio ya puesto.</p>
+    <div class="oficios-cab"><p class="oficios-titulo"><b>¿Cuál es tu oficio?</b> Tócalo y empezamos tu demo con tu oficio ya puesto.</p>
     <button type="button" class="cinta-pausa"><span class="si-anda">Pausar</span><span class="si-para">Reanudar</span></button></div>
     <nav class="oficios-cintas" aria-label="Oficios con los que trabajo">
       <div class="cinta"><ul><li><a href="analisis.html?sector=Reformas">Reformas</a></li><li><a href="analisis.html?sector=Fontaner%C3%ADa">Fontanería</a></li><li><a href="analisis.html?sector=Electricidad">Electricidad</a></li><li><a href="analisis.html?sector=Fisioterapia">Fisioterapia</a></li><li><a href="analisis.html?sector=Cl%C3%ADnica%20dental">Clínica dental</a></li><li><a href="analisis.html?sector=Peluquer%C3%ADa">Peluquería</a></li><li><a href="analisis.html?sector=Est%C3%A9tica">Estética</a></li><li><a href="analisis.html?sector=Restaurante">Restaurante</a></li><li><a href="analisis.html?sector=Taller%20mec%C3%A1nico">Taller mecánico</a></li><li aria-hidden="true"><a href="analisis.html?sector=Reformas" tabindex="-1">Reformas</a></li><li aria-hidden="true"><a href="analisis.html?sector=Fontaner%C3%ADa" tabindex="-1">Fontanería</a></li><li aria-hidden="true"><a href="analisis.html?sector=Electricidad" tabindex="-1">Electricidad</a></li><li aria-hidden="true"><a href="analisis.html?sector=Fisioterapia" tabindex="-1">Fisioterapia</a></li><li aria-hidden="true"><a href="analisis.html?sector=Cl%C3%ADnica%20dental" tabindex="-1">Clínica dental</a></li><li aria-hidden="true"><a href="analisis.html?sector=Peluquer%C3%ADa" tabindex="-1">Peluquería</a></li><li aria-hidden="true"><a href="analisis.html?sector=Est%C3%A9tica" tabindex="-1">Estética</a></li><li aria-hidden="true"><a href="analisis.html?sector=Restaurante" tabindex="-1">Restaurante</a></li><li aria-hidden="true"><a href="analisis.html?sector=Taller%20mec%C3%A1nico" tabindex="-1">Taller mecánico</a></li></ul><ul aria-hidden="true"><li aria-hidden="true"><a href="analisis.html?sector=Reformas" tabindex="-1">Reformas</a></li><li aria-hidden="true"><a href="analisis.html?sector=Fontaner%C3%ADa" tabindex="-1">Fontanería</a></li><li aria-hidden="true"><a href="analisis.html?sector=Electricidad" tabindex="-1">Electricidad</a></li><li aria-hidden="true"><a href="analisis.html?sector=Fisioterapia" tabindex="-1">Fisioterapia</a></li><li aria-hidden="true"><a href="analisis.html?sector=Cl%C3%ADnica%20dental" tabindex="-1">Clínica dental</a></li><li aria-hidden="true"><a href="analisis.html?sector=Peluquer%C3%ADa" tabindex="-1">Peluquería</a></li><li aria-hidden="true"><a href="analisis.html?sector=Est%C3%A9tica" tabindex="-1">Estética</a></li><li aria-hidden="true"><a href="analisis.html?sector=Restaurante" tabindex="-1">Restaurante</a></li><li aria-hidden="true"><a href="analisis.html?sector=Taller%20mec%C3%A1nico" tabindex="-1">Taller mecánico</a></li><li aria-hidden="true"><a href="analisis.html?sector=Reformas" tabindex="-1">Reformas</a></li><li aria-hidden="true"><a href="analisis.html?sector=Fontaner%C3%ADa" tabindex="-1">Fontanería</a></li><li aria-hidden="true"><a href="analisis.html?sector=Electricidad" tabindex="-1">Electricidad</a></li><li aria-hidden="true"><a href="analisis.html?sector=Fisioterapia" tabindex="-1">Fisioterapia</a></li><li aria-hidden="true"><a href="analisis.html?sector=Cl%C3%ADnica%20dental" tabindex="-1">Clínica dental</a></li><li aria-hidden="true"><a href="analisis.html?sector=Peluquer%C3%ADa" tabindex="-1">Peluquería</a></li><li aria-hidden="true"><a href="analisis.html?sector=Est%C3%A9tica" tabindex="-1">Estética</a></li><li aria-hidden="true"><a href="analisis.html?sector=Restaurante" tabindex="-1">Restaurante</a></li><li aria-hidden="true"><a href="analisis.html?sector=Taller%20mec%C3%A1nico" tabindex="-1">Taller mecánico</a></li></ul></div>
@@ -1151,15 +1177,15 @@ html.precarga .precarga-capa{
   <div class="dos">
     <div>
       <p class="etiqueta niebla"><span>Cómo trabajo</span></p>
-      <h2>Del análisis a los clientes</h2>
+      <h2>De la demo a los clientes</h2>
     </div>
     <div>
       <p class="entradilla">Un camino corto y por escrito. Hablas siempre con la persona que hace tu web.</p>
-      <a class="boton" href="analisis.html"><span class="texto">Pedir el análisis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+      <a class="boton" href="analisis.html"><span class="texto">Pedir la demo</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
     </div>
   </div>
   <ul class="carril" tabindex="0" aria-label="Pasos del trabajo">
-    <li class="carta destacada"><div><div class="carta-cabeza"><small>Gratis · 48 horas</small><span class="indice">00</span></div><h3>Análisis de tu negocio</h3></div><div class="grafico radar" aria-hidden="true"><svg viewBox="0 0 120 120" class="fijo-radar"><path d="M60 8v18M60 94v18M8 60h18M94 60h18" stroke-width="1.5" opacity=".45"/><circle cx="60" cy="60" r="20" stroke-width="1.5" opacity=".7"/></svg><span class="orbita"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><path d="M60 6a54 54 0 0 1 46.8 27" stroke-width="2.4" stroke-linecap="round"/><circle cx="106.8" cy="33" r="3.2" fill="currentColor" stroke="none"/></svg></span><span class="orbita inversa"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" stroke-width="1.5" stroke-dasharray="10 6"/><path d="M22 60a38 38 0 0 1 11.1-26.9" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nucleo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="5" fill="currentColor" stroke="none"/></svg></span></div><p>Una hoja con lo que ve un cliente cuando te busca y tres arreglos concretos.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 1</small><span class="indice">01</span></div><h3>Hablamos 20 minutos</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><path class="traza" pathLength="1" style="--i:0" d="M60 60L28 38"/><path class="traza" pathLength="1" style="--i:1" d="M60 60L86 26"/><path class="traza" pathLength="1" style="--i:2" d="M60 60L94 80"/><path class="traza" pathLength="1" style="--i:3" d="M60 60L38 92"/><path class="traza" pathLength="1" style="--i:4" d="M28 38L86 26"/><path class="traza" pathLength="1" style="--i:5" d="M94 80L38 92"/><circle class="nodo" style="--i:0" cx="28" cy="38" r="4.5"/><circle class="nodo" style="--i:1" cx="86" cy="26" r="4.5"/><circle class="nodo" style="--i:2" cx="94" cy="80" r="4.5"/><circle class="nodo" style="--i:3" cx="38" cy="92" r="4.5"/><circle class="pulso" cx="60" cy="60" r="6" fill="currentColor"/></svg><p>Qué vendes, a quién y qué clientes quieres que te lleguen.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 2</small><span class="indice">02</span></div><h3>Me mandas fotos y datos</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 74v20a4 4 0 0 0 4 4h76a4 4 0 0 0 4-4V74M18 74h22l6 8h28l6-8h22"/><g class="foto" style="--i:0"><rect x="30" y="22" width="40" height="32" rx="4" transform="rotate(-8 50 38)"/></g><g class="foto" style="--i:1"><g transform="rotate(6 68 46)"><rect x="48" y="30" width="40" height="32" rx="4"/><path d="M52 58l11-11 8 8 6-5 9 8"/><circle cx="78" cy="40" r="3"/></g></g></svg><p>Por WhatsApp, tal como los tengas. Los textos los escribo yo.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 3</small><span class="indice">03</span></div><h3>Ves tu web terminada</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><rect class="celda" x="46.7" y="20" width="26.6" height="26.7" fill="currentColor" stroke="none"/><path class="traza" pathLength="1" style="--i:0" d="M26 20h68a6 6 0 0 1 6 6v68a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"/><path class="traza" pathLength="1" style="--i:1" d="M46.7 20v80"/><path class="traza" pathLength="1" style="--i:2" d="M73.3 20v80"/><path class="traza" pathLength="1" style="--i:3" d="M20 46.7h80"/><path class="traza" pathLength="1" style="--i:4" d="M20 73.3h80"/></svg><p>Te la enseño entera en un enlace de prueba y pides cambios hasta que te guste. Todavía no has pagado nada.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 4</small><span class="indice">04</span></div><h3>Das el visto bueno y pagas</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><circle class="onda" style="--i:0" cx="60" cy="60" r="20" opacity="0.9"/><circle class="onda" style="--i:1" cx="60" cy="60" r="34" opacity="0.55"/><circle class="onda" style="--i:2" cx="60" cy="60" r="48" opacity="0.3"/><circle cx="60" cy="60" r="5" fill="currentColor"/></svg><p>Pagas cuando la apruebas y ese mismo día sale a internet con tu dominio y tu ficha de Google al día. Ni un euro antes.</p></li>
+    <li class="carta destacada"><div><div class="carta-cabeza"><small>Gratis · 48 horas</small><span class="indice">00</span></div><h3>Demostración de tu negocio</h3></div><div class="grafico radar" aria-hidden="true"><svg viewBox="0 0 120 120" class="fijo-radar"><path d="M60 8v18M60 94v18M8 60h18M94 60h18" stroke-width="1.5" opacity=".45"/><circle cx="60" cy="60" r="20" stroke-width="1.5" opacity=".7"/></svg><span class="orbita"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6.2"/><path d="M60 6a54 54 0 0 1 46.8 27" stroke-width="2.4" stroke-linecap="round"/><circle cx="106.8" cy="33" r="3.2" fill="currentColor" stroke="none"/></svg></span><span class="orbita inversa"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="38" stroke-width="1.5" stroke-dasharray="10 6"/><path d="M22 60a38 38 0 0 1 11.1-26.9" stroke-width="3" stroke-linecap="round"/></svg></span><span class="nucleo"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="5" fill="currentColor" stroke="none"/></svg></span></div><p>La portada de tu web hecha con tu negocio, y lo que ve hoy un cliente cuando te busca.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 1</small><span class="indice">01</span></div><h3>Hablamos 20 minutos</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><path class="traza" pathLength="1" style="--i:0" d="M60 60L28 38"/><path class="traza" pathLength="1" style="--i:1" d="M60 60L86 26"/><path class="traza" pathLength="1" style="--i:2" d="M60 60L94 80"/><path class="traza" pathLength="1" style="--i:3" d="M60 60L38 92"/><path class="traza" pathLength="1" style="--i:4" d="M28 38L86 26"/><path class="traza" pathLength="1" style="--i:5" d="M94 80L38 92"/><circle class="nodo" style="--i:0" cx="28" cy="38" r="4.5"/><circle class="nodo" style="--i:1" cx="86" cy="26" r="4.5"/><circle class="nodo" style="--i:2" cx="94" cy="80" r="4.5"/><circle class="nodo" style="--i:3" cx="38" cy="92" r="4.5"/><circle class="pulso" cx="60" cy="60" r="6" fill="currentColor"/></svg><p>Qué vendes, a quién y qué clientes quieres que te lleguen.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 2</small><span class="indice">02</span></div><h3>Me mandas fotos y datos</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><path d="M18 74v20a4 4 0 0 0 4 4h76a4 4 0 0 0 4-4V74M18 74h22l6 8h28l6-8h22"/><g class="foto" style="--i:0"><rect x="30" y="22" width="40" height="32" rx="4" transform="rotate(-8 50 38)"/></g><g class="foto" style="--i:1"><g transform="rotate(6 68 46)"><rect x="48" y="30" width="40" height="32" rx="4"/><path d="M52 58l11-11 8 8 6-5 9 8"/><circle cx="78" cy="40" r="3"/></g></g></svg><p>Por WhatsApp, tal como los tengas. Los textos los escribo yo.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 3</small><span class="indice">03</span></div><h3>Ves tu web terminada</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><rect class="celda" x="46.7" y="20" width="26.6" height="26.7" fill="currentColor" stroke="none"/><path class="traza" pathLength="1" style="--i:0" d="M26 20h68a6 6 0 0 1 6 6v68a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"/><path class="traza" pathLength="1" style="--i:1" d="M46.7 20v80"/><path class="traza" pathLength="1" style="--i:2" d="M73.3 20v80"/><path class="traza" pathLength="1" style="--i:3" d="M20 46.7h80"/><path class="traza" pathLength="1" style="--i:4" d="M20 73.3h80"/></svg><p>Te la enseño entera en un enlace de prueba y pides cambios hasta que te guste. Todavía no has pagado nada.</p></li><li class="carta"><div><div class="carta-cabeza"><small>Paso 4</small><span class="indice">04</span></div><h3>Das el visto bueno y pagas</h3></div><svg class="grafico icono" viewBox="0 0 120 120" aria-hidden="true"><circle class="onda" style="--i:0" cx="60" cy="60" r="20" opacity="0.9"/><circle class="onda" style="--i:1" cx="60" cy="60" r="34" opacity="0.55"/><circle class="onda" style="--i:2" cx="60" cy="60" r="48" opacity="0.3"/><circle cx="60" cy="60" r="5" fill="currentColor"/></svg><p>Pagas cuando la apruebas y ese mismo día sale a internet con tu dominio y tu ficha de Google al día. Ni un euro antes.</p></li>
   </ul>
   <div class="mandos">
     <div class="progreso" aria-hidden="true"><i></i></div>
@@ -1590,7 +1616,7 @@ html.precarga .precarga-capa{
     <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Web de una página</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Ficha de Google puesta a punto</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Botón de WhatsApp</span></li></ul>
   </div>
   <div class="plan-abajo">
-    <a class="boton" href="analisis.html"><span class="texto">Pedir análisis gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+    <a class="boton" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
     
   </div>
 </article>
@@ -1601,7 +1627,7 @@ html.precarga .precarga-capa{
     <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Hasta 5 páginas</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Galería de trabajos o productos</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Textos escritos para ti</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>WhatsApp y formulario</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Ficha de Google puesta a punto</span></li></ul>
   </div>
   <div class="plan-abajo">
-    <a class="boton naranja" href="analisis.html"><span class="texto">Pedir análisis gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+    <a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
     <p class="micro">Sin compromiso · Te respondo en 48 h</p>
   </div>
 </article>
@@ -1612,7 +1638,7 @@ html.precarga .precarga-capa{
     <ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Todo lo de Escaparate</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Páginas por servicio y por zona</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>3 meses de redes sociales y reseñas</span></li></ul>
   </div>
   <div class="plan-abajo">
-    <a class="boton" href="analisis.html"><span class="texto">Pedir análisis gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+    <a class="boton" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
     
   </div>
 </article>
@@ -1623,6 +1649,7 @@ html.precarga .precarga-capa{
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg><span>Sin permanencia</span></li>
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg><span>Web y dominio a tu nombre</span></li>
   </ul>
+  <div class="regalo aparece"><span class="regalo-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 6.5h19V9h-19zM12 6.5v14M12 6.5C10.5 3 6.5 3 7 5.2c.4 1.5 3 1.3 5 1.3M12 6.5c1.5-3.5 5.5-3.5 5-1.3-.4 1.5-3 1.3-5 1.3"/></svg></span><p><b>Regalo: Kit de Reseñas.</b> Si contratas en los 7 días siguientes a tu demo, te llevas una tarjeta con QR para el mostrador y el mensaje listo para pedir reseñas por WhatsApp.</p></div>
 </section>
 
 <section class="seccion">
@@ -1633,6 +1660,20 @@ html.precarga .precarga-capa{
   </div>
 </section>
 
+<section class="seccion yo" id="quien">
+  <div class="yo-cara aparece"><span class="yo-inicial" aria-hidden="true">R<i>.</i></span></div>
+  <div class="yo-texto aparece">
+    <p class="etiqueta niebla"><span>Quién hay detrás</span></p>
+    <h2>Soy Ramón. <em>Hablas siempre conmigo.</em></h2>
+    <p class="entradilla">Sin comerciales ni departamentos: quien te contesta es quien hace tu web.</p>
+    <ul class="yo-datos">
+      <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Te atiendo en español y en rumano.</span></li>
+      <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Además de webs, he creado <a href="https://dimehora.com" target="_blank" rel="noopener">Dimehora</a>, una recepcionista con IA que contesta el WhatsApp de un negocio al momento.</span></li>
+      <li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Me escribes al WhatsApp y te contesto yo, no un robot.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="seccion dudas" id="dudas">
   <h2>Lo que seguramente <em>estás pensando</em></h2>
   <div><details><summary>¿De verdad no pago nada hasta el final?</summary><p>Nada. Ves tu web terminada en un enlace de prueba, pides los cambios que quieras y pagas cuando la apruebas; ese mismo día la publicamos. Si al final no te convence, no pagas y no se publica. Así de simple.</p></details><details><summary>Ya me llegan clientes por el boca a boca.</summary><p>Y es la mejor señal de que trabajas bien. Pero a quien te recomiendan también suele buscarte antes de escribir o de ir: si no encuentra nada, duda.</p></details><details><summary>¿Trabajas con negocios como el mío?</summary><p>Trabajo con negocios locales y autónomos: comercios, hostelería, salud y estética, oficios, academias y servicios profesionales. Si tus clientes te buscan antes de elegirte, encaja.</p></details><details><summary>Es caro. Me la hace un conocido.</summary><p>Aquí tienes precio cerrado, alcance por escrito, fecha de entrega y alguien que responde después. Si tu conocido te ofrece eso, adelante.</p></details><details><summary>No tengo tiempo para esto.</summary><p>Necesito una llamada de 20 minutos y tus fotos por WhatsApp. Los textos, el montaje y la ficha de Google son cosa mía.</p></details><details><summary>¿Me aseguras salir el primero en Google?</summary><p>No. Nadie puede asegurarlo con honestidad. Sí me comprometo a lo que está en el presupuesto: una web rápida, clara y bien preparada para tu zona.</p></details><details><summary>¿De quién son la web y el dominio?</summary><p>Tuyos. Queda por escrito en el contrato.</p></details></div>
@@ -1640,8 +1681,8 @@ html.precarga .precarga-capa{
 
 <section class="seccion resumen">
   <h2>Tu trabajo ya es bueno. Falta que <em>lo vean.</em></h2>
-  <p class="entradilla">Análisis gratis en 48 horas, con tres arreglos que puedes hacer aunque no me contrates.</p>
-  <a class="boton naranja" href="analisis.html"><span class="texto">Quiero mi análisis gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+  <p class="entradilla">Demostración gratis en 48 horas: la portada de tu web hecha con tu negocio y tres arreglos que puedes hacer aunque no me contrates.</p>
+  <a class="boton naranja" href="analisis.html"><span class="texto">Quiero mi demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
 </section>
 <dialog class="ficha" aria-labelledby="ficha-titulo">
   <div class="ficha-caja">
@@ -1655,7 +1696,7 @@ html.precarga .precarga-capa{
 </dialog>
 </main>
 <nav class="atajo" aria-label="Contacto rápido">
-  <a class="atajo-principal" href="analisis.html">Análisis gratis</a>
+  <a class="atajo-principal" href="analisis.html">Demostración gratis</a>
   <a class="atajo-wa" data-wa hidden aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 18.7z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1.2-1.2-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 </nav>
 <footer class="pie">
@@ -1663,7 +1704,7 @@ html.precarga .precarga-capa{
     <h2>Hablemos de tu <em>próximo cliente</em></h2>
     <div>
       <h3>Contacto</h3>
-      <ul data-contacto><li><a href="analisis.html">Pide tu análisis</a></li></ul>
+      <ul data-contacto><li><a href="analisis.html">Pide tu demostración</a></li></ul>
     </div>
     <div>
       <h3>Legal</h3>
@@ -1675,8 +1716,8 @@ html.precarga .precarga-capa{
   </div>
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
-<script>window.CONTACTO = { whatsapp: '34644884194', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=002ff17f" defer></script>
-<script src="js/main.js?v=6dd0ef07" defer></script>
+<script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=4db93cb0" defer></script>
+<script src="js/main.js?v=1e747ba7" defer></script>
 </body>
 </html>

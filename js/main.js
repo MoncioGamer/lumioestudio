@@ -2,7 +2,7 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const { whatsapp = '', email = '' } = window.CONTACTO || {};
+  const { whatsapp = '', email = '', registro = '' } = window.CONTACTO || {};
 
   const cabecera = $('.cabecera');
   const circulos = $$('.circulos li');
@@ -504,7 +504,9 @@
     marcar();
   }
 
-  // El formulario no guarda nada: abre WhatsApp o el correo con el mensaje escrito
+  // El formulario guarda la solicitud en la hoja de Google (si hay «registro» en config.js)
+  // y luego abre WhatsApp o el correo con el mensaje escrito: así no se pierde nadie
+  // aunque no llegue a pulsar enviar
   const form = $('#analisis');
   // Intro pasa al siguiente campo en vez de enviar a medias
   form?.addEventListener('keydown', e => {
@@ -519,7 +521,7 @@
     e.preventDefault();
     const d = new FormData(form);
     const mensaje = [
-      'Hola, quiero el análisis gratis de mi negocio.',
+      'Hola, quiero la demostración gratis de mi negocio.',
       `Nombre: ${d.get('nombre')}`,
       `Negocio: ${d.get('empresa')}`,
       `A qué se dedica: ${d.get('sector')}`,
@@ -529,12 +531,17 @@
     ].join('\n');
     const aviso = $('.aviso', form);
     const t = window.lumioTexto || (s => s);
+    if (registro) {
+      const datos = JSON.stringify({ ...Object.fromEntries(['nombre', 'empresa', 'sector', 'zona', 'web', 'contacto'].map(k => [k, d.get(k) || ''])), idioma: document.documentElement.lang });
+      // text/plain: no hace falta permiso CORS y el envío sigue aunque la página cambie a WhatsApp
+      try { navigator.sendBeacon(registro, new Blob([datos], { type: 'text/plain;charset=utf-8' })) || fetch(registro, { method: 'POST', body: datos, mode: 'no-cors', keepalive: true }); } catch {}
+    }
     if (whatsapp || email) form.reset();
     if (whatsapp) {
       location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
       aviso.textContent = t('Se abre WhatsApp con el mensaje preparado. Pulsa enviar para que me llegue.');
     } else if (email) {
-      location.href = `mailto:${email}?subject=${encodeURIComponent('Análisis gratis')}&body=${encodeURIComponent(mensaje)}`;
+      location.href = `mailto:${email}?subject=${encodeURIComponent('Demostración gratis')}&body=${encodeURIComponent(mensaje)}`;
       aviso.textContent = t('Se abre tu correo con el mensaje preparado. Pulsa enviar para que me llegue.');
     } else {
       aviso.textContent = t('El formulario aún no tiene destino: falta rellenar js/config.js. No se ha enviado nada.');
