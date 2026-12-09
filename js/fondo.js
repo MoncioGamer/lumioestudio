@@ -48,11 +48,14 @@
   }
   // Centro (x, y) y diámetro d del anillo, en coordenadas de la portada
   function colocar(w, h) {
-    // Con escena (navegador de muestra), el anillo la rodea como un halo
-    const escena = portada.querySelector('.escena');
-    if (escena) {
-      const base = portada.getBoundingClientRect(), r = escena.getBoundingClientRect();
-      return { x: r.left - base.left + r.width / 2, y: r.top - base.top + r.height / 2, d: clamp(r.width * 1.22, 320, 1000) };
+    // Con escena, el resplandor queda centrado detrás del navegador de muestra
+    const web = portada.querySelector('.esc-nav');
+    if (web) {
+      // Con offset* (sin transformaciones): no le afecta la animación de entrada
+      const base = portada.getBoundingClientRect(), e = portada.querySelector('.escena').getBoundingClientRect(), m = web.offsetParent;
+      const x = e.left - base.left + m.offsetLeft + web.offsetLeft + web.offsetWidth / 2;
+      const y = e.top - base.top + m.offsetTop + web.offsetTop + web.offsetHeight / 2;
+      return { x, y, d: clamp(web.offsetWidth * (innerWidth <= 900 ? 0.8 : 1.16), 260, 900) };
     }
     if (innerWidth <= 900) {
       // Móvil: 80vw, centrado en vertical y asomando por la derecha. Va desenfocado y
