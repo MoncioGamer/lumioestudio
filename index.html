@@ -228,7 +228,6 @@ h3{font-size:22px}
 .circulos svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
 .circulos li.activo{scale:1.04;z-index:1;background:#fff}
 .circulos li.activo svg,html:not(.js) .circulos svg{opacity:1}
-.circulos-puntos{display:none}
 .fijo{position:sticky;top:26vh}
 .carril,.circulos,.planes{isolation:isolate}
 .fijo h2{margin-bottom:22px}
@@ -821,23 +820,13 @@ html:has(.ficha[open]){overflow:hidden}
   .servicios .fijo{position:static;order:-1;margin-bottom:28px}
   .fijo h2{margin-bottom:14px}
   .fijo .entradilla{margin-bottom:24px}
-  .circulos{flex-direction:row;align-items:center;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:34px calc(50vw - min(33vw,140px));overscroll-behavior-x:contain}
-  .circulos::-webkit-scrollbar{display:none}
-  .circulos li,.circulos li:nth-child(even){flex:0 0 min(66vw,280px);width:auto;margin:0;translate:none;scroll-snap-align:center;background:#fff;box-shadow:0 0 44px rgba(0,0,0,.08);padding:26px;scale:.9;transition:scale .35s ease}
-  .circulos li{isolation:isolate}
-  .circulos li::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 50px -12px rgba(249,87,34,.32);opacity:0;transition:opacity .35s ease;pointer-events:none}
-  .circulos li.activo{scale:1}
+  .circulos li{width:min(290px,76vw);margin:-18px 0;padding:22px;background:#fff;translate:-5vw 0;isolation:isolate}
+  .circulos li:nth-child(even){translate:5vw 0}
+  .circulos li::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 50px -12px rgba(249,87,34,.32);opacity:0;transition:opacity .4s ease;pointer-events:none}
   .circulos li.activo::after{opacity:1}
   .circulos li strong{font-size:24px}
   .circulos li span{font-size:14px;max-width:20ch}
-  .circulos-puntos{display:flex;justify-content:center;gap:7px;margin-top:2px}
-  .circulos-puntos i{position:relative;width:22px;height:7px;margin:0 -7.5px}
-  .circulos-puntos i::before,.circulos-puntos i::after{content:"";position:absolute;inset:0;border-radius:99px;transition:scale .3s ease,opacity .3s ease}
-  .circulos-puntos i::before{background:rgba(17,17,17,.16);scale:.32 1}
-  .circulos-puntos i::after{background:var(--naranja);scale:.32 1;opacity:0}
-  .circulos-puntos i.activo{margin:0 0}
-  .circulos-puntos i.activo::before{scale:1}
-  .circulos-puntos i.activo::after{scale:1;opacity:1}
+  .circulos .incluye{font-size:11.5px;padding:4px 10px;white-space:nowrap}
   .dos{gap:20px;margin-bottom:32px}
   .dos .entradilla{margin-bottom:22px}
   .carta{flex-basis:80%;min-height:300px;padding:24px}
@@ -1191,7 +1180,6 @@ html.precarga .precarga-capa{
   <ul class="circulos">
     <li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye">En todos los planes</em><strong>Páginas web</strong><span>Qué haces, por qué elegirte y un botón para contactar.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye">En todos los planes</em><strong>Ficha de Google</strong><span>Fotos, horario y servicios para quien busca cerca.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye">Incluido en Escaparate Plus</em><strong>Reseñas</strong><span>Un método sencillo para pedirlas a cada cliente contento.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye aparte">3 meses en Plus, luego aparte</em><strong>Redes sociales</strong><span>Cuatro publicaciones al mes con lo que ya haces cada día.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye aparte">Aparte, a medida</em><strong>Anuncios</strong><span>Cuando la base esté lista. La inversión la pagas tú a la plataforma.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye aparte">Aparte, a medida</em><strong>Tienda online</strong><span>Para vender en internet. Presupuesto a medida.</span></div></li>
   </ul>
-  <div class="circulos-puntos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="fijo">
     <p class="etiqueta">Servicios</p>
     <h2>Todo lo que hace falta para que te elijan</h2>
@@ -1745,6 +1733,6 @@ html.precarga .precarga-capa{
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
 <script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=e99df6dc" defer></script>
-<script src="js/main.js?v=1e747ba7" defer></script>
+<script src="js/main.js?v=749ac126" defer></script>
 </body>
 </html>

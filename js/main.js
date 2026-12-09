@@ -6,8 +6,6 @@
 
   const cabecera = $('.cabecera');
   const circulos = $$('.circulos li');
-  const carrusel = $('.circulos');
-  const puntosCarrusel = $$('.circulos-puntos i');
   const movil = matchMedia('(max-width: 900px)');
   const atajo = $('.atajo');
   const pie = $('.pie');
@@ -52,18 +50,14 @@
   // Las posiciones se miden solo al cargar y al cambiar de tamaño; al hacer scroll
   // solo se compara con números guardados y se tocan clases si algo cambia,
   // así cada fotograma de scroll no obliga al navegador a recalcular la página.
-  let pieArriba = Infinity, centros = [], enCarrusel = false, anchoCarrusel = 0;
+  let pieArriba = Infinity, centros = [];
   function medir() {
-    enCarrusel = movil.matches && !!carrusel;
     const y = scrollY;
     pieArriba = pie ? pie.getBoundingClientRect().top + y : Infinity;
-    // Escritorio: centro vertical de cada círculo en la página.
-    // Móvil: centro horizontal dentro del carrusel (con su scroll ya descontado).
-    anchoCarrusel = carrusel ? carrusel.clientWidth : 0;
-    const base = enCarrusel ? carrusel.getBoundingClientRect().left - carrusel.scrollLeft : 0;
+    // Centro vertical de cada círculo de Servicios en la página
     centros = circulos.map(c => {
       const r = c.getBoundingClientRect();
-      return enCarrusel ? r.left - base + r.width / 2 : r.top + y + r.height / 2;
+      return r.top + y + r.height / 2;
     });
     alDesplazar();
   }
@@ -83,7 +77,7 @@
   function actualizar() {
     pendiente = false;
     const y = scrollY, alto = innerHeight;
-    const centro = enCarrusel ? carrusel.scrollLeft + anchoCarrusel / 2 : y + alto / 2;
+    const centro = y + alto / 2;
     let mejor = -1, distancia = Infinity;
     centros.forEach((c, i) => { const d = Math.abs(c - centro); if (d < distancia) { distancia = d; mejor = i; } });
     const f = y > 60;
@@ -93,9 +87,7 @@
     if (v !== visible) atajo?.classList.toggle('visible', visible = v);
     if (mejor !== activo) {
       circulos[activo]?.classList.remove('activo');
-      puntosCarrusel[activo]?.classList.remove('activo');
       circulos[mejor]?.classList.add('activo');
-      puntosCarrusel[mejor]?.classList.add('activo');
       activo = mejor;
     }
   }
@@ -104,12 +96,10 @@
     if (!pendiente) { pendiente = true; requestAnimationFrame(actualizar); }
   }
   addEventListener('scroll', alDesplazar, { passive: true });
-  carrusel?.addEventListener('scroll', alDesplazar, { passive: true });
   movil.addEventListener?.('change', medir);
   // La primera medida la hace el propio ResizeObserver (llega con la página ya maquetada):
   // medir al cargar el script obligaría a maquetar todo de golpe en mitad de la precarga
   new ResizeObserver(medir).observe(document.body);
-  if (carrusel) new ResizeObserver(medir).observe(carrusel);
 
   const boton = $('.abrir-menu');
   const cerrar = () => { menu.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); alDesplazar(); };
