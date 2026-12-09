@@ -217,16 +217,18 @@ h3{font-size:22px}
 .manifiesto + .manifiesto{margin-top:.8em;color:var(--gris)}
 .servicios{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--margen);align-items:start}
 .circulos{list-style:none;display:flex;flex-direction:column;align-items:center}
-.circulos li{width:min(340px,100%);aspect-ratio:1;border-radius:50%;margin:-26px 0;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 0 50px rgba(0,0,0,.07);transition:scale .4s;padding:36px}
-.circulos li strong,.circulos li span{opacity:.55;transition:opacity .4s}
-.circulos li.activo strong,.circulos li.activo span{opacity:1}
+.circulos li{width:min(340px,100%);aspect-ratio:1;border-radius:50%;margin:-52px 0;display:grid;place-items:center;text-align:center;position:relative;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);transition:scale .4s;padding:36px}
+.circulos li strong{opacity:.75;transition:opacity .4s}
+.circulos li span,.circulos .incluye{transition:opacity .4s}
+.js .circulos li:not(.activo) span,.js .circulos li:not(.activo) .incluye{opacity:0}
+.circulos li.activo strong{opacity:1}
 .circulos li:nth-child(even){translate:42px 0}
 .circulos li strong{font-weight:600;font-size:clamp(22px,2.1vw,28px);line-height:1.1;letter-spacing:-.01em;display:block}
 .circulos li span{display:block;font-size:14px;line-height:1.4;margin-top:10px;max-width:24ch;margin-inline:auto}
 .circulos .incluye{display:inline-block;margin-bottom:12px;padding:4px 11px;border-radius:99px;background:rgba(249,87,34,.12);color:#b43c12;font-size:12px;font-style:normal;font-weight:600;letter-spacing:.02em}
 .circulos .incluye.aparte{background:rgba(17,17,17,.06);color:var(--gris)}
 .circulos svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
-.circulos li.activo{scale:1.04;z-index:1;background:#fff}
+.circulos li.activo{scale:1.04;z-index:1}
 .circulos li.activo svg,html:not(.js) .circulos svg{opacity:1}
 .fijo{position:sticky;top:26vh}
 .carril,.circulos,.planes{isolation:isolate}
@@ -820,10 +822,8 @@ html:has(.ficha[open]){overflow:hidden}
   .servicios .fijo{position:static;order:-1;margin-bottom:28px}
   .fijo h2{margin-bottom:14px}
   .fijo .entradilla{margin-bottom:24px}
-  .circulos li{width:min(290px,76vw);margin:-18px 0;padding:22px;background:#fff;translate:-5vw 0;isolation:isolate}
+  .circulos li{width:min(290px,76vw);margin:-11vw 0;padding:22px;translate:-5vw 0}
   .circulos li:nth-child(even){translate:5vw 0}
-  .circulos li::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 50px -12px rgba(249,87,34,.32);opacity:0;transition:opacity .4s ease;pointer-events:none}
-  .circulos li.activo::after{opacity:1}
   .circulos li strong{font-size:24px}
   .circulos li span{font-size:14px;max-width:20ch}
   .circulos .incluye{font-size:11.5px;padding:4px 10px;white-space:nowrap}
@@ -1178,7 +1178,7 @@ html.precarga .precarga-capa{
 
 <section class="seccion servicios" id="servicios">
   <ul class="circulos">
-    <li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye">En todos los planes</em><strong>Páginas web</strong><span>Qué haces, por qué elegirte y un botón para contactar.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye">En todos los planes</em><strong>Ficha de Google</strong><span>Fotos, horario y servicios para quien busca cerca.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye">Incluido en Escaparate Plus</em><strong>Reseñas</strong><span>Un método sencillo para pedirlas a cada cliente contento.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye aparte">3 meses en Plus, luego aparte</em><strong>Redes sociales</strong><span>Cuatro publicaciones al mes con lo que ya haces cada día.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye aparte">Aparte, a medida</em><strong>Anuncios</strong><span>Cuando la base esté lista. La inversión la pagas tú a la plataforma.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M2 50a48 48 0 0 0 96 0" stroke-width="3.2"/><path d="M2 50a48 48 0 0 1 96 0" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 7.5"/></svg><div><em class="incluye aparte">Aparte, a medida</em><strong>Tienda online</strong><span>Para vender en internet. Presupuesto a medida.</span></div></li>
+    <li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M4 50a46 46 0 0 0 92 0" stroke-width="6.4"/><path d="M4 50a46 46 0 0 1 92 0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11.015"/></svg><div><em class="incluye">En todos los planes</em><strong>Páginas web</strong><span>Qué haces, por qué elegirte y un botón para contactar.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M4 50a46 46 0 0 0 92 0" stroke-width="6.4"/><path d="M4 50a46 46 0 0 1 92 0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11.015"/></svg><div><em class="incluye">En todos los planes</em><strong>Ficha de Google</strong><span>Fotos, horario y servicios para quien busca cerca.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M4 50a46 46 0 0 0 92 0" stroke-width="6.4"/><path d="M4 50a46 46 0 0 1 92 0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11.015"/></svg><div><em class="incluye">Incluido en Escaparate Plus</em><strong>Reseñas</strong><span>Un método sencillo para pedirlas a cada cliente contento.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M4 50a46 46 0 0 0 92 0" stroke-width="6.4"/><path d="M4 50a46 46 0 0 1 92 0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11.015"/></svg><div><em class="incluye aparte">3 meses en Plus, luego aparte</em><strong>Redes sociales</strong><span>Cuatro publicaciones al mes con lo que ya haces cada día.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M4 50a46 46 0 0 0 92 0" stroke-width="6.4"/><path d="M4 50a46 46 0 0 1 92 0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11.015"/></svg><div><em class="incluye aparte">Aparte, a medida</em><strong>Anuncios</strong><span>Cuando la base esté lista. La inversión la pagas tú a la plataforma.</span></div></li><li><svg viewBox="0 0 100 100" fill="none" stroke="#f95722" aria-hidden="true"><path d="M4 50a46 46 0 0 0 92 0" stroke-width="6.4"/><path d="M4 50a46 46 0 0 1 92 0" stroke-width="5" stroke-linecap="round" stroke-dasharray="0.1 11.015"/></svg><div><em class="incluye aparte">Aparte, a medida</em><strong>Tienda online</strong><span>Para vender en internet. Presupuesto a medida.</span></div></li>
   </ul>
   <div class="fijo">
     <p class="etiqueta">Servicios</p>
@@ -1733,6 +1733,6 @@ html.precarga .precarga-capa{
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
 <script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=e99df6dc" defer></script>
-<script src="js/main.js?v=749ac126" defer></script>
+<script src="js/main.js?v=ee5ce89b" defer></script>
 </body>
 </html>

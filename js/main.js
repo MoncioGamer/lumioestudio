@@ -50,7 +50,7 @@
   // Las posiciones se miden solo al cargar y al cambiar de tamaño; al hacer scroll
   // solo se compara con números guardados y se tocan clases si algo cambia,
   // así cada fotograma de scroll no obliga al navegador a recalcular la página.
-  let pieArriba = Infinity, centros = [];
+  let pieArriba = Infinity, centros = [], arco = 0, base = 0, paso = 1;
   function medir() {
     const y = scrollY;
     pieArriba = pie ? pie.getBoundingClientRect().top + y : Infinity;
@@ -59,6 +59,10 @@
       const r = c.getBoundingClientRect();
       return r.top + y + r.height / 2;
     });
+    const ancho = circulos[0]?.offsetWidth || 0;
+    arco = quieto ? 0 : ancho * 0.28;
+    paso = centros.length > 1 ? centros[1] - centros[0] : ancho;
+    base = ancho * (movil.matches ? 0.06 : 0.14);
     alDesplazar();
   }
   let fija = null, visible = null, activo = -1, enPrecios = false;
@@ -85,6 +89,15 @@
     const v = y > alto * 0.6 && pieArriba - y > alto - 20 && !enPrecios && !menu?.classList.contains('abierto');
     if (f !== fija) cabecera?.classList.toggle('fija', fija = f);
     if (v !== visible) atajo?.classList.toggle('visible', visible = v);
+    // d: distancia al centro de la pantalla contada en círculos (0 = el del centro, 1 = su vecino)
+    if (arco && centros.length && Math.abs(centros[mejor] - centro) < alto * 2) {
+      circulos.forEach((c, i) => {
+        const d = Math.max(-2.4, Math.min(2.4, (centros[i] - centro) / paso));
+        c.style.translate = `${(base - arco * d * d).toFixed(1)}px 0`;
+        const b = Math.min(5, Math.max(0, (Math.abs(d) - 1.1) * 3.5));
+        c.style.filter = b ? `blur(${b.toFixed(1)}px)` : '';
+      });
+    }
     if (mejor !== activo) {
       circulos[activo]?.classList.remove('activo');
       circulos[mejor]?.classList.add('activo');

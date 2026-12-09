@@ -217,16 +217,18 @@ h3{font-size:22px}
 .manifiesto + .manifiesto{margin-top:.8em;color:var(--gris)}
 .servicios{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--margen);align-items:start}
 .circulos{list-style:none;display:flex;flex-direction:column;align-items:center}
-.circulos li{width:min(340px,100%);aspect-ratio:1;border-radius:50%;margin:-26px 0;display:grid;place-items:center;text-align:center;position:relative;box-shadow:0 0 50px rgba(0,0,0,.07);transition:scale .4s;padding:36px}
-.circulos li strong,.circulos li span{opacity:.55;transition:opacity .4s}
-.circulos li.activo strong,.circulos li.activo span{opacity:1}
+.circulos li{width:min(340px,100%);aspect-ratio:1;border-radius:50%;margin:-52px 0;display:grid;place-items:center;text-align:center;position:relative;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);transition:scale .4s;padding:36px}
+.circulos li strong{opacity:.75;transition:opacity .4s}
+.circulos li span,.circulos .incluye{transition:opacity .4s}
+.js .circulos li:not(.activo) span,.js .circulos li:not(.activo) .incluye{opacity:0}
+.circulos li.activo strong{opacity:1}
 .circulos li:nth-child(even){translate:42px 0}
 .circulos li strong{font-weight:600;font-size:clamp(22px,2.1vw,28px);line-height:1.1;letter-spacing:-.01em;display:block}
 .circulos li span{display:block;font-size:14px;line-height:1.4;margin-top:10px;max-width:24ch;margin-inline:auto}
 .circulos .incluye{display:inline-block;margin-bottom:12px;padding:4px 11px;border-radius:99px;background:rgba(249,87,34,.12);color:#b43c12;font-size:12px;font-style:normal;font-weight:600;letter-spacing:.02em}
 .circulos .incluye.aparte{background:rgba(17,17,17,.06);color:var(--gris)}
 .circulos svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
-.circulos li.activo{scale:1.04;z-index:1;background:#fff}
+.circulos li.activo{scale:1.04;z-index:1}
 .circulos li.activo svg,html:not(.js) .circulos svg{opacity:1}
 .fijo{position:sticky;top:26vh}
 .carril,.circulos,.planes{isolation:isolate}
@@ -820,10 +822,8 @@ html:has(.ficha[open]){overflow:hidden}
   .servicios .fijo{position:static;order:-1;margin-bottom:28px}
   .fijo h2{margin-bottom:14px}
   .fijo .entradilla{margin-bottom:24px}
-  .circulos li{width:min(290px,76vw);margin:-18px 0;padding:22px;background:#fff;translate:-5vw 0;isolation:isolate}
+  .circulos li{width:min(290px,76vw);margin:-11vw 0;padding:22px;translate:-5vw 0}
   .circulos li:nth-child(even){translate:5vw 0}
-  .circulos li::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 18px 50px -12px rgba(249,87,34,.32);opacity:0;transition:opacity .4s ease;pointer-events:none}
-  .circulos li.activo::after{opacity:1}
   .circulos li strong{font-size:24px}
   .circulos li span{font-size:14px;max-width:20ch}
   .circulos .incluye{font-size:11.5px;padding:4px 10px;white-space:nowrap}
@@ -1133,6 +1133,6 @@ html.precarga .precarga-capa{
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
 <script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=e99df6dc" defer></script>
-<script src="js/main.js?v=749ac126" defer></script>
+<script src="js/main.js?v=ee5ce89b" defer></script>
 </body>
 </html>
