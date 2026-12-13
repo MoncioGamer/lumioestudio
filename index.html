@@ -90,6 +90,8 @@ h3{font-size:22px}
 .bn-nav{display:flex;align-items:center;gap:2.6cqw;margin:2cqw 2cqw 0;padding:1.1cqw 1.2cqw 1.1cqw 2.2cqw;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:1.6cqw;color:rgba(255,255,255,.78)}
 .bn-logo{margin-right:auto;font-size:2.4cqw;font-weight:700;letter-spacing:-.03em;color:#fff}
 .bn-logo i{font-style:normal;color:var(--naranja)}
+.bn-logo{display:inline-flex;align-items:center}
+.bn-logo .p-logo{margin-right:.4em;font-size:.8em;background:var(--naranja);color:#111}
 .bn-cta{padding:.9cqw 1.9cqw;border-radius:99px;background:#fff;color:#111;font-weight:600}
 .bn-texto{margin:auto 0;padding:0 4.4cqw}
 .bn-chip{display:inline-flex;align-items:center;gap:1cqw;padding:.8cqw 1.7cqw;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-size:1.45cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -647,7 +649,24 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
 @media (hover:hover){.proyecto:hover .p-foto{scale:1.05}}
 .p-nav{display:flex;align-items:center;gap:2.6cqw;padding:2.6cqw 4.4cqw;font-size:clamp(7px,1.75cqw,11px);font-weight:500}
 .p-marca{display:flex;align-items:center;gap:.45em;margin-right:auto;font-weight:700;font-size:1.3em;letter-spacing:-.02em;white-space:nowrap}
-.p-marca i{width:.62em;height:.62em;border-radius:50%;background:var(--marca)}
+.p-logo{display:grid;place-items:center;flex:none;width:1.55em;height:1.55em;border-radius:.42em;background:var(--marca);color:var(--marca-t);box-shadow:0 .15em .4em rgba(0,0,0,.18)}
+.p-logo svg{width:76%;height:76%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.p-marca>span{line-height:1}
+.p-marca[data-logo="reformas"]>span{text-transform:uppercase;letter-spacing:.06em;font-size:.82em;font-weight:800}
+.p-marca[data-logo="banos"]>span{text-transform:lowercase;letter-spacing:-.04em}
+.p-marca[data-logo="banos"]>span::after{content:".";color:var(--marca)}
+.p-marca[data-logo="dental"] .p-logo{border-radius:50%}
+.p-marca[data-logo="dental"]>span{font-weight:500;letter-spacing:-.01em}
+.p-marca[data-logo="fisio"]>span{font-weight:800;font-style:italic;letter-spacing:-.03em}
+.p-marca[data-logo="piso"] .p-logo{border-radius:.2em}
+.p-marca[data-logo="piso"]>span{text-transform:uppercase;font-weight:400;letter-spacing:.16em;font-size:.72em}
+.p-marca[data-logo="mar"] .p-logo{border-radius:50%}
+.p-marca[data-logo="mar"]>span{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;letter-spacing:0;font-size:1.05em}
+.p-marca[data-logo="pelu"] .p-logo{border-radius:50% 50% 50% .3em}
+.p-marca[data-logo="pelu"]>span{text-transform:lowercase;font-weight:300;letter-spacing:.02em}
+.p-marca[data-logo="taller"] .p-logo{border-radius:.2em;transform:skewX(-8deg)}
+.p-marca[data-logo="taller"]>span{text-transform:uppercase;font-weight:800;font-style:italic;letter-spacing:.02em;font-size:.86em}
+.p-marca-pie{margin-right:0;font-size:1.9cqw;color:#fff}
 .p-links{display:flex;gap:2.2cqw;opacity:.78}
 .p-links i{font-style:normal;white-space:nowrap}
 .p-nav-cta{border:1px solid currentColor;border-radius:99px;padding:.35em .95em;font-weight:600;white-space:nowrap}
@@ -710,7 +729,6 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
 .p-mapa i{position:absolute;left:50%;top:46%;width:3.6cqw;height:3.6cqw;border-radius:50% 50% 50% 0;background:#111;rotate:-45deg;translate:-50% -50%;box-shadow:0 0 0 1cqw rgba(17,17,17,.12)}
 .p-mapa small{position:absolute;left:50%;bottom:1.6cqw;translate:-50% 0;padding:.6cqw 1.4cqw;border-radius:99px;background:#fff;color:#111;font-size:1.5cqw;font-weight:600;white-space:nowrap}
 .p-pie{height:7cqw;display:flex;align-items:center;justify-content:space-between;padding:0 4.4cqw;background:#111;color:rgba(255,255,255,.7);font-size:1.5cqw}
-.p-pie b{color:#fff;font-size:1.9cqw}
 .p-aviso{position:absolute;top:3cqw;right:3cqw;z-index:3;display:flex;align-items:center;gap:1.4cqw;max-width:52%;padding:1.5cqw 2cqw 1.5cqw 1.5cqw;border-radius:2.4cqw;background:rgba(255,255,255,.97);color:var(--tinta);box-shadow:0 2.4cqw 5cqw -2cqw rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.05);opacity:0;pointer-events:none}
 .p-aviso i{display:grid;place-items:center;flex:none;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#25d366;color:#fff}
 .p-aviso i svg{width:55%;height:55%}
@@ -730,7 +748,7 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
   .p-boton{font-size:2.4cqw}
   .p-mapa small{font-size:2.1cqw}
   .p-pie{font-size:2.1cqw}
-  .p-pie b{font-size:2.6cqw}
+  .p-marca-pie{font-size:2.6cqw}
   .p-aviso{max-width:70%}
   .p-aviso b{font-size:2.7cqw}
   .p-aviso small{font-size:2.3cqw}
@@ -1238,7 +1256,7 @@ html.precarga .precarga-capa{
         <div class="esc-web">
           <div class="bn-hero">
             <img class="bn-foto" src="img/muestras/banos.webp" alt="" width="880" height="563" fetchpriority="high">
-            <div class="bn-nav"><b class="bn-logo">baño nou<i>.</i></b><span>Servicios</span><span>Precios</span><span>Contacto</span><span class="bn-cta">Presupuesto</span></div>
+            <div class="bn-nav"><b class="bn-logo"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.6 7.2 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-6.1 5.6-10.1z"/><path d="M9.4 14.2a2.7 2.7 0 0 0 2.4 2.6"/></svg></i>baño nou<i>.</i></b><span>Servicios</span><span>Precios</span><span>Contacto</span><span class="bn-cta">Presupuesto</span></div>
             <div class="bn-texto">
               <span class="bn-chip"><i></i>Reformas de baño · Alicante</span>
               <p class="bn-titular">Tu baño nuevo<br>en <em>5 días.</em></p>
@@ -1453,14 +1471,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/reformas.webp?v=7aaf848c" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Brisa Reformas</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Reformas · Alicante</p><p class="p-titular">Tu casa reformada, sin sorpresas.</p><p class="p-sub">Cocinas, baños y pisos completos con precio cerrado.</p><span class="p-pulsa"><span class="p-cta">Pedir presupuesto</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget w-pasos"><b>Tu presupuesto</b><span class="w-barra"><i></i></span><small>Paso 2 de 3</small></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Brisa Reformas</p><p class="p-sec-tit">Lo que hacemos</p><div class="p-tarjetas"><span><i>01</i><b>Cocina completa</b><small>Desde 6.900 €</small></span><span><i>02</i><b>Baño completo</b><small>Desde 4.900 €</small></span><span><i>03</i><b>Piso integral</b><small>Desde 390 €/m²</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">Obras recientes</p><div class="p-fotos"><span class="f0"><img src="img/muestras/reformas.webp?v=7aaf848c" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Cocina · San Blas</small></span><span class="f1"><img src="img/muestras/reformas.webp?v=7aaf848c" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Baño · San Juan</small></span><span class="f2"><img src="img/muestras/reformas.webp?v=7aaf848c" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Salón · Centro</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Alicante</small></div></div>
-          <div class="p-pie"><b>Brisa Reformas</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Nuevo presupuesto pedido</b><small>Cocina de 12 m² · por WhatsApp</small></span><time>ahora</time></div>
       </div>
@@ -1492,14 +1510,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/banos.webp?v=8bccf6f4" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Baño Nou</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="banos"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.6 7.2 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-6.1 5.6-10.1z"/><path d="M9.4 14.2a2.7 2.7 0 0 0 2.4 2.6"/></svg></i><span>Baño Nou</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Baños · Elche</p><p class="p-titular">Tu baño nuevo, sin obras eternas.</p><p class="p-sub">Plato de ducha, mueble y alicatado en un solo precio.</p><span class="p-pulsa"><span class="p-cta">Calcular precio</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget w-precio"><small>Reforma completa</small><b>Desde 4.900 €</b></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Baño Nou</p><p class="p-sec-tit">Elige tu baño</p><div class="p-tarjetas"><span><i>01</i><b>Plato de ducha</b><small>Desde 1.490 €</small></span><span><i>02</i><b>Baño completo</b><small>Desde 4.900 €</small></span><span><i>03</i><b>Mueble y lavabo</b><small>Desde 690 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">Baños terminados</p><div class="p-fotos"><span class="f0"><img src="img/muestras/banos.webp?v=8bccf6f4" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Ducha de obra</small></span><span class="f1"><img src="img/muestras/banos.webp?v=8bccf6f4" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Mueble suspendido</small></span><span class="f2"><img src="img/muestras/banos.webp?v=8bccf6f4" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Alicatado completo</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Elche</small></div></div>
-          <div class="p-pie"><b>Baño Nou</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="banos"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.4 4 5.6 7.2 5.6 10.1a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-6.1 5.6-10.1z"/><path d="M9.4 14.2a2.7 2.7 0 0 0 2.4 2.6"/></svg></i><span>Baño Nou</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Precio calculado</b><small>Baño completo · 5.300 €</small></span><time>ahora</time></div>
       </div>
@@ -1531,14 +1549,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/dental.webp?v=59425e19" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Dental Palmeral</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="dental"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c-2.3 0-3.6 1.7-3.6 4 0 2.4 1.2 3.7 1.8 6.1.5 2.2.8 4.2 2 4.2 1.3 0 1.5-2.3 2.1-4 .4-1 2-1 2.4 0 .6 1.7.8 4 2.1 4 1.2 0 1.5-2 2-4.2.6-2.4 1.8-3.7 1.8-6.1 0-2.3-1.3-4-3.6-4-1.7 0-2.6.9-4 .9s-2.3-.9-4-.9z"/><path d="M12 6.1c.4-1.6 1.6-2.6 3.3-2.6"/></svg></i><span>Dental Palmeral</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Clínica dental · Elche</p><p class="p-titular">Sonríe sin miedo al dentista.</p><p class="p-sub">Primera visita y presupuesto sin compromiso.</p><span class="p-pulsa"><span class="p-cta">Pedir cita</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget v-cita"><b>Mañana</b><span><i>9:30</i><i class="si">10:30</i><i>12:00</i></span></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Dental Palmeral</p><p class="p-sec-tit">Tratamientos</p><div class="p-tarjetas"><span><i>01</i><b>Limpieza dental</b><small>45 €</small></span><span><i>02</i><b>Ortodoncia invisible</b><small>Desde 2.900 €</small></span><span><i>03</i><b>Implante</b><small>Desde 890 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">La clínica</p><div class="p-fotos"><span class="f0"><img src="img/muestras/dental.webp?v=59425e19" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Recepción</small></span><span class="f1"><img src="img/muestras/dental.webp?v=59425e19" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Gabinete</small></span><span class="f2"><img src="img/muestras/dental.webp?v=59425e19" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Revisión</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Elche</small></div></div>
-          <div class="p-pie"><b>Dental Palmeral</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="dental"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2c-2.3 0-3.6 1.7-3.6 4 0 2.4 1.2 3.7 1.8 6.1.5 2.2.8 4.2 2 4.2 1.3 0 1.5-2.3 2.1-4 .4-1 2-1 2.4 0 .6 1.7.8 4 2.1 4 1.2 0 1.5-2 2-4.2.6-2.4 1.8-3.7 1.8-6.1 0-2.3-1.3-4-3.6-4-1.7 0-2.6.9-4 .9s-2.3-.9-4-.9z"/><path d="M12 6.1c.4-1.6 1.6-2.6 3.3-2.6"/></svg></i><span>Dental Palmeral</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Cita reservada</b><small>Mañana · 10:30</small></span><time>ahora</time></div>
       </div>
@@ -1570,14 +1588,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/fisio.webp?v=8d53f276" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Fisio Mar</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="fisio"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="1.7"/><path d="M5.5 8.6 12 10l6.5-1.4M12 10v4.2l-3 3M12 14.2l3 3"/><path d="M4.5 20.2c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0"/></svg></i><span>Fisio Mar</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Fisioterapia · San Juan</p><p class="p-titular">Menos dolor, más vida.</p><p class="p-sub">Valoración el primer día y un plan claro desde la primera sesión.</p><span class="p-pulsa"><span class="p-cta">Reservar</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget v-cita"><b>Mañana</b><span><i>9:30</i><i class="si">10:30</i><i>12:00</i></span></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Fisio Mar</p><p class="p-sec-tit">Sesiones</p><div class="p-tarjetas"><span><i>01</i><b>Valoración inicial</b><small>35 €</small></span><span><i>02</i><b>Sesión de fisio</b><small>45 €</small></span><span><i>03</i><b>Bono 5 sesiones</b><small>200 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">El centro</p><div class="p-fotos"><span class="f0"><img src="img/muestras/fisio.webp?v=8d53f276" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Sala de ejercicio</small></span><span class="f1"><img src="img/muestras/fisio.webp?v=8d53f276" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Camillas</small></span><span class="f2"><img src="img/muestras/fisio.webp?v=8d53f276" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Pilates</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>San Juan</small></div></div>
-          <div class="p-pie"><b>Fisio Mar</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="fisio"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="1.7"/><path d="M5.5 8.6 12 10l6.5-1.4M12 10v4.2l-3 3M12 14.2l3 3"/><path d="M4.5 20.2c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0"/></svg></i><span>Fisio Mar</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Sesión reservada</b><small>Jueves · 18:00</small></span><time>ahora</time></div>
       </div>
@@ -1609,14 +1627,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/piso.webp?v=145d658e" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Altura Inmobiliaria</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="piso"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20V13h4v7M10 20V8.5h4V20M15.5 20V4h4v16M3 20h18"/></svg></i><span>Altura Inmobiliaria</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Inmobiliaria · Benidorm</p><p class="p-titular">Vende tu piso al precio justo.</p><p class="p-sub">Pisos en venta en Benidorm y valoración gratis del tuyo.</p><span class="p-pulsa"><span class="p-cta">Valorar mi piso</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget w-precio"><small>3 hab. · 2 baños · 95 m²</small><b>289.000 €</b></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Altura Inmobiliaria</p><p class="p-sec-tit">Pisos destacados</p><div class="p-tarjetas"><span><i>01</i><b>Ático · Levante</b><small>289.000 €</small></span><span><i>02</i><b>2 hab. · Rincón</b><small>214.000 €</small></span><span><i>03</i><b>Estudio · Centro</b><small>139.000 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">Por barrios</p><div class="p-fotos"><span class="f0"><img src="img/muestras/piso.webp?v=145d658e" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Levante</small></span><span class="f1"><img src="img/muestras/piso.webp?v=145d658e" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Poniente</small></span><span class="f2"><img src="img/muestras/piso.webp?v=145d658e" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Casco antiguo</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Benidorm</small></div></div>
-          <div class="p-pie"><b>Altura Inmobiliaria</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="piso"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20V13h4v7M10 20V8.5h4V20M15.5 20V4h4v16M3 20h18"/></svg></i><span>Altura Inmobiliaria</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Nueva valoración pedida</b><small>Piso de 3 hab. · Levante</small></span><time>ahora</time></div>
       </div>
@@ -1648,14 +1666,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/mar.webp?v=1407bd4e" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Salinas Homes</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="mar"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13.5a5 5 0 0 1 10 0"/><path d="M12 4.5v2M5.2 7.3l1.4 1.4M18.8 7.3l-1.4 1.4"/><path d="M3.5 17c2.8-1.5 5.7-1.5 8.5 0s5.7 1.5 8.5 0"/><path d="M6.5 20.5c1.8-1 3.7-1 5.5 0s3.7 1 5.5 0"/></svg></i><span>Salinas Homes</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Inmobiliaria · Torrevieja</p><p class="p-titular">Tu casa junto al mar.</p><p class="p-sub">Casas junto al mar con visita por videollamada.</p><span class="p-pulsa"><span class="p-cta">Ver pisos</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget w-idiomas"><b>Idiomas</b><span><i class="si">ES</i><i>EN</i><i>FR</i><i>NL</i></span></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Salinas Homes</p><p class="p-sec-tit">Casas junto al mar</p><div class="p-tarjetas"><span><i>01</i><b>Villa · La Mata</b><small>465.000 €</small></span><span><i>02</i><b>Bungalow · Los Balcones</b><small>189.000 €</small></span><span><i>03</i><b>Apartamento · Playa del Cura</b><small>159.000 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">Vive Torrevieja</p><div class="p-fotos"><span class="f0"><img src="img/muestras/mar.webp?v=1407bd4e" alt="" width="880" height="563" loading="lazy" decoding="async"><small>La playa</small></span><span class="f1"><img src="img/muestras/mar.webp?v=1407bd4e" alt="" width="880" height="563" loading="lazy" decoding="async"><small>El paseo</small></span><span class="f2"><img src="img/muestras/mar.webp?v=1407bd4e" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Las salinas</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Torrevieja</small></div></div>
-          <div class="p-pie"><b>Salinas Homes</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="mar"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13.5a5 5 0 0 1 10 0"/><path d="M12 4.5v2M5.2 7.3l1.4 1.4M18.8 7.3l-1.4 1.4"/><path d="M3.5 17c2.8-1.5 5.7-1.5 8.5 0s5.7 1.5 8.5 0"/><path d="M6.5 20.5c1.8-1 3.7-1 5.5 0s3.7 1 5.5 0"/></svg></i><span>Salinas Homes</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Visita por vídeo pedida</b><small>Desde Oslo · en inglés</small></span><time>ahora</time></div>
       </div>
@@ -1687,14 +1705,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/pelu.webp?v=7ac9bac0" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Estudio Raíz</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="pelu"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V8.5"/><path d="M12 9.5C12 6.4 9.8 4.5 6.5 4.5c0 3.2 2.2 5 5.5 5zM12 8c0-2.6 1.9-4.2 4.8-4.2 0 2.7-1.9 4.2-4.8 4.2z"/><path d="M5 13h14M12 13v7M12 15.6l-3.4 3.4M12 15.6l3.4 3.4"/></svg></i><span>Estudio Raíz</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Peluquería · Alicante</p><p class="p-titular">Tu pelo, en buenas manos.</p><p class="p-sub">Corte, color y peinados con cita online.</p><span class="p-pulsa"><span class="p-cta">Pedir cita</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget v-abierto"><span><i></i>Abierto hoy</span><b>9:00 – 20:00</b></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Estudio Raíz</p><p class="p-sec-tit">Servicios</p><div class="p-tarjetas"><span><i>01</i><b>Corte y peinado</b><small>18 €</small></span><span><i>02</i><b>Color</b><small>Desde 35 €</small></span><span><i>03</i><b>Balayage</b><small>Desde 65 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">Trabajos</p><div class="p-fotos"><span class="f0"><img src="img/muestras/pelu.webp?v=7ac9bac0" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Balayage</small></span><span class="f1"><img src="img/muestras/pelu.webp?v=7ac9bac0" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Corte bob</small></span><span class="f2"><img src="img/muestras/pelu.webp?v=7ac9bac0" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Recogido</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Alicante</small></div></div>
-          <div class="p-pie"><b>Estudio Raíz</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="pelu"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13V8.5"/><path d="M12 9.5C12 6.4 9.8 4.5 6.5 4.5c0 3.2 2.2 5 5.5 5zM12 8c0-2.6 1.9-4.2 4.8-4.2 0 2.7-1.9 4.2-4.8 4.2z"/><path d="M5 13h14M12 13v7M12 15.6l-3.4 3.4M12 15.6l3.4 3.4"/></svg></i><span>Estudio Raíz</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Cita reservada</b><small>Sábado · 11:00 · Corte y color</small></span><time>ahora</time></div>
       </div>
@@ -1726,14 +1744,14 @@ html.precarga .precarga-capa{
         <div class="p-lienzo">
           <div class="p-portada">
             <img class="p-foto" src="img/muestras/taller.webp?v=cecd0610" alt="" width="880" height="563" loading="lazy" decoding="async">
-            <div class="p-nav"><span class="p-marca"><i></i>Taller Ruta</span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
+            <div class="p-nav"><span class="p-marca" data-logo="taller"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 4 5 20M14.4 4 19 20"/><path d="M12 5v2.2M12 10v2.6M12 15.6v3.6"/><path d="M3.5 4h17"/></svg></i><span>Taller Ruta</span></span><span class="p-links"><i>Servicios</i><i>Precios</i><i>Contacto</i></span><span class="p-nav-cta">WhatsApp</span></div>
             <div class="p-hero"><p class="p-ante">Taller · Mutxamel</p><p class="p-titular">Tu coche listo, sin esperas.</p><p class="p-sub">Revisión, pre-ITV y neumáticos sin esperas.</p><span class="p-pulsa"><span class="p-cta">Pedir cita</span><svg class="p-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></div>
             <span class="p-widget v-abierto"><span><i></i>Abierto hoy</span><b>9:00 – 20:00</b></span>
           </div>
           <div class="p-sec p-servicios"><p class="p-sec-ante">Taller Ruta</p><p class="p-sec-tit">Servicios</p><div class="p-tarjetas"><span><i>01</i><b>Revisión completa</b><small>Desde 89 €</small></span><span><i>02</i><b>Pre-ITV</b><small>Desde 45 €</small></span><span><i>03</i><b>Neumáticos</b><small>Desde 60 €</small></span></div></div>
           <div class="p-sec p-galeria"><p class="p-sec-tit">El taller</p><div class="p-fotos"><span class="f0"><img src="img/muestras/taller.webp?v=cecd0610" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Diagnosis</small></span><span class="f1"><img src="img/muestras/taller.webp?v=cecd0610" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Neumáticos</small></span><span class="f2"><img src="img/muestras/taller.webp?v=cecd0610" alt="" width="880" height="563" loading="lazy" decoding="async"><small>Frenos</small></span></div></div>
           <div class="p-sec p-contacto"><div><p class="p-sec-tit">¿Hablamos?</p><p class="p-sec-txt">Te respondemos por WhatsApp en minutos.</p><span class="p-boton">Escribir por WhatsApp</span></div><div class="p-mapa"><i></i><small>Mutxamel</small></div></div>
-          <div class="p-pie"><b>Taller Ruta</b><small>Lun – Sáb · 9:00 – 20:00</small></div>
+          <div class="p-pie"><span class="p-marca p-marca-pie" data-logo="taller"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.6 4 5 20M14.4 4 19 20"/><path d="M12 5v2.2M12 10v2.6M12 15.6v3.6"/><path d="M3.5 4h17"/></svg></i><span>Taller Ruta</span></span><small>Lun – Sáb · 9:00 – 20:00</small></div>
         </div>
         <div class="p-aviso"><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Foto de la avería recibida</b><small>Presupuesto en 10 min</small></span><time>ahora</time></div>
       </div>

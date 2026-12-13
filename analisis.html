@@ -90,6 +90,8 @@ h3{font-size:22px}
 .bn-nav{display:flex;align-items:center;gap:2.6cqw;margin:2cqw 2cqw 0;padding:1.1cqw 1.2cqw 1.1cqw 2.2cqw;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);font-size:1.6cqw;color:rgba(255,255,255,.78)}
 .bn-logo{margin-right:auto;font-size:2.4cqw;font-weight:700;letter-spacing:-.03em;color:#fff}
 .bn-logo i{font-style:normal;color:var(--naranja)}
+.bn-logo{display:inline-flex;align-items:center}
+.bn-logo .p-logo{margin-right:.4em;font-size:.8em;background:var(--naranja);color:#111}
 .bn-cta{padding:.9cqw 1.9cqw;border-radius:99px;background:#fff;color:#111;font-weight:600}
 .bn-texto{margin:auto 0;padding:0 4.4cqw}
 .bn-chip{display:inline-flex;align-items:center;gap:1cqw;padding:.8cqw 1.7cqw;border-radius:99px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-size:1.45cqw;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -647,7 +649,24 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
 @media (hover:hover){.proyecto:hover .p-foto{scale:1.05}}
 .p-nav{display:flex;align-items:center;gap:2.6cqw;padding:2.6cqw 4.4cqw;font-size:clamp(7px,1.75cqw,11px);font-weight:500}
 .p-marca{display:flex;align-items:center;gap:.45em;margin-right:auto;font-weight:700;font-size:1.3em;letter-spacing:-.02em;white-space:nowrap}
-.p-marca i{width:.62em;height:.62em;border-radius:50%;background:var(--marca)}
+.p-logo{display:grid;place-items:center;flex:none;width:1.55em;height:1.55em;border-radius:.42em;background:var(--marca);color:var(--marca-t);box-shadow:0 .15em .4em rgba(0,0,0,.18)}
+.p-logo svg{width:76%;height:76%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.p-marca>span{line-height:1}
+.p-marca[data-logo="reformas"]>span{text-transform:uppercase;letter-spacing:.06em;font-size:.82em;font-weight:800}
+.p-marca[data-logo="banos"]>span{text-transform:lowercase;letter-spacing:-.04em}
+.p-marca[data-logo="banos"]>span::after{content:".";color:var(--marca)}
+.p-marca[data-logo="dental"] .p-logo{border-radius:50%}
+.p-marca[data-logo="dental"]>span{font-weight:500;letter-spacing:-.01em}
+.p-marca[data-logo="fisio"]>span{font-weight:800;font-style:italic;letter-spacing:-.03em}
+.p-marca[data-logo="piso"] .p-logo{border-radius:.2em}
+.p-marca[data-logo="piso"]>span{text-transform:uppercase;font-weight:400;letter-spacing:.16em;font-size:.72em}
+.p-marca[data-logo="mar"] .p-logo{border-radius:50%}
+.p-marca[data-logo="mar"]>span{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-style:italic;letter-spacing:0;font-size:1.05em}
+.p-marca[data-logo="pelu"] .p-logo{border-radius:50% 50% 50% .3em}
+.p-marca[data-logo="pelu"]>span{text-transform:lowercase;font-weight:300;letter-spacing:.02em}
+.p-marca[data-logo="taller"] .p-logo{border-radius:.2em;transform:skewX(-8deg)}
+.p-marca[data-logo="taller"]>span{text-transform:uppercase;font-weight:800;font-style:italic;letter-spacing:.02em;font-size:.86em}
+.p-marca-pie{margin-right:0;font-size:1.9cqw;color:#fff}
 .p-links{display:flex;gap:2.2cqw;opacity:.78}
 .p-links i{font-style:normal;white-space:nowrap}
 .p-nav-cta{border:1px solid currentColor;border-radius:99px;padding:.35em .95em;font-weight:600;white-space:nowrap}
@@ -710,7 +729,6 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
 .p-mapa i{position:absolute;left:50%;top:46%;width:3.6cqw;height:3.6cqw;border-radius:50% 50% 50% 0;background:#111;rotate:-45deg;translate:-50% -50%;box-shadow:0 0 0 1cqw rgba(17,17,17,.12)}
 .p-mapa small{position:absolute;left:50%;bottom:1.6cqw;translate:-50% 0;padding:.6cqw 1.4cqw;border-radius:99px;background:#fff;color:#111;font-size:1.5cqw;font-weight:600;white-space:nowrap}
 .p-pie{height:7cqw;display:flex;align-items:center;justify-content:space-between;padding:0 4.4cqw;background:#111;color:rgba(255,255,255,.7);font-size:1.5cqw}
-.p-pie b{color:#fff;font-size:1.9cqw}
 .p-aviso{position:absolute;top:3cqw;right:3cqw;z-index:3;display:flex;align-items:center;gap:1.4cqw;max-width:52%;padding:1.5cqw 2cqw 1.5cqw 1.5cqw;border-radius:2.4cqw;background:rgba(255,255,255,.97);color:var(--tinta);box-shadow:0 2.4cqw 5cqw -2cqw rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.05);opacity:0;pointer-events:none}
 .p-aviso i{display:grid;place-items:center;flex:none;width:4.2cqw;height:4.2cqw;border-radius:50%;background:#25d366;color:#fff}
 .p-aviso i svg{width:55%;height:55%}
@@ -730,7 +748,7 @@ html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;paddi
   .p-boton{font-size:2.4cqw}
   .p-mapa small{font-size:2.1cqw}
   .p-pie{font-size:2.1cqw}
-  .p-pie b{font-size:2.6cqw}
+  .p-marca-pie{font-size:2.6cqw}
   .p-aviso{max-width:70%}
   .p-aviso b{font-size:2.7cqw}
   .p-aviso small{font-size:2.3cqw}
