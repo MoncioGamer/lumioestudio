@@ -537,8 +537,7 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .plan.principal{background:var(--grano),radial-gradient(80% 55% at 100% 0,rgba(249,87,34,.2),rgba(249,87,34,0) 70%),var(--tinta);color:#fff;border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(17,17,17,.55)}
 .plan.principal .plan-abajo{padding-bottom:0}
 .plan.principal .cifra small{color:rgba(255,255,255,.6)}
-.cifra-mes{margin-top:10px;font-size:14px;color:var(--gris)}
-.cifra-mes b{font-weight:600;color:var(--tinta)}
+.plan .cifra .cifra-mas{font-size:.42em;font-weight:600;letter-spacing:-.01em;color:var(--tinta);white-space:nowrap}
 .plan.principal li{border-top-color:rgba(255,255,255,.08)}
 .planes-progreso{display:none}
 .quien{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
@@ -1013,12 +1012,6 @@ html:has(.ficha[open]){overflow:hidden}
 .cinta a:hover::after,.cinta a:focus-visible::after{width:1em;opacity:1}
 .oficios-cintas:hover .cinta,.oficios-cintas:focus-within .cinta,.oficios.parada .cinta,.oficios.fuera .cinta{animation-play-state:paused}
 @keyframes cinta{to{translate:-50% 0}}
-.regalo{display:flex;align-items:center;gap:18px;max-width:720px;margin:28px auto 0;padding:18px 22px;border-radius:18px;background:#fff6f1;box-shadow:inset 0 0 0 1.5px rgba(249,87,34,.35)}
-.regalo-icono{width:48px;height:48px;border-radius:14px;background:var(--naranja);display:grid;place-items:center;flex:none}
-.regalo-icono svg{width:26px;height:26px;fill:none;stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-.regalo p{font-size:15.5px;line-height:1.45;color:#3a3a3a}
-.regalo b{color:var(--tinta)}
-.radio-incluye .regalo{margin:28px 0 0}
 .yo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
 .yo-cara{aspect-ratio:4/5;max-width:420px;width:100%;border-radius:28px;overflow:hidden;background:#111;position:relative}
 .yo-cara img{width:100%;height:100%;object-fit:cover}
@@ -1148,8 +1141,6 @@ html:has(.ficha[open]){overflow:hidden}
   .sinceros-ahora .boton{display:flex}
   .sinceros-ahora .boton .texto{flex:1;justify-content:center;white-space:nowrap;padding-inline:18px}
   .garantias{flex-direction:column;align-items:flex-start;gap:12px;margin-top:32px}
-  .regalo{align-items:flex-start;padding:16px;gap:14px}
-  .regalo-icono{width:42px;height:42px}
   .yo{grid-template-columns:minmax(0,1fr)}
   .yo-cara{max-width:none;aspect-ratio:16/11}
   .ficha-cuerpo>.demo{grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 14px 0}
@@ -1248,7 +1239,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=06901ab4" defer></script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=a50cc1bb" defer></script>
 <script src="js/main.js?v=11290e83" defer></script>
 </body>
 </html>
