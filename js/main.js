@@ -46,6 +46,17 @@
 
   const wa = $('[data-wa]');
   if (wa && whatsapp) { wa.href = `https://wa.me/${whatsapp}`; wa.hidden = false; }
+  // «Hablar conmigo» de un añadido a medida: WhatsApp con el mensaje ya escrito, en el idioma de la página
+  if (whatsapp) $$('[data-hablar]').forEach(a => {
+    const poner = () => {
+      const texto = document.documentElement.lang === 'ro' ? a.dataset.hablarRo : a.dataset.hablar;
+      a.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texto)}`;
+    };
+    poner();
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.addEventListener('click', poner);
+  });
 
   // Las posiciones se miden solo al cargar y al cambiar de tamaño; al hacer scroll
   // solo se compara con números guardados y se tocan clases si algo cambia,
