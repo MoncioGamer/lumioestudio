@@ -207,9 +207,19 @@
     });
   }
 
+  // «Más información» de cada plan: abre su ventana; se cierra con la X, Esc o tocando fuera
+  $$('[data-abre]').forEach(b => {
+    const v = document.getElementById(b.dataset.abre);
+    if (!v?.showModal) return;
+    b.addEventListener('click', () => { v.showModal(); $('.ficha-caja', v).scrollTop = 0; });
+    $('[data-cierra]', v).addEventListener('click', () => v.close());
+    v.addEventListener('click', e => { if (e.target === v) v.close(); });
+    v.addEventListener('close', () => b.focus({ preventScroll: true }));
+  });
+
   // Proyectos de muestra: filtros por sector y ficha en una ventana
   const rejilla = $('.proyectos-rejilla');
-  const ficha = $('.ficha');
+  const ficha = $('.ficha:not(.plan-info)');
   if (rejilla) {
     const tarjetas = $$('.proyecto', rejilla);
     const filtros = $$('[data-filtro]');

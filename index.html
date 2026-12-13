@@ -534,7 +534,31 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .plan .check{width:16px;height:16px;flex:none;margin-top:1px;fill:none;stroke:var(--naranja);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .plan .boton{display:flex;width:100%}
 .plan .boton .texto{flex:1;justify-content:center;white-space:nowrap;padding-inline:18px}
-.plan-abajo{padding-bottom:30px}
+.plan-abajo{padding-bottom:0}
+.plan-mas{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border:1.5px solid rgba(17,17,17,.16);border-radius:99px;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .25s ease,background-color .25s ease}
+.plan-mas svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;transition:transform .3s ease}
+.plan-mas:hover{border-color:var(--tinta);background:rgba(17,17,17,.04)}
+.plan-mas:hover svg{transform:rotate(90deg)}
+.plan-mas:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.plan.principal .plan-mas{border-color:rgba(255,255,255,.28)}
+.plan.principal .plan-mas:hover{border-color:var(--naranja);background:rgba(249,87,34,.12)}
+.planes-cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px}
+.planes-cta .boton .texto{padding-inline:34px}
+.planes-cta p{font-size:13.5px;color:var(--gris)}
+.plan-info-cuerpo{padding:26px 26px 22px}
+.plan-info-ante{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--naranja)}
+.ficha .plan-info-cuerpo h3{font-size:clamp(28px,3vw,36px);letter-spacing:-.02em;margin:6px 0 0;padding-right:56px}
+.plan-info-precio{margin-top:6px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.plan-info-precio small{font-size:.7em;font-weight:500;color:var(--gris)}
+.plan-info-cuerpo h4{margin-top:24px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.plan-info-cuerpo h4+p{margin-top:8px;font-size:16px;line-height:1.5}
+.plan-info-cuerpo ul{list-style:none;display:grid;gap:10px;margin-top:10px}
+.plan-info-cuerpo li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45}
+.plan-info-cuerpo .check{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:var(--naranja);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plan-info-pie{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(17,17,17,.08)}
+.plan-info-pie .boton{display:flex;width:100%}
+.plan-info-pie .boton .texto{flex:1;justify-content:center}
+.plan-info-pie small{font-size:13px;color:var(--gris)}
 .plan .micro{margin-top:12px;height:18px;font-size:12.5px;line-height:18px;text-align:center;color:rgba(255,255,255,.55)}
 .plan.principal{background:var(--grano),radial-gradient(80% 55% at 100% 0,rgba(249,87,34,.2),rgba(249,87,34,0) 70%),var(--tinta);color:#fff;border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(17,17,17,.55)}
 .plan.principal .plan-abajo{padding-bottom:0}
@@ -983,6 +1007,8 @@ html:has(.ficha[open]){overflow:hidden}
   .plan.principal .plan-abajo{padding-bottom:0}
   .plan .micro{margin-top:10px}
   .plan.principal{order:-1}
+  .planes{align-items:flex-start}
+  .plan{gap:22px}
   .planes-progreso{display:block;max-width:180px;margin:18px auto 0}
   .quien{margin-top:28px;gap:12px}
   .quien div{padding:24px}
@@ -1841,8 +1867,7 @@ html.precarga .precarga-capa{
     
   </div>
   <div class="plan-abajo">
-    <a class="boton" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
-    
+    <button class="plan-mas" type="button" data-abre="plan-presencia" aria-haspopup="dialog"><span>Más información</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
   </div>
 </article>
     <article class="plan aparece principal">
@@ -1853,8 +1878,7 @@ html.precarga .precarga-capa{
     
   </div>
   <div class="plan-abajo">
-    <a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
-    <p class="micro">Sin compromiso · Te respondo en menos de 24 h</p>
+    <button class="plan-mas" type="button" data-abre="plan-escaparate" aria-haspopup="dialog"><span>Más información</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
   </div>
 </article>
     <article class="plan aparece">
@@ -1865,12 +1889,52 @@ html.precarga .precarga-capa{
     <div class="plan-extra"><p><b>¿Necesitas algo más?</b> Reservas online, tienda, área de clientes… Te lo hago con presupuesto a medida.</p><a class="hablar" href="analisis.html" data-hablar="Hola, me interesa un añadido a medida para mi web (reservas online, tienda, área de clientes…). ¿Lo hablamos?" data-hablar-ro="Bună, mă interesează o funcție la comandă pentru site (rezervări online, magazin, zonă de clienți…). Putem vorbi?">Hablar conmigo<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
   </div>
   <div class="plan-abajo">
-    <a class="boton" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
-    
+    <button class="plan-mas" type="button" data-abre="plan-escaparate-plus" aria-haspopup="dialog"><span>Más información</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
   </div>
 </article>
   </div>
   <div class="planes-progreso progreso" aria-hidden="true"><i></i></div>
+  <div class="planes-cta aparece"><a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><p>Sin compromiso · Te respondo en menos de 24 h</p></div>
+  <dialog class="ficha plan-info" id="plan-presencia" aria-labelledby="plan-presencia-t">
+  <div class="ficha-caja">
+    <button class="ficha-cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+    <div class="plan-info-cuerpo">
+      <p class="plan-info-ante">Plan</p>
+      <h3 id="plan-presencia-t">Presencia</h3>
+      <p class="plan-info-precio">390 €</p>
+      <h4>Para quién es</h4><p>Si empiezas o solo necesitas que quien te busca vea quién eres, qué haces y dónde.</p>
+      <h4>Qué te llevas</h4><ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Una página clara con lo que haces, tus servicios y tu zona.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Pensada para verse bien en el móvil, que es desde donde te buscan.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Los textos los escribo yo a partir de una llamada de 20 minutos.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>La web y el dominio, a tu nombre.</span></li></ul>
+      <h4>Cómo se paga</h4><p>Una sola vez, cuando ves tu web terminada y te gusta.</p>
+      <div class="plan-info-pie"><a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><small>Sin compromiso · Te respondo en menos de 24 h</small></div>
+    </div>
+  </div>
+</dialog><dialog class="ficha plan-info" id="plan-escaparate" aria-labelledby="plan-escaparate-t">
+  <div class="ficha-caja">
+    <button class="ficha-cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+    <div class="plan-info-cuerpo">
+      <p class="plan-info-ante">Plan</p>
+      <h3 id="plan-escaparate-t">Escaparate</h3>
+      <p class="plan-info-precio">590 €</p>
+      <h4>Para quién es</h4><p>Si tus trabajos te venden y quieres que, al verlos, te pidan presupuesto.</p>
+      <h4>Qué te llevas</h4><ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Hasta 5 páginas: inicio, servicios, trabajos, sobre ti y contacto.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Galería con las fotos de tus trabajos o productos.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Los textos los escribo yo a partir de una llamada de 20 minutos.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>La web y el dominio, a tu nombre.</span></li></ul>
+      <h4>Cómo se paga</h4><p>Una sola vez, cuando ves tu web terminada y te gusta.</p>
+      <div class="plan-info-pie"><a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><small>Sin compromiso · Te respondo en menos de 24 h</small></div>
+    </div>
+  </div>
+</dialog><dialog class="ficha plan-info" id="plan-escaparate-plus" aria-labelledby="plan-escaparate-plus-t">
+  <div class="ficha-caja">
+    <button class="ficha-cerrar" type="button" data-cierra aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+    <div class="plan-info-cuerpo">
+      <p class="plan-info-ante">Plan</p>
+      <h3 id="plan-escaparate-plus-t">Escaparate Plus</h3>
+      <p class="plan-info-precio">1.690 € <small>+ 200 €/mes</small></p>
+      <h4>Para quién es</h4><p>Si quieres salir en más búsquedas de tu zona y que contactarte sea cuestión de un toque.</p>
+      <h4>Qué te llevas</h4><ul><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Todo lo de Escaparate.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Botón de WhatsApp y formulario para que te escriban al momento.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Tu ficha de Google Maps al día: fotos, horario y servicios.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Una página por cada servicio y cada pueblo donde trabajas.</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Redes sociales: cuatro publicaciones al mes y un método para conseguir reseñas.</span></li></ul>
+      <h4>Cómo se paga</h4><p>La web, una sola vez cuando la ves terminada. Las redes, 200 €/mes y sin permanencia.</p>
+      <div class="plan-info-pie"><a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><small>Sin compromiso · Te respondo en menos de 24 h</small></div>
+    </div>
+  </div>
+</dialog>
   <ul class="garantias aparece">
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg><span>Nada por adelantado</span></li>
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M6 10.4l2.6 2.6L14 7.6"/></svg><span>Sin permanencia</span></li>
@@ -1941,7 +2005,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=4a916259" defer></script>
-<script src="js/main.js?v=11290e83" defer></script>
+<script src="js/idioma.js?v=f75b200f" data-ro="js/ro.json?v=efa84a4d" defer></script>
+<script src="js/main.js?v=1e446223" defer></script>
 </body>
 </html>
