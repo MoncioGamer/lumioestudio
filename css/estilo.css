@@ -599,6 +599,9 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .plan.principal{background:var(--grano),radial-gradient(80% 55% at 100% 0,rgba(249,87,34,.2),rgba(249,87,34,0) 70%),var(--tinta);color:#fff;border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(17,17,17,.55)}
 .plan.principal .plan-abajo{padding-bottom:0}
 .plan.principal .cifra small{color:rgba(255,255,255,.6)}
+/* Cuota mensual bajo el precio (Escaparate Plus) */
+.cifra-mes{margin-top:10px;font-size:14px;color:var(--gris)}
+.cifra-mes b{font-weight:600;color:var(--tinta)}
 .plan.principal li{border-top-color:rgba(255,255,255,.08)}
 .planes-progreso{display:none}
 
