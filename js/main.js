@@ -174,6 +174,28 @@
   progreso($('.planes'), $('.planes-progreso i'));
   progreso($('.resenas'), $('.resenas-progreso i'));
 
+  // Webs de muestra: se recorren solas mientras están a la vista (el CSS anima «vivo»)
+  // y, con ratón, se inclinan hacia el puntero con un reflejo de luz
+  if (!quieto && 'IntersectionObserver' in window) {
+    const ojoVistas = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vivo', e.isIntersecting)), { threshold: 0.4 });
+    $$('.proyecto .p-vista').forEach(v => ojoVistas.observe(v));
+  }
+  if (!quieto && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.proyecto').forEach(p => {
+      const v = $('.p-vista', p);
+      if (!v) return;
+      p.addEventListener('pointermove', e => {
+        const r = v.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        v.style.setProperty('--ry', `${((x - 0.5) * 7).toFixed(2)}deg`);
+        v.style.setProperty('--rx', `${((0.5 - y) * 5).toFixed(2)}deg`);
+        v.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        v.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+      p.addEventListener('pointerleave', () => ['--rx', '--ry', '--gx', '--gy'].forEach(k => v.style.removeProperty(k)));
+    });
+  }
+
   // Proyectos de muestra: filtros por sector y ficha en una ventana
   const rejilla = $('.proyectos-rejilla');
   const ficha = $('.ficha');
@@ -203,7 +225,11 @@
         const t = e.target.closest('.proyecto');
         if (!t) return;
         const datos = $('.ficha-datos', t).cloneNode(true);
-        cuerpo.replaceChildren($('.p-vista', t).cloneNode(true), ...datos.childNodes);
+        // La copia de la ficha va quieta: sin «vivo» ni la inclinación del ratón
+        const copia = $('.p-vista', t).cloneNode(true);
+        copia.classList.remove('vivo');
+        ['--rx', '--ry', '--gx', '--gy'].forEach(k => copia.style.removeProperty(k));
+        cuerpo.replaceChildren(copia, ...datos.childNodes);
         $('h3', cuerpo).id = 'ficha-titulo';
         const demo = $('.demo', cuerpo);
         if (demo) {
