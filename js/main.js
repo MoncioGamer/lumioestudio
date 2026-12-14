@@ -79,7 +79,7 @@
   let fija = null, visible = null, activo = -1, enPrecios = false;
   // La barra flotante se esconde mientras hay un carrusel en pantalla (precios, proyectos,
   // opiniones): así nunca tapa sus botones ni su barra de progreso
-  const tapables = $$('.planes, .proyectos-rejilla, .resenas');
+  const tapables = $$('.config, .proyectos-rejilla, .resenas');
   if (tapables.length && 'IntersectionObserver' in window) {
     const dentro = new Set();
     const ojoBarra = new IntersectionObserver(es => {
@@ -182,7 +182,6 @@
     return medirB;   // para volver a medir si cambia el contenido (filtros)
   }
   progreso(carril, $('.mandos .progreso i'), ...$$('[data-mover]'));
-  progreso($('.planes'), $('.planes-progreso i'));
   progreso($('.resenas'), $('.resenas-progreso i'));
 
   // Webs de muestra: se recorren solas mientras están a la vista (el CSS anima «vivo»)
@@ -205,6 +204,73 @@
       });
       p.addEventListener('pointerleave', () => ['--rx', '--ry', '--gx', '--gy'].forEach(k => v.style.removeProperty(k)));
     });
+  }
+
+  // Precios: configurador. Cada opción marcada pone «con-<clave>» en .config (el CSS enseña
+  // esa pieza en la web de muestra), la muestra baja hasta lo nuevo y el total se recuenta.
+  const config = $('.config');
+  if (config) {
+    const entradas = $$('input', config);
+    const galeria = $('input[value=galeria]', config);
+    const sitio = $('.cv-sitio', config);
+    const cifras = $$('[data-total]', config);
+    const pedir = $('.config-total [data-hablar]', config);
+    const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+    let galeriaPropia = galeria?.checked ?? false, total = null, anim = 0;
+    const contar = (de, a) => {
+      cancelAnimationFrame(anim);
+      const poner = n => cifras.forEach(c => { c.textContent = miles(n); });
+      if (quieto || de === null) { poner(a); return; }
+      const t0 = performance.now();
+      const paso = t => {
+        const k = Math.min(1, (t - t0) / 450);
+        poner(Math.round(de + (a - de) * (1 - (1 - k) ** 3)));
+        if (k < 1) anim = requestAnimationFrame(paso);
+      };
+      anim = requestAnimationFrame(paso);
+    };
+    const pintar = nueva => {
+      const completa = $('input[value=completa]', config).checked;
+      // Con la página completa la galería va incluida; al volver a la simple, queda como estaba
+      if (galeria) {
+        galeria.disabled = completa;
+        galeria.checked = completa || galeriaPropia;
+      }
+      let suma = 0;
+      const elegidas = [];
+      for (const e of entradas) {
+        config.classList.toggle(`con-${e.value}`, e.checked);
+        if (!e.checked) continue;
+        if (!e.disabled) suma += +e.dataset.precio;
+        elegidas.push(e);
+      }
+      contar(total, suma);
+      total = suma;
+      // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
+      const listaEs = elegidas.map(e => e.dataset.es).join(', ');
+      const medida = config.classList.contains('con-reservas');
+      if (pedir) {
+        pedir.dataset.hablar = `Hola, quiero una web así: ${listaEs}. Total: ${miles(suma)}${medida ? ' + reservas a medida' : ''}. ¿Lo hablamos?`;
+        pedir.dataset.hablarRo = `Bună, vreau un site așa: ${elegidas.map(e => e.dataset.ro).join(', ')}. Total: ${miles(suma)}${medida ? ' + rezervări la cerere' : ''}. Putem vorbi?`;
+      }
+      try { sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)}${medida ? ' + reservas a medida' : ''})`); } catch {}
+      // La muestra baja hasta la pieza recién puesta y la marca un momento
+      const pieza = nueva && $(`[data-pieza="${nueva}"]`, config);
+      if (pieza && sitio) {
+        pieza.classList.remove('recien');
+        void pieza.offsetWidth;
+        pieza.classList.add('recien');
+        setTimeout(() => sitio.scrollTo({ top: Math.max(0, pieza.offsetTop - 60), behavior: quieto ? 'auto' : 'smooth' }), 80);
+      } else if (nueva === 'completa' || nueva === 'simple' || nueva === 'whatsapp') {
+        if (nueva !== 'whatsapp') sitio?.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+      }
+    };
+    entradas.forEach(e => e.addEventListener('change', () => {
+      if (e === galeria) galeriaPropia = e.checked;
+      pintar(e.checked ? e.value : null);
+    }));
+    addEventListener('lumio:idioma', () => pintar(null));
+    pintar(null);
   }
 
   // «Más información» de cada plan: abre su ventana; se cierra con la X, Esc o tocando fuera
@@ -570,6 +636,8 @@
   form?.addEventListener('submit', e => {
     e.preventDefault();
     const d = new FormData(form);
+    let elegida = '';
+    try { elegida = sessionStorage.getItem('lumio-web') || ''; } catch {}
     const mensaje = [
       'Hola, quiero la demostración gratis de mi negocio.',
       `Nombre: ${d.get('nombre')}`,
@@ -578,7 +646,7 @@
       `Zona: ${d.get('zona')}`,
       `Web o ficha de Google: ${d.get('web') || 'no tengo'}`,
       `Contacto: ${d.get('contacto')}`
-    ].join('\n');
+    ].concat(elegida ? [`Web que le interesa: ${elegida}`] : []).join('\n');
     const aviso = $('.aviso', form);
     const t = window.lumioTexto || (s => s);
     if (registro) {
