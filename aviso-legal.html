@@ -536,20 +536,33 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .config-total .hablar:hover{background:var(--naranja);color:var(--tinta)}
 .config-packs{margin-bottom:30px}
 .config-packs>p{font-size:14px;color:var(--gris);margin-bottom:10px}
-.config-packs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:12px}
-.pack{position:relative;display:grid;gap:2px;justify-items:start;padding:14px 14px 13px;border:1.5px solid rgba(17,17,17,.14);border-radius:18px;background:#fff;color:var(--tinta);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
-.pack:hover{border-color:var(--tinta)}
-.pack[aria-pressed=true]{border-color:var(--tinta);box-shadow:0 0 0 1.5px var(--tinta),0 18px 34px -22px rgba(17,17,17,.5)}
-.pack-completa{border-color:var(--naranja)}
-.pack-completa[aria-pressed=true]{border-color:var(--naranja);box-shadow:0 0 0 1.5px var(--naranja),0 18px 36px -20px rgba(249,87,34,.55)}
-.pack-premium{background:#141414;border-color:#141414;color:#fff}
-.pack-premium:hover{border-color:#141414}
-.pack-premium[aria-pressed=true]{border-color:#141414;box-shadow:0 0 0 2px var(--naranja),0 18px 36px -18px rgba(17,17,17,.6)}
-.pack-sello{position:absolute;top:-11px;left:12px;padding:3px 9px;border-radius:99px;background:var(--naranja);color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
-.pack-nombre{font-size:15px;font-weight:700}
+.config-packs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pack{--arriba:14px;position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:calc(var(--arriba) + 2px) 14px 14px;border:1.5px solid rgba(17,17,17,.12);border-radius:18px;overflow:hidden;background:#fff;color:var(--tinta);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+.pack:hover{transform:translateY(-2px);border-color:rgba(17,17,17,.4)}
+.pack[aria-pressed=true]{border-color:var(--tinta);box-shadow:0 16px 30px -22px rgba(17,17,17,.55)}
+.pack-completa{--arriba:38px;background:#fff6f1;border-color:rgba(249,87,34,.45)}
+.pack-completa:hover,.pack-completa[aria-pressed=true]{border-color:var(--naranja)}
+.pack-completa[aria-pressed=true]{box-shadow:0 16px 32px -20px rgba(249,87,34,.6)}
+.pack-premium{background:#151515;border-color:#151515;color:#fff}
+.pack-premium:hover{border-color:#4a4030}
+.pack-premium[aria-pressed=true]{border-color:#ecc77d}
+.pack-sello{position:absolute;top:0;left:0;right:0;padding:5px 14px;background:var(--naranja);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pack-marca{position:absolute;top:var(--arriba);right:12px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(17,17,17,.22);transition:background-color .2s ease,border-color .2s ease}
+.pack-marca .check{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s ease}
+.pack[aria-pressed=true] .pack-marca{background:var(--tinta);border-color:var(--tinta)}
+.pack-completa[aria-pressed=true] .pack-marca{background:var(--naranja);border-color:var(--naranja)}
+.pack-premium .pack-marca{border-color:rgba(255,255,255,.3)}
+.pack-premium[aria-pressed=true] .pack-marca{background:#ecc77d;border-color:#ecc77d}
+.pack-premium[aria-pressed=true] .pack-marca .check{stroke:#151515}
+.pack[aria-pressed=true] .pack-marca .check{opacity:1}
+.pack-nombre{padding-right:24px;font-size:15px;font-weight:700}
 .pack-premium .pack-nombre{color:#ecc77d}
-.pack-precio{font-size:22px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pack-ahorro{font-size:12px;font-weight:600;color:var(--naranja)}
+.pack-resumen{margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--gris)}
+.pack-premium .pack-resumen{color:rgba(255,255,255,.55)}
+.pack-cifras{display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;padding-top:12px}
+.pack-precio{font-size:23px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pack-antes{display:block;min-height:17px;font-size:12.5px;line-height:17px;color:var(--gris);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pack-premium .pack-antes{color:rgba(255,255,255,.45)}
 .ct-cifra .ct-pack{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--naranja)}
 .ct-pack:empty{display:none}
 .ct-lineas li.ahorro{color:var(--naranja);font-weight:600}
@@ -1123,9 +1136,14 @@ html:has(.ficha[open]){overflow:hidden}
   .config-ejemplos{margin-bottom:24px}
   .config-packs{margin-bottom:24px}
   .config-packs>div{gap:8px}
-  .pack{padding:13px 10px 11px}
+  .pack{min-height:124px;padding-left:11px;padding-right:9px}
+  .pack-nombre{padding-right:0}
+  .pack-completa{--arriba:34px}
+  .pack-sello{padding:4px 11px;font-size:10.5px}
+  .pack-marca{display:none}
+  .pack[aria-pressed=true]{border-width:2px}
   .pack-precio{font-size:19px}
-  .pack-sello{left:8px;font-size:10.5px}
+  .pack-resumen{font-size:11.5px}
   .ct-pista{grid-column:1 / -1;margin-top:0}
   .ct-cifra .ct-pack{margin-top:1px;font-size:11.5px;white-space:nowrap}
   .config-ejemplos div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:0 var(--margen)}
@@ -1438,7 +1456,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=cbc9a4be" defer></script>
+<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=8798da5c" defer></script>
 <script src="js/main.js?v=a9a5b439" defer></script>
 </body>
 </html>
