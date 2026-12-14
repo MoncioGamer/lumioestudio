@@ -619,7 +619,7 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .cv-pantalla{position:relative;height:clamp(460px,64vh,600px)}
 .cv-sitio{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;container-type:inline-size;font-size:13px;line-height:1.45;color:#1a1a1a}
 .cv-sitio::-webkit-scrollbar{display:none}
-.cv-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid rgba(0,0,0,.06)}
+.cv-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;background:#fff;border-bottom:1px solid rgba(0,0,0,.06)}
 .cv-nav .p-marca,.cv-pie .p-marca{font-size:14px}
 .cv-nav-cta{order:3}
 .cv-menu{order:2;display:flex;min-width:0}
@@ -640,6 +640,21 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .cv-portada small{font-size:11px;font-weight:600;opacity:.85}
 .cv-portada b{display:block;margin:4px 0 6px;font-size:24px;line-height:1.08;letter-spacing:-.02em}
 .cv-portada p{margin-bottom:12px;font-size:12.5px;opacity:.9}
+/* Inicio: lo que trae la base, para que una web de una sola página ya se vea completa */
+.cv-garantias{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:11px 18px;background:#111;color:#fff;font-size:11.5px;font-weight:600}
+.cv-garantias li{display:flex;align-items:center;gap:6px}
+.cv-garantias .check{width:12px;height:12px;fill:none;stroke:var(--marca);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cv-pasos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;counter-reset:none}
+.cv-pasos li{display:grid;gap:3px;align-content:start;padding:12px;border:1px solid rgba(0,0,0,.08);border-radius:10px}
+.cv-pasos span{display:grid;place-items:center;width:22px;height:22px;margin-bottom:4px;border-radius:50%;background:var(--marca);color:var(--marca-t);font-size:11px;font-weight:800}
+.cv-pasos b{font-size:12.5px}
+.cv-pasos small{font-size:11.5px;color:#666}
+.cv-llamada{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:4px 18px 22px;padding:18px;border-radius:14px;background:var(--marca);color:var(--marca-t)}
+.cv-llamada b{display:block;font-size:16px;letter-spacing:-.01em}
+.cv-llamada small{font-size:11.5px;opacity:.8}
+.cv-oscuro{background:#111;color:#fff}
+/* Con una sola página no hace falta menú: solo el logo y «Presupuesto» */
+.config:not(.con-servicios):not(.con-trabajos):not(.con-sobre):not(.con-faq):not(.con-contacto) .cv-menu{display:none}
 .cv-cabeza{padding:26px 18px 18px;background:#f6f5f2}
 .cv-cabeza small{font-size:11px;font-weight:600;color:#8a6d00}
 .cv-cabeza b{display:block;margin:2px 0 4px;font-size:24px;line-height:1.1;letter-spacing:-.02em}
@@ -724,7 +739,10 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 @container (max-width:560px){
   .cv-menu{order:4;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
   .cv-menu::-webkit-scrollbar{display:none}
-  .cv-tarjetas,.cv-resenas,.cv-valores,.cv-datos{grid-template-columns:minmax(0,1fr)}
+  .cv-tarjetas,.cv-resenas,.cv-valores,.cv-datos,.cv-pasos{grid-template-columns:minmax(0,1fr)}
+  .cv-garantias{justify-content:flex-start}
+  .cv-pasos li{grid-template-columns:22px minmax(0,1fr);column-gap:10px;padding:10px 12px}
+  .cv-pasos span{grid-row:span 2;margin:0}
   .cv-galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cv-portada{min-height:200px}
   .cv-portada b,.cv-cabeza b{font-size:20px}
