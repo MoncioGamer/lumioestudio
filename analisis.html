@@ -534,6 +534,40 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .ct-botones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .config-total .hablar{margin-top:0;padding:12px 16px;background:rgba(255,255,255,.1)}
 .config-total .hablar:hover{background:var(--naranja);color:var(--tinta)}
+.planes{display:grid;gap:14px}
+.plan{position:relative;padding:20px 22px 22px;border:1.5px solid rgba(17,17,17,.12);border-radius:22px;background:#fff;color:var(--tinta);transition:border-color .2s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.plan:hover{border-color:rgba(17,17,17,.35)}
+.plan:has([aria-pressed=true]){border-color:var(--tinta);box-shadow:0 22px 44px -26px rgba(17,17,17,.5)}
+.plan-completa{border-color:var(--naranja);margin-top:10px}
+.plan-completa:has([aria-pressed=true]){border-color:var(--naranja);box-shadow:0 24px 50px -24px rgba(249,87,34,.55)}
+.plan button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.plan button::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.plan button:focus-visible{outline:none}
+.plan button:focus-visible::after{outline:2px solid var(--naranja);outline-offset:3px}
+.plan-radio{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(17,17,17,.3);transition:border-color .2s ease,background-color .2s ease}
+.plan-radio::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.plan [aria-pressed=true] .plan-radio{border-color:var(--naranja);background:var(--naranja)}
+.plan [aria-pressed=true] .plan-radio::before{transform:none}
+.plan-nombre{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.plan-precio{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-sello{position:absolute;top:-12px;left:20px;padding:4px 11px;border-radius:99px;background:var(--naranja);color:#fff;font-size:12px;font-weight:700;letter-spacing:.01em}
+.plan-lema{margin:6px 0 0 34px;font-size:14px;line-height:1.45;color:var(--gris)}
+.plan-lista{list-style:none;display:grid;gap:8px;margin:14px 0 0 34px;padding:14px 0 0;border-top:1px solid rgba(17,17,17,.08);font-size:14px;line-height:1.4}
+.plan-lista li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:9px;align-items:start}
+.plan-lista svg{width:16px;height:16px;margin-top:1px}
+.plan-lista .check{fill:none;stroke:var(--naranja);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.plan-lista .no{color:rgba(17,17,17,.38)}
+.plan-lista .no svg{padding:2px}
+.plan-premium{background:#141414;border-color:#141414;color:#fff}
+.plan-premium:hover{border-color:#141414}
+.plan-premium:has([aria-pressed=true]){border-color:#141414;box-shadow:0 24px 50px -22px rgba(17,17,17,.7),0 0 0 2px var(--naranja)}
+.plan-premium .plan-radio{border-color:rgba(255,255,255,.4)}
+.plan-premium .plan-lema{color:rgba(255,255,255,.6)}
+.plan-premium .plan-lista{border-top-color:rgba(255,255,255,.12)}
+.plan-premium .plan-nombre{color:#ecc77d}
+.cv-idiomas{position:absolute;top:calc(100% + 10px);right:14px;display:none;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px -8px rgba(0,0,0,.4);font-size:11px;color:#888;white-space:nowrap}
+.cv-idiomas b{color:#111}
+.config.con-idiomas .cv-idiomas{display:inline-flex}
 .config-abrir,.hoja-cabeza,.hoja-seguir,.ct-ver,.ct-salto{display:none}
 .config-mandos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
 .config-mandos small{margin-left:auto;font-size:13px;color:var(--gris)}
@@ -1407,7 +1441,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=6e9caba7" defer></script>
-<script src="js/main.js?v=14b28e41" defer></script>
+<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=da53175c" defer></script>
+<script src="js/main.js?v=5f690897" defer></script>
 </body>
 </html>

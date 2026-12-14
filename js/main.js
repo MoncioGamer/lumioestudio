@@ -256,6 +256,8 @@
         suma += +e.dataset.precio;
         elegidas.push(e);
       }
+      const elegido = ejemplos.find(b => b.getAttribute('aria-pressed') === 'true');
+      if (elegido) suma = +elegido.dataset.precio;
       // La diferencia salta junto al total de la barra
       if (total !== null && suma !== total && !quieto) {
         saltos.forEach(salto => {
@@ -268,7 +270,6 @@
       contar(total, suma);
       total = suma;
       const ro = document.documentElement.lang === 'ro';
-      const medida = config.classList.contains('con-reservas');
       // Desglose: una línea por cosa elegida; la recién marcada se ilumina un momento
       if (lineas) {
         lineas.replaceChildren(...elegidas.map(e => {
@@ -281,12 +282,13 @@
         }));
       }
       // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
-      const listaEs = elegidas.map(e => e.dataset.es).join(', ');
+      const listaEs = elegido ? `Web ${elegido.dataset.es}` : elegidas.map(e => e.dataset.es).join(', ');
+      const listaRo = elegido ? `site-ul ${elegido.dataset.ro}` : elegidas.map(e => e.dataset.ro).join(', ');
       if (pedir) {
-        pedir.dataset.hablar = `Hola, quiero una web así: ${listaEs}. Total: ${miles(suma)}${medida ? ' + reservas a medida' : ''}. ¿Lo hablamos?`;
-        pedir.dataset.hablarRo = `Bună, vreau un site așa: ${elegidas.map(e => e.dataset.ro).join(', ')}. Total: ${miles(suma)}${medida ? ' + rezervări la cerere' : ''}. Putem vorbi?`;
+        pedir.dataset.hablar = `Hola, quiero la ${listaEs.replace(/^Web/, 'web')} (${miles(suma)}). ¿Lo hablamos?`;
+        pedir.dataset.hablarRo = `Bună, vreau ${listaRo} (${miles(suma)}). Putem vorbi?`;
       }
-      try { sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)}${medida ? ' + reservas a medida' : ''})`); } catch {}
+      try { sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)})`); } catch {}
       // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
       if (!nueva) { ir(config.dataset.ver, false); return; }
       if (paginas.includes(nueva)) { ir(nueva); return; }
