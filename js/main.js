@@ -215,7 +215,8 @@
     const paginas = entradas.filter(e => e.name === 'pagina').map(e => e.value);
     const sitio = $('.cv-sitio', config);
     const cifras = $$('[data-total]', config);
-    const salto = $('[data-salto]', config);
+    const saltos = $$('[data-salto]', config);
+    const verWeb = $('.ct-ver', config);
     const lineas = $('[data-lineas]', config);
     const ruta = $('[data-ruta]', config);
     const ejemplos = $$('[data-ejemplo]', config);
@@ -256,9 +257,13 @@
         elegidas.push(e);
       }
       // La diferencia salta junto al total de la barra
-      if (total !== null && suma !== total && salto && !quieto) {
-        salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
-        salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
+      if (total !== null && suma !== total && !quieto) {
+        saltos.forEach(salto => {
+          salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
+          salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
+        });
+        // En el móvil, «Ver mi web» se ilumina: ahí está el cambio
+        if (verWeb) { verWeb.classList.remove('avisa'); void verWeb.offsetWidth; verWeb.classList.add('avisa'); }
       }
       contar(total, suma);
       total = suma;
@@ -314,6 +319,25 @@
       aparatos.forEach(o => o.setAttribute('aria-pressed', o === b));
       config.classList.toggle('movil', b.dataset.aparato === 'movil');
     }));
+    // Móvil: la muestra se abre en una hoja que sube desde abajo (Esc, la X o tocar fuera la cierran)
+    let antes = null;
+    const abierta = () => config.classList.contains('hoja');
+    const cerrarHoja = () => {
+      if (!abierta()) return;
+      config.classList.remove('hoja');
+      document.documentElement.classList.remove('hoja-abierta');
+      antes?.focus?.({ preventScroll: true });
+    };
+    $$('[data-hoja]', config).forEach(b => b.addEventListener('click', () => {
+      antes = b;
+      config.classList.add('hoja');
+      document.documentElement.classList.add('hoja-abierta');
+      $('.hoja-cerrar', config)?.focus({ preventScroll: true });
+    }));
+    $$('[data-hoja-cerrar]', config).forEach(b => b.addEventListener('click', cerrarHoja));
+    config.addEventListener('click', e => { if (e.target === config) cerrarHoja(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
+    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) cerrarHoja(); });
     addEventListener('lumio:idioma', () => pintar(null));
     pintar(null);
   }
