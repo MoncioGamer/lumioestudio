@@ -206,17 +206,24 @@
     });
   }
 
-  // Precios: configurador. Cada opción marcada pone «con-<clave>» en .config (el CSS enseña
-  // esa pieza en la web de muestra), la muestra baja hasta lo nuevo y el total se recuenta.
+  // Precios: configurador. Cada opción marcada pone «con-<clave>» en .config (el CSS enseña esa
+  // página o pieza en la muestra). Al marcar una página, la muestra va a ella; al marcar una pieza,
+  // vuelve a Inicio y baja hasta ella. El total se recuenta, se desglosa y salta la diferencia.
   const config = $('.config');
   if (config) {
-    const entradas = $$('input', config);
-    const galeria = $('input[value=galeria]', config);
+    const entradas = $$('.config-opciones input', config);
+    const paginas = entradas.filter(e => e.name === 'pagina').map(e => e.value);
     const sitio = $('.cv-sitio', config);
     const cifras = $$('[data-total]', config);
+    const salto = $('[data-salto]', config);
+    const lineas = $('[data-lineas]', config);
+    const ruta = $('[data-ruta]', config);
+    const ejemplos = $$('[data-ejemplo]', config);
     const pedir = $('.config-total [data-hablar]', config);
+    const rutas = Object.fromEntries(config.dataset.rutas.split(' ').map(r => r.split(':')));
     const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
-    let galeriaPropia = galeria?.checked ?? false, total = null, anim = 0;
+    const suave = quieto ? 'auto' : 'smooth';
+    let total = null, anim = 0;
     const contar = (de, a) => {
       cancelAnimationFrame(anim);
       const poner = n => cifras.forEach(c => { c.textContent = miles(n); });
@@ -229,45 +236,83 @@
       };
       anim = requestAnimationFrame(paso);
     };
+    const ir = (pagina, arriba = true) => {
+      if (!paginas.includes(pagina) || !config.classList.contains(`con-${pagina}`)) pagina = 'inicio';
+      config.dataset.ver = pagina;
+      if (ruta) ruta.textContent = rutas[pagina] ? `/${rutas[pagina]}` : '';
+      // En la muestra estrecha el menú es una fila que se desliza: la pestaña activa, a la vista
+      const menu = $('.cv-menu', config), activa = $(`[data-ir="${pagina}"]`, config);
+      // (espera a que la pestaña nueva termine de abrirse)
+      setTimeout(() => { if (menu && activa && menu.scrollWidth > menu.clientWidth) menu.scrollTo({ left: Math.max(0, activa.offsetLeft - menu.offsetLeft - 40), behavior: suave }); }, quieto ? 0 : 520);
+      if (arriba) sitio?.scrollTo({ top: 0, behavior: 'auto' });
+    };
     const pintar = nueva => {
-      const completa = $('input[value=completa]', config).checked;
-      // Con la página completa la galería va incluida; al volver a la simple, queda como estaba
-      if (galeria) {
-        galeria.disabled = completa;
-        galeria.checked = completa || galeriaPropia;
-      }
       let suma = 0;
       const elegidas = [];
       for (const e of entradas) {
         config.classList.toggle(`con-${e.value}`, e.checked);
         if (!e.checked) continue;
-        if (!e.disabled) suma += +e.dataset.precio;
+        suma += +e.dataset.precio;
         elegidas.push(e);
+      }
+      // La diferencia salta junto al total de la barra
+      if (total !== null && suma !== total && salto && !quieto) {
+        salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
+        salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
       }
       contar(total, suma);
       total = suma;
+      const ro = document.documentElement.lang === 'ro';
+      const medida = config.classList.contains('con-reservas');
+      // Desglose: una línea por cosa elegida; la recién marcada se ilumina un momento
+      if (lineas) {
+        lineas.replaceChildren(...elegidas.map(e => {
+          const li = document.createElement('li');
+          const precio = 'medida' in e.dataset ? (ro ? 'La cerere' : 'A medida') : miles(+e.dataset.precio);
+          li.innerHTML = `<span></span><b>${precio}</b>`;
+          li.firstChild.textContent = e.dataset[ro ? 'ro' : 'es'];
+          if (e.value === nueva) li.className = 'nueva';
+          return li;
+        }));
+      }
       // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
       const listaEs = elegidas.map(e => e.dataset.es).join(', ');
-      const medida = config.classList.contains('con-reservas');
       if (pedir) {
         pedir.dataset.hablar = `Hola, quiero una web así: ${listaEs}. Total: ${miles(suma)}${medida ? ' + reservas a medida' : ''}. ¿Lo hablamos?`;
         pedir.dataset.hablarRo = `Bună, vreau un site așa: ${elegidas.map(e => e.dataset.ro).join(', ')}. Total: ${miles(suma)}${medida ? ' + rezervări la cerere' : ''}. Putem vorbi?`;
       }
       try { sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)}${medida ? ' + reservas a medida' : ''})`); } catch {}
-      // La muestra baja hasta la pieza recién puesta y la marca un momento
-      const pieza = nueva && $(`[data-pieza="${nueva}"]`, config);
-      if (pieza && sitio) {
-        pieza.classList.remove('recien');
-        void pieza.offsetWidth;
-        pieza.classList.add('recien');
-        setTimeout(() => sitio.scrollTo({ top: Math.max(0, pieza.offsetTop - 60), behavior: quieto ? 'auto' : 'smooth' }), 80);
-      } else if (nueva === 'completa' || nueva === 'simple' || nueva === 'whatsapp') {
-        if (nueva !== 'whatsapp') sitio?.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' });
+      // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
+      if (!nueva) { ir(config.dataset.ver, false); return; }
+      if (paginas.includes(nueva)) { ir(nueva); return; }
+      const pieza = $(`[data-pieza="${nueva}"]`, config);
+      if (pieza) {
+        if (config.dataset.ver !== 'inicio') ir('inicio');
+        pieza.classList.remove('recien'); void pieza.offsetWidth; pieza.classList.add('recien');
+        setTimeout(() => sitio.scrollTo({ top: Math.max(0, pieza.offsetTop - 70), behavior: suave }), 80);
       }
     };
+    const marcarEjemplo = b => ejemplos.forEach(o => o.setAttribute('aria-pressed', o === b));
     entradas.forEach(e => e.addEventListener('change', () => {
-      if (e === galeria) galeriaPropia = e.checked;
+      marcarEjemplo(null);
+      if (!e.checked && config.dataset.ver === e.value) ir('inicio');
       pintar(e.checked ? e.value : null);
+    }));
+    // Ejemplos de un toque: marcan su lista y la muestra vuelve a Inicio
+    ejemplos.forEach(b => b.addEventListener('click', () => {
+      const marca = new Set(b.dataset.marca.split(' '));
+      entradas.forEach(e => { if (!e.disabled) e.checked = marca.has(e.value); });
+      marcarEjemplo(b);
+      ir('inicio');
+      pintar(null);
+    }));
+    // El menú de la muestra se puede tocar para ir de una página a otra
+    $$('[data-ir]', config).forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
+    // Ver la muestra en ordenador o en móvil
+    const aparatos = $$('[data-aparato]', config);
+    aparatos.forEach(b => b.addEventListener('click', () => {
+      aparatos.forEach(o => o.setAttribute('aria-pressed', o === b));
+      config.classList.toggle('movil', b.dataset.aparato === 'movil');
     }));
     addEventListener('lumio:idioma', () => pintar(null));
     pintar(null);

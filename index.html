@@ -491,20 +491,27 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .nota{font-size:13px;opacity:.75;margin-top:14px}
 .precios{background:linear-gradient(#fff 30%,#ecebe9)}
 .titulo-fila{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
-.config{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-areas:"op vista" "total vista";gap:28px clamp(28px,4vw,64px);align-items:start}
-.config-opciones{grid-area:op}
+.config{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);grid-template-areas:"izq der" "total der";gap:28px clamp(28px,4vw,64px);align-items:start}
+.config-izq{grid-area:izq;min-width:0}
+.config-der{grid-area:der;position:sticky;top:96px;min-width:0}
+.config-ejemplos{margin-bottom:30px}
+.config-ejemplos p{font-size:14px;color:var(--gris);margin-bottom:10px}
+.config-ejemplos div{display:flex;flex-wrap:wrap;gap:8px}
+.config-ejemplos button,.config-mandos button{font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:99px;border:1.5px solid rgba(17,17,17,.14);background:#fff;color:var(--tinta);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.config-ejemplos button:hover,.config-mandos button:hover{border-color:var(--tinta)}
+.config-ejemplos button[aria-pressed=true],.config-mandos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .config-opciones fieldset{border:0;display:grid;gap:8px;min-width:0}
 .config-opciones fieldset+fieldset{margin-top:30px}
-.config-opciones legend{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin-bottom:12px}
+.config-opciones legend{display:flex;align-items:center;gap:10px;width:100%;font-size:15px;font-weight:600;margin-bottom:12px}
 .config-opciones legend span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tinta);color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
-.op{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:1.5px solid rgba(17,17,17,.1);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.config-opciones legend small{margin-left:auto;font-size:13px;font-weight:500;color:var(--gris)}
+.op{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 16px;border:1.5px solid rgba(17,17,17,.1);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
 .op input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .op:hover{border-color:rgba(17,17,17,.32)}
 .op:has(input:checked){border-color:var(--tinta)}
 .op:has(input:focus-visible){outline:3px solid var(--naranja);outline-offset:2px}
 .op:has(input:disabled){cursor:default;border-color:rgba(17,17,17,.1);background:#faf9f7}
 .op-marca{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(17,17,17,.28);transition:background-color .2s ease,border-color .2s ease}
-.op input[type=radio]~.op-marca{border-radius:50%}
 .op-marca .check{width:14px;height:14px;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:15;stroke-dashoffset:15;transition:stroke-dashoffset .3s ease}
 .op:has(input:checked) .op-marca{background:var(--naranja);border-color:var(--naranja)}
 .op:has(input:checked) .check{stroke-dashoffset:0}
@@ -512,9 +519,6 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .op-texto b{display:block;font-size:16px;font-weight:600;line-height:1.3}
 .op-texto small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--gris)}
 .op-precio{font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.op-incluida{display:none;color:var(--gris);font-weight:500}
-.config.con-completa .op-galeria .op-suelto{display:none}
-.config.con-completa .op-galeria .op-incluida{display:inline}
 .config-siempre{display:flex;gap:10px;align-items:flex-start;margin-top:20px;font-size:14px;line-height:1.45;color:var(--gris)}
 .config-siempre .check{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:var(--naranja);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .config-total{grid-area:total;display:grid;gap:18px;padding:24px;border-radius:22px;background:var(--tinta);color:#fff}
@@ -522,27 +526,45 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .ct-cifra p{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:4px 0 6px;font-size:clamp(40px,4vw,54px);font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .ct-medida{display:none;font-size:15px;font-weight:500;letter-spacing:0;color:var(--naranja)}
 .config.con-reservas .ct-medida{display:inline}
+.ct-lineas{list-style:none;display:grid;gap:0;font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
+.ct-lineas li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.78)}
+.ct-lineas li b{font-weight:600;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ct-lineas li.nueva{animation:ct-nueva .9s ease}
+@keyframes ct-nueva{from{background:rgba(249,87,34,.25)}to{background:rgba(249,87,34,0)}}
 .ct-botones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
 .config-total .hablar{margin-top:0;padding:12px 16px;background:rgba(255,255,255,.1)}
 .config-total .hablar:hover{background:var(--naranja);color:var(--tinta)}
-.config-vista{grid-area:vista;position:sticky;top:100px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(17,17,17,.1);box-shadow:0 40px 80px -44px rgba(17,17,17,.4)}
+.config-mandos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.config-mandos small{margin-left:auto;font-size:13px;color:var(--gris)}
+.config-vista{margin-inline:auto;max-width:100%;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(17,17,17,.1);box-shadow:0 40px 80px -44px rgba(17,17,17,.4);transition:max-width .6s cubic-bezier(.2,.8,.2,1),border-radius .6s ease}
+.config.movil .config-vista{max-width:340px;border-radius:30px;border:8px solid var(--tinta)}
 .cv-barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f3f2f0;border-bottom:1px solid rgba(17,17,17,.06)}
-.cv-barra>i{width:9px;height:9px;border-radius:50%;background:#d8d5d0}
+.cv-barra>i{width:9px;height:9px;border-radius:50%;background:#d8d5d0;flex:none}
 .cv-url{flex:1;min-width:0;margin-left:10px;padding:4px 12px;border-radius:99px;background:#fff;font-size:12px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cv-total{font-size:12px;color:var(--gris);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cv-url span{color:var(--tinta)}
+.cv-total{position:relative;font-size:12px;color:var(--gris);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cv-total b{color:var(--tinta)}
-.cv-muestra{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--tinta);color:#fff}
-.cv-pantalla{position:relative;height:clamp(460px,66vh,620px)}
+.cv-salto{position:absolute;right:0;bottom:100%;font-style:normal;font-size:12px;font-weight:700;color:var(--naranja);opacity:0;pointer-events:none}
+.cv-salto.va{animation:cv-salto 1.1s ease}
+@keyframes cv-salto{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.cv-muestra{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--tinta);color:#fff;flex:none}
+.config.movil .cv-barra>i,.config.movil .cv-total{display:none}
+.cv-pantalla{position:relative;height:clamp(460px,64vh,600px)}
 .cv-sitio{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;container-type:inline-size;font-size:13px;line-height:1.45;color:#1a1a1a}
 .cv-sitio::-webkit-scrollbar{display:none}
-.cv-nav{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:12px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid rgba(0,0,0,.06)}
+.cv-nav{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;background:rgba(255,255,255,.96);border-bottom:1px solid rgba(0,0,0,.06)}
 .cv-nav .p-marca,.cv-pie .p-marca{font-size:14px}
-.cv-menu{display:flex;gap:14px;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:12px;color:#444;transition:max-width .6s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
-.cv-menu span:first-child{font-weight:700;color:#111}
-.config.con-completa .cv-menu{max-width:440px;opacity:1}
-.cv-hamb{display:none;gap:3px;width:16px}
-.cv-hamb i{display:block;height:2px;border-radius:2px;background:#111}
+.cv-nav-cta{order:3}
+.cv-menu{order:2;display:flex;min-width:0}
+.cv-menu button{flex:none;font:inherit;font-size:12px;color:#444;background:none;border:0;padding:5px 7px;border-radius:7px;cursor:pointer;white-space:nowrap;max-width:140px;overflow:hidden;transition:max-width .5s cubic-bezier(.2,.8,.2,1),padding .5s ease,opacity .35s ease,background-color .2s ease}
+.cv-menu button:hover{background:#f3f2f0}
+.config:not(.con-servicios) [data-ir=servicios],.config:not(.con-trabajos) [data-ir=trabajos],.config:not(.con-sobre) [data-ir=sobre],.config:not(.con-faq) [data-ir=faq],.config:not(.con-contacto) [data-ir=contacto]{max-width:0;padding-inline:0;opacity:0;pointer-events:none}
+.config[data-ver=inicio] [data-ir=inicio],.config[data-ver=servicios] [data-ir=servicios],.config[data-ver=trabajos] [data-ir=trabajos],.config[data-ver=sobre] [data-ir=sobre],.config[data-ver=faq] [data-ir=faq],.config[data-ver=contacto] [data-ir=contacto]{font-weight:700;color:#111;box-shadow:inset 0 -2px 0 var(--marca)}
 .cv-nav-cta,.cv-boton{display:inline-block;padding:7px 13px;border-radius:99px;background:var(--marca);color:var(--marca-t);font-size:12px;font-weight:700;white-space:nowrap}
+.cv-pag{display:none;flex-direction:column;min-height:calc(100% - 57px)}
+.cv-pag>.cv-pie{margin-top:auto}
+.config[data-ver=inicio] [data-pag=inicio],.config[data-ver=servicios] [data-pag=servicios],.config[data-ver=trabajos] [data-pag=trabajos],.config[data-ver=sobre] [data-pag=sobre],.config[data-ver=faq] [data-pag=faq],.config[data-ver=contacto] [data-pag=contacto]{display:flex;animation:cv-pag .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes cv-pag{from{opacity:0;transform:translateX(14px)}}
 .cv-portada{position:relative;display:grid;align-items:end;min-height:230px;overflow:hidden;color:#fff}
 .cv-portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cv-portada::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.66))}
@@ -550,25 +572,49 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .cv-portada small{font-size:11px;font-weight:600;opacity:.85}
 .cv-portada b{display:block;margin:4px 0 6px;font-size:24px;line-height:1.08;letter-spacing:-.02em}
 .cv-portada p{margin-bottom:12px;font-size:12.5px;opacity:.9}
+.cv-cabeza{padding:26px 18px 18px;background:#f6f5f2}
+.cv-cabeza small{font-size:11px;font-weight:600;color:#8a6d00}
+.cv-cabeza b{display:block;margin:2px 0 4px;font-size:24px;line-height:1.1;letter-spacing:-.02em}
+.cv-cabeza p{font-size:12.5px;color:#555}
 .cv-bloque{padding:20px 18px;border-top:1px solid rgba(0,0,0,.05)}
+.cv-cabeza+.cv-bloque{border-top:0}
 .cv-bloque h5{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;font-size:15px;font-weight:700;letter-spacing:-.01em}
-.cv-servicios{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cv-servicios li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:#f6f5f2}
-.cv-servicios b{font-size:12.5px}
-.cv-servicios span{font-size:11.5px;color:#666}
-.cv-pieza{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
-.cv-pieza>div{min-height:0;overflow:hidden}
-.config.con-completa [data-pieza=completa],.config.con-galeria [data-pieza=galeria],.config.con-resenas [data-pieza=resenas],.config.con-reservas [data-pieza=reservas],.config.con-formulario [data-pieza=formulario],.config.con-maps [data-pieza=maps]{grid-template-rows:1fr;opacity:1}
-.cv-pieza.recien .cv-bloque{animation:cv-recien 1.8s ease}
-@keyframes cv-recien{from{background:rgba(249,87,34,.13)}to{background:rgba(249,87,34,0)}}
-.cv-sobre{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
-.cv-sobre-foto{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--marca);color:var(--marca-t);font-size:22px;font-weight:800}
-.cv-sobre h5{margin-bottom:4px}
-.cv-sobre p{font-size:12.5px;color:#444}
+.cv-tarjetas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cv-tarjetas li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:#f6f5f2}
+.cv-tarjetas b{font-size:12.5px}
+.cv-tarjetas span{font-size:11.5px;color:#666}
+.cv-servicios{list-style:none;display:grid;gap:10px;margin-bottom:16px}
+.cv-servicios li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.07)}
+.cv-num{font-size:11px;font-weight:700;color:#a16207}
+.cv-servicios b{font-size:14px}
+.cv-servicios p{font-size:12px;color:#555}
+.cv-desde{font-size:12px;font-weight:700;white-space:nowrap}
 .cv-galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .cv-galeria figure{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#eee}
 .cv-galeria img{width:100%;height:100%;object-fit:cover}
 .cv-galeria figcaption{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.92);font-size:10px;font-weight:600}
+.config[data-ver=trabajos] .cv-galeria figure{animation:cv-entra .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 60ms)}
+@keyframes cv-entra{from{opacity:0;transform:scale(.94)}}
+.cv-sobre{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
+.cv-sobre-foto{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--marca);color:var(--marca-t);font-size:22px;font-weight:800}
+.cv-sobre p{font-size:13px;color:#333}
+.cv-valores,.cv-datos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cv-valores li,.cv-datos li{display:grid;gap:2px;padding:12px;border-radius:10px;background:#f6f5f2}
+.cv-valores b,.cv-datos b{font-size:13px}
+.cv-valores span,.cv-datos small{font-size:11.5px;color:#666}
+.cv-faq{list-style:none}
+.cv-faq li{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.cv-faq b{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.cv-faq i{position:relative;width:12px;height:12px;flex:none;margin-top:3px}
+.cv-faq i::before,.cv-faq i::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#111;border-radius:2px}
+.cv-faq i::after{transform:rotate(90deg)}
+.cv-faq .abierta i::after{transform:none}
+.cv-faq p{margin-top:6px;font-size:12.5px;color:#555}
+.cv-pieza{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+.cv-pieza>div{min-height:0;overflow:hidden}
+.config.con-resenas [data-pieza=resenas],.config.con-reservas [data-pieza=reservas],.config.con-formulario [data-pieza=formulario],.config.con-maps [data-pieza=maps]{grid-template-rows:1fr;opacity:1}
+.cv-pieza.recien .cv-bloque{animation:cv-recien 1.8s ease}
+@keyframes cv-recien{from{background:rgba(249,87,34,.13)}to{background:rgba(249,87,34,0)}}
 .cv-nota{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#f6f5f2;font-size:12px;font-weight:600}
 .cv-estrellas{color:#f5a524;font-size:11px;letter-spacing:1px}
 .cv-resenas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -596,22 +642,24 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .cv-abierto{color:#188038}
 .cv-ficha-botones{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .cv-ficha-botones i{padding:3px 8px;border:1px solid #dadce0;border-radius:99px;font-style:normal;font-size:11px;color:#1a73e8}
-.cv-pie{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px;background:#141414;color:#ccc;font-size:11.5px}
+.cv-pie{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px 22px;background:#141414;color:#ccc;font-size:11.5px}
 .cv-pie .p-marca{margin-right:0;color:#fff}
 .cv-wa{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;pointer-events:none;opacity:0;transform:scale(.4);transform-origin:90% 90%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
 .cv-wa svg{width:48px;height:48px;padding:9px;border-radius:50%;background:#25d366;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
 .cv-wa em{padding:7px 11px;border-radius:12px 12px 2px 12px;background:#fff;color:#111;font-size:12px;font-style:normal;font-weight:600;box-shadow:0 6px 16px -6px rgba(0,0,0,.3);opacity:0;transform:translateX(6px);transition:opacity .35s ease .35s,transform .35s ease .35s}
 .config.con-whatsapp .cv-wa{opacity:1;transform:none}
 .config.con-whatsapp .cv-wa em{opacity:1;transform:none}
-@container (max-width:520px){
-  .cv-servicios,.cv-resenas{grid-template-columns:minmax(0,1fr)}
+.config.movil .cv-wa em{display:none}
+@container (max-width:560px){
+  .cv-menu{order:4;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
+  .cv-menu::-webkit-scrollbar{display:none}
+  .cv-tarjetas,.cv-resenas,.cv-valores,.cv-datos{grid-template-columns:minmax(0,1fr)}
   .cv-galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cv-menu{display:none}
-  .config.con-completa .cv-hamb{display:grid}
-  .cv-portada{min-height:190px}
-  .cv-portada b{font-size:20px}
+  .cv-portada{min-height:200px}
+  .cv-portada b,.cv-cabeza b{font-size:20px}
+  .cv-wa em{display:none}
 }
-@media (prefers-reduced-motion:reduce){.cv-pieza,.cv-menu,.cv-wa,.cv-wa em{transition:none}.cv-pieza.recien .cv-bloque{animation:none}}
+@media (prefers-reduced-motion:reduce){.cv-pieza,.cv-menu button,.cv-wa,.cv-wa em,.config-vista{transition:none}.cv-pieza.recien .cv-bloque,.cv-pag,.cv-galeria figure,.ct-lineas li.nueva,.cv-salto.va{animation:none!important}}
 .quien{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
 .quien div{border-radius:22px;padding:34px;background:var(--suave)}
 .quien div:first-child{background:var(--tinta);color:#fff}
@@ -1029,17 +1077,22 @@ html:has(.ficha[open]){overflow:hidden}
   .mandos button{display:none}
   .progreso{margin-right:0}
   .titulo-fila{margin-bottom:24px}
-  .config{grid-template-columns:minmax(0,1fr);grid-template-areas:"vista" "op" "total";gap:20px}
-  .config-vista{top:80px;z-index:3;border-radius:14px;box-shadow:0 18px 40px -24px rgba(17,17,17,.45)}
-  .cv-pantalla{height:clamp(240px,38vh,340px)}
+  .config{grid-template-columns:minmax(0,1fr);grid-template-areas:"der" "izq" "total";gap:20px}
+  .config-der{top:80px;z-index:3}
+  .config-mandos{display:none}
+  .config-vista{border-radius:14px;box-shadow:0 18px 40px -24px rgba(17,17,17,.45)}
+  .cv-pantalla{height:clamp(250px,40vh,350px)}
+  .config-ejemplos{margin-bottom:22px}
+  .config-ejemplos button{padding:8px 12px;font-size:13px}
   .op{padding:12px 14px;gap:12px}
   .op-texto b{font-size:15px}
   .op-texto small{font-size:13px}
   .config-total{position:sticky;bottom:10px;z-index:3;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-radius:18px}
   .ct-cifra p{margin:0;font-size:28px;white-space:nowrap}
-  .cv-total{display:none}
-  .ct-cifra small:last-child,.ct-botones .hablar{display:none}
+  .ct-cifra small:last-child,.ct-botones .hablar,.ct-lineas{display:none}
   .ct-botones .boton .texto{min-height:44px;padding:0 16px;font-size:14px}
+  .cv-total{display:none}
+  .cv-wa em{display:none}
   .quien{margin-top:28px;gap:12px}
   .quien div{padding:24px}
   summary{padding:20px 0;font-size:19px}
@@ -1878,32 +1931,44 @@ html.precarga .precarga-capa{
     </div>
     <p class="entradilla">Elige lo que necesita tu negocio y mira cómo queda. Pagas una sola vez, cuando ves tu web terminada.</p>
   </div>
-  <div class="config con-completa con-galeria con-whatsapp">
-  <form class="config-opciones aparece" aria-label="Elige tu web" onsubmit="return false">
-    <fieldset><legend><span>1</span>La base de tu web</legend><label class="op op-simple"><input type="radio" name="base" value="simple" data-precio="390" data-es="Página simple" data-ro="Pagină simplă"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Página simple</b><small>Una sola página con lo esencial: qué haces, servicios y contacto.</small></span><span class="op-precio">390 €</span></label><label class="op op-completa"><input type="radio" name="base" value="completa" data-precio="590" data-es="Página completa" data-ro="Site complet" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Página completa</b><small>Hasta 5 páginas: inicio, servicios, trabajos, sobre ti y contacto.</small></span><span class="op-precio">590 €</span></label></fieldset>
-    <fieldset><legend><span>2</span>Lo que le añades</legend><label class="op op-galeria"><input type="checkbox" name="pieza" value="galeria" data-precio="90" data-es="Galería de trabajos" data-ro="Galerie de lucrări"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Galería de trabajos</b><small>Las fotos de tus obras o productos, ordenadas.</small></span><span class="op-precio"><span class="op-suelto">+90 €</span><span class="op-incluida">Incluida</span></span></label><label class="op op-whatsapp"><input type="checkbox" name="pieza" value="whatsapp" data-precio="40" data-es="Botón de WhatsApp" data-ro="Buton de WhatsApp" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Botón de WhatsApp</b><small>Te escriben con un toque desde cualquier página.</small></span><span class="op-precio">+40 €</span></label><label class="op op-formulario"><input type="checkbox" name="pieza" value="formulario" data-precio="60" data-es="Formulario de contacto" data-ro="Formular de contact"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Formulario de contacto</b><small>Para quien prefiere dejarte sus datos y que le llames.</small></span><span class="op-precio">+60 €</span></label><label class="op op-resenas"><input type="checkbox" name="pieza" value="resenas" data-precio="190" data-es="Reseñas en tu web" data-ro="Recenzii pe site"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Reseñas en tu web</b><small>Un método para pedirlas y las mejores, a la vista.</small></span><span class="op-precio">+190 €</span></label><label class="op op-maps"><input type="checkbox" name="pieza" value="maps" data-precio="490" data-es="Ficha de Google Maps al día" data-ro="Profil Google Maps la zi"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Ficha de Google Maps al día</b><small>Fotos, horario y servicios para quien busca cerca.</small></span><span class="op-precio">+490 €</span></label><label class="op op-reservas"><input type="checkbox" name="pieza" value="reservas" data-precio="0" data-medida data-es="Reservas online" data-ro="Rezervări online"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Reservas online</b><small>Tus clientes eligen día y hora sin llamarte.</small></span><span class="op-precio">A medida</span></label></fieldset>
-    <p class="config-siempre"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Siempre incluido: textos escritos para ti, versión para móvil y dominio a tu nombre.</span></p>
-  </form>
-  <div class="config-vista" aria-hidden="true">
-  <div class="cv-barra"><i></i><i></i><i></i><span class="cv-url">brisareformas.es</span><span class="cv-total">Total <b data-total>630 €</b></span><span class="cv-muestra">Muestra</span></div>
+  <div class="config con-contacto con-formulario con-inicio con-servicios con-trabajos con-whatsapp" data-ver="inicio" data-rutas="inicio: servicios:servicios trabajos:trabajos sobre:sobre-nosotros faq:preguntas contacto:contacto">
+  <div class="config-izq">
+    <div class="config-ejemplos aparece"><p>Empieza por un ejemplo</p><div><button type="button" data-ejemplo="esencial" data-marca="contacto whatsapp" aria-pressed="false">Lo esencial</button><button type="button" data-ejemplo="presupuesto" data-marca="contacto formulario servicios trabajos whatsapp" aria-pressed="true">Para que te pidan presupuesto</button><button type="button" data-ejemplo="google" data-marca="contacto formulario maps resenas servicios sobre trabajos whatsapp" aria-pressed="false">Para que te elijan en Google</button></div></div>
+    <form class="config-opciones aparece" aria-label="Elige tu web" onsubmit="return false">
+      <fieldset><legend><span>1</span>Tus páginas<small>Cada una, aparte</small></legend><label class="op op-inicio"><input type="checkbox" name="pagina" value="inicio" data-precio="390" data-es="Inicio" data-ro="Acasă" checked disabled><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Inicio</b><small>La base: diseño, textos escritos para ti y dominio.</small></span><span class="op-precio">390 €</span></label><label class="op op-servicios"><input type="checkbox" name="pagina" value="servicios" data-precio="50" data-es="Servicios" data-ro="Servicii" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Servicios</b><small>Lo que haces, con precios orientativos.</small></span><span class="op-precio">+50 €</span></label><label class="op op-trabajos"><input type="checkbox" name="pagina" value="trabajos" data-precio="50" data-es="Trabajos" data-ro="Lucrări" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Trabajos</b><small>Galería con las fotos de tus obras o productos.</small></span><span class="op-precio">+50 €</span></label><label class="op op-sobre"><input type="checkbox" name="pagina" value="sobre" data-precio="50" data-es="Sobre nosotros" data-ro="Despre noi"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Sobre nosotros</b><small>Quién hay detrás y por qué fiarse de ti.</small></span><span class="op-precio">+50 €</span></label><label class="op op-faq"><input type="checkbox" name="pagina" value="faq" data-precio="50" data-es="Preguntas frecuentes" data-ro="Întrebări frecvente"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Preguntas frecuentes</b><small>Las dudas de siempre, resueltas antes de que llamen.</small></span><span class="op-precio">+50 €</span></label><label class="op op-contacto"><input type="checkbox" name="pagina" value="contacto" data-precio="50" data-es="Contacto" data-ro="Contact" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Contacto</b><small>Teléfono, dirección y horario, a un toque.</small></span><span class="op-precio">+50 €</span></label></fieldset>
+      <fieldset><legend><span>2</span>Lo que le añades</legend><label class="op op-whatsapp"><input type="checkbox" name="pieza" value="whatsapp" data-precio="40" data-es="Botón de WhatsApp" data-ro="Buton de WhatsApp" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Botón de WhatsApp</b><small>Te escriben con un toque desde cualquier página.</small></span><span class="op-precio">+40 €</span></label><label class="op op-formulario"><input type="checkbox" name="pieza" value="formulario" data-precio="60" data-es="Formulario de contacto" data-ro="Formular de contact" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Formulario de contacto</b><small>Para quien prefiere dejarte sus datos y que le llames.</small></span><span class="op-precio">+60 €</span></label><label class="op op-resenas"><input type="checkbox" name="pieza" value="resenas" data-precio="190" data-es="Reseñas en tu web" data-ro="Recenzii pe site"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Reseñas en tu web</b><small>Un método para pedirlas y las mejores, a la vista.</small></span><span class="op-precio">+190 €</span></label><label class="op op-maps"><input type="checkbox" name="pieza" value="maps" data-precio="490" data-es="Ficha de Google Maps al día" data-ro="Profil Google Maps la zi"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Ficha de Google Maps al día</b><small>Fotos, horario y servicios para quien busca cerca.</small></span><span class="op-precio">+490 €</span></label><label class="op op-reservas"><input type="checkbox" name="pieza" value="reservas" data-precio="0" data-es="Reservas online" data-ro="Rezervări online" data-medida><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Reservas online</b><small>Tus clientes eligen día y hora sin llamarte.</small></span><span class="op-precio">A medida</span></label></fieldset>
+      <p class="config-siempre"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Siempre incluido: textos escritos para ti, versión para móvil y dominio a tu nombre.</span></p>
+    </form>
+  </div>
+  <div class="config-der">
+    <div class="config-mandos" role="group" aria-label="Ver la muestra en"><button type="button" data-aparato="ordenador" aria-pressed="true">Ordenador</button><button type="button" data-aparato="movil" aria-pressed="false">Móvil</button><small>Toca el menú de la muestra para cambiar de página</small></div>
+    <div class="config-vista" aria-hidden="true">
+  <div class="cv-barra"><i></i><i></i><i></i><span class="cv-url">brisareformas.es<span data-ruta></span></span><span class="cv-total">Total <b data-total>640 €</b><em class="cv-salto" data-salto></em></span><span class="cv-muestra">Muestra</span></div>
   <div class="cv-pantalla">
     <div class="cv-sitio" style="--marca:#facc15;--marca-t:#1a1400">
-      <div class="cv-nav"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span class="cv-menu cv-solo-completa"><span>Inicio</span><span>Servicios</span><span>Trabajos</span><span>Sobre nosotros</span><span>Contacto</span></span><span class="cv-hamb"><i></i><i></i><i></i></span><span class="cv-nav-cta">Presupuesto</span></div>
-      <div class="cv-portada"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" decoding="async"><div><small>Reformas · Alicante</small><b>Tu casa reformada, sin sorpresas.</b><p>Cocinas, baños y pisos completos con precio cerrado.</p><span class="cv-boton">Pedir presupuesto</span></div></div>
-      <div class="cv-bloque"><h5>Lo que hacemos</h5><ul class="cv-servicios"><li><b>Cocina completa</b><span>Desde 6.900 €</span></li><li><b>Baño completo</b><span>Desde 4.900 €</span></li><li><b>Piso integral</b><span>Desde 390 €/m²</span></li></ul></div>
-      <div class="cv-pieza" data-pieza="completa"><div><div class="cv-bloque cv-sobre"><div class="cv-sobre-foto" aria-hidden="true">B</div><div><h5>Sobre nosotros</h5><p>Un equipo pequeño de Alicante: el mismo que te da el precio es el que hace la obra.</p></div></div></div></div>
-      <div class="cv-pieza" data-pieza="galeria"><div><div class="cv-bloque"><h5>Obras recientes</h5><div class="cv-galeria"><figure style="--i:0"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" loading="lazy" decoding="async" style="object-position:30% 40%"><figcaption>Cocina · San Blas</figcaption></figure><figure style="--i:1"><img src="img/muestras/banos.webp?v=1cb7a376" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Baño · San Juan</figcaption></figure><figure style="--i:2"><img src="img/muestras/piso.webp?v=7785f2ea" alt="" loading="lazy" decoding="async" style="object-position:40% 50%"><figcaption>Salón · Centro</figcaption></figure><figure style="--i:3"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" loading="lazy" decoding="async" style="transform:scale(2.2);transform-origin:56% 62%"><figcaption>Encimera</figcaption></figure><figure style="--i:4"><img src="img/muestras/banos.webp?v=1cb7a376" alt="" loading="lazy" decoding="async" style="transform:scale(2);transform-origin:50% 72%"><figcaption>Bañera exenta</figcaption></figure><figure style="--i:5"><img src="img/muestras/piso.webp?v=7785f2ea" alt="" loading="lazy" decoding="async" style="transform:scale(2);transform-origin:55% 55%"><figcaption>Comedor</figcaption></figure></div></div></div></div>
-      <div class="cv-pieza" data-pieza="resenas"><div><div class="cv-bloque"><h5>Lo que dicen en Google <span class="cv-nota">4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span></span></h5><ul class="cv-resenas"><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Terminaron el baño el día que dijeron. Todo limpio.</p><small>Marta G.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Presupuesto claro y sin sorpresas al final.</p><small>Luis P.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Nos ayudaron a elegir todo. Repetiríamos.</p><small>Ana R.</small></li></ul></div></div></div>
-      <div class="cv-pieza" data-pieza="reservas"><div><div class="cv-bloque"><h5>Reserva tu visita</h5><div class="cv-reserva"><div class="cv-dias"><span class=""><small>Lun</small>14</span><span class="sel"><small>Mar</small>15</span><span class=""><small>Mié</small>16</span><span class=""><small>Jue</small>17</span><span class=""><small>Vie</small>18</span></div><div class="cv-horas"><span class="">9:00</span><span class="sel">10:30</span><span class="">12:00</span><span class="">16:30</span><span class="">18:00</span></div><span class="cv-boton">Reservar el martes a las 10:30</span></div></div></div></div>
-      <div class="cv-pieza" data-pieza="formulario"><div><div class="cv-bloque"><h5>Cuéntanos tu obra</h5><div class="cv-form"><span>Nombre</span><span>Teléfono</span><span class="cv-area">¿Qué quieres reformar?</span><span class="cv-boton">Enviar</span></div></div></div></div>
-      <div class="cv-pieza" data-pieza="maps"><div><div class="cv-bloque"><h5>Así te ven en Google Maps</h5><div class="cv-mapa"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#e8eef0"/><path d="M0 84 300 60M120 0l30 120M0 30l300 34M230 0l-40 120" stroke="#fff" stroke-width="9" fill="none"/><path d="M40 0v120" stroke="#fde68a" stroke-width="6"/><rect x="190" y="8" width="70" height="38" rx="4" fill="#cfe8d1"/></svg><span class="cv-pin"></span><div class="cv-ficha"><b>Brisa Reformas</b><span>4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span> · Reformas</span><span class="cv-abierto">Abierto · Cierra a las 20:00</span><span class="cv-ficha-botones"><i>Cómo llegar</i><i>Llamar</i><i>Sitio web</i></span></div></div></div></div></div>
-      <div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div>
+      <div class="cv-nav"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span class="cv-nav-cta">Presupuesto</span><nav class="cv-menu"><button type="button" tabindex="-1" data-ir="inicio">Inicio</button><button type="button" tabindex="-1" data-ir="servicios">Servicios</button><button type="button" tabindex="-1" data-ir="trabajos">Trabajos</button><button type="button" tabindex="-1" data-ir="sobre">Sobre nosotros</button><button type="button" tabindex="-1" data-ir="faq">Preguntas frecuentes</button><button type="button" tabindex="-1" data-ir="contacto">Contacto</button></nav></div>
+      <div class="cv-pag" data-pag="inicio">
+        <div class="cv-portada"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" decoding="async"><div><small>Reformas · Alicante</small><b>Tu casa reformada, sin sorpresas.</b><p>Cocinas, baños y pisos completos con precio cerrado.</p><span class="cv-boton">Pedir presupuesto</span></div></div>
+        <div class="cv-bloque"><h5>Lo que hacemos</h5><ul class="cv-tarjetas"><li><b>Cocina completa</b><span>Desde 6.900 €</span></li><li><b>Baño completo</b><span>Desde 4.900 €</span></li><li><b>Piso integral</b><span>Desde 390 €/m²</span></li></ul></div>
+        <div class="cv-pieza" data-pieza="resenas"><div><div class="cv-bloque"><h5>Lo que dicen en Google <span class="cv-nota">4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span></span></h5><ul class="cv-resenas"><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Terminaron el baño el día que dijeron. Todo limpio.</p><small>Marta G.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Presupuesto claro y sin sorpresas al final.</p><small>Luis P.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Nos ayudaron a elegir todo. Repetiríamos.</p><small>Ana R.</small></li></ul></div></div></div>
+        <div class="cv-pieza" data-pieza="reservas"><div><div class="cv-bloque"><h5>Reserva tu visita</h5><div class="cv-reserva"><div class="cv-dias"><span class=""><small>Lun</small>14</span><span class="sel"><small>Mar</small>15</span><span class=""><small>Mié</small>16</span><span class=""><small>Jue</small>17</span><span class=""><small>Vie</small>18</span></div><div class="cv-horas"><span class="">9:00</span><span class="sel">10:30</span><span class="">12:00</span><span class="">16:30</span><span class="">18:00</span></div><span class="cv-boton">Reservar el martes a las 10:30</span></div></div></div></div>
+        <div class="cv-pieza" data-pieza="formulario"><div><div class="cv-bloque"><h5>Cuéntanos tu obra</h5><div class="cv-form"><span>Nombre</span><span>Teléfono</span><span class="cv-area">¿Qué quieres reformar?</span><span class="cv-boton">Enviar</span></div></div></div></div>
+        <div class="cv-pieza" data-pieza="maps"><div><div class="cv-bloque"><h5>Así te ven en Google Maps</h5><div class="cv-mapa"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#e8eef0"/><path d="M0 84 300 60M120 0l30 120M0 30l300 34M230 0l-40 120" stroke="#fff" stroke-width="9" fill="none"/><path d="M40 0v120" stroke="#fde68a" stroke-width="6"/><rect x="190" y="8" width="70" height="38" rx="4" fill="#cfe8d1"/></svg><span class="cv-pin"></span><div class="cv-ficha"><b>Brisa Reformas</b><span>4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span> · Reformas</span><span class="cv-abierto">Abierto · Cierra a las 20:00</span><span class="cv-ficha-botones"><i>Cómo llegar</i><i>Llamar</i><i>Sitio web</i></span></div></div></div></div></div>
+        <div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div>
+      </div>
+      <div class="cv-pag" data-pag="servicios"><div class="cv-cabeza"><small>Brisa Reformas</small><b>Servicios</b><p>Todo con precio cerrado y fecha de fin por escrito.</p></div><div class="cv-bloque"><ul class="cv-servicios"><li><span class="cv-num">01</span><div><b>Cocina completa</b><p>Muebles, encimera, electrodomésticos e instalación.</p></div><span class="cv-desde">Desde 6.900 €</span></li><li><span class="cv-num">02</span><div><b>Baño completo</b><p>Plato de ducha, alicatado, sanitarios y mampara.</p></div><span class="cv-desde">Desde 4.900 €</span></li><li><span class="cv-num">03</span><div><b>Piso integral</b><p>Proyecto, licencia y obra con una sola persona al frente.</p></div><span class="cv-desde">Desde 390 €/m²</span></li></ul><span class="cv-boton">Pedir presupuesto</span></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div></div>
+      <div class="cv-pag" data-pag="trabajos"><div class="cv-cabeza"><small>Brisa Reformas</small><b>Obras recientes</b><p>Fotos reales de cada obra, por tipo de reforma.</p></div><div class="cv-bloque"><div class="cv-galeria"><figure style="--i:0"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" loading="lazy" decoding="async" style="object-position:30% 40%"><figcaption>Cocina · San Blas</figcaption></figure><figure style="--i:1"><img src="img/muestras/banos.webp?v=1cb7a376" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"><figcaption>Baño · San Juan</figcaption></figure><figure style="--i:2"><img src="img/muestras/piso.webp?v=7785f2ea" alt="" loading="lazy" decoding="async" style="object-position:40% 50%"><figcaption>Salón · Centro</figcaption></figure><figure style="--i:3"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" loading="lazy" decoding="async" style="transform:scale(2.2);transform-origin:56% 62%"><figcaption>Encimera</figcaption></figure><figure style="--i:4"><img src="img/muestras/banos.webp?v=1cb7a376" alt="" loading="lazy" decoding="async" style="transform:scale(2);transform-origin:50% 72%"><figcaption>Bañera exenta</figcaption></figure><figure style="--i:5"><img src="img/muestras/piso.webp?v=7785f2ea" alt="" loading="lazy" decoding="async" style="transform:scale(2);transform-origin:55% 55%"><figcaption>Comedor</figcaption></figure></div></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div></div>
+      <div class="cv-pag" data-pag="sobre"><div class="cv-cabeza"><small>Brisa Reformas</small><b>Sobre nosotros</b><p>Un equipo pequeño de Alicante.</p></div><div class="cv-bloque cv-sobre"><div class="cv-sobre-foto" aria-hidden="true">B</div><p>Un equipo pequeño de Alicante: el mismo que te da el precio es el que hace la obra.</p></div><div class="cv-bloque"><ul class="cv-valores"><li><b>Precio cerrado</b><span>Por escrito, sin sorpresas</span></li><li><b>Fecha de fin</b><span>En el contrato</span></li><li><b>Obra limpia</b><span>Cada día, al terminar</span></li></ul></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div></div>
+      <div class="cv-pag" data-pag="faq"><div class="cv-cabeza"><small>Brisa Reformas</small><b>Preguntas frecuentes</b><p>Lo que casi todo el mundo pregunta antes de llamar.</p></div><div class="cv-bloque"><ul class="cv-faq"><li class="abierta"><b>¿El precio puede cambiar a mitad de obra?<i></i></b><p>No. Te damos un precio cerrado por escrito antes de empezar.</p></li><li class=""><b>¿Cuánto tarda un baño completo?<i></i></b></li><li class=""><b>¿Os encargáis de los permisos?<i></i></b></li></ul></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div></div>
+      <div class="cv-pag" data-pag="contacto"><div class="cv-cabeza"><small>Brisa Reformas</small><b>Contacto</b><p>Te respondemos el mismo día.</p></div><div class="cv-bloque"><ul class="cv-datos"><li><small>Teléfono</small><b>600 000 000</b></li><li><small>Dirección</small><b>Calle Mayor, Alicante</b></li><li><small>Horario</small><b>Lun – Sáb · 9:00 – 20:00</b></li></ul></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span>Brisa Reformas</span></span><span>Alicante · Lun – Sáb · 9:00 – 20:00</span></div></div>
     </div>
     <span class="cv-wa"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2z" fill="#fff"/><path d="M9 8.1c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .6-.3 1.3-.9 1.6-.6.3-1.4.4-3-.3-2-.9-3.4-2.9-3.6-3.2-.2-.3-.9-1.2-.9-2.3 0-1 .5-1.5.7-1.7z" fill="#25d366"/></svg><em>¿Hablamos?</em></span>
   </div>
 </div>
+  </div>
   <div class="config-total aparece" aria-live="polite">
-    <div class="ct-cifra"><small>Tu web</small><p><span data-total>630 €</span><span class="ct-medida">+ reservas a medida</span></p><small>Pago único, cuando ves tu web terminada</small></div>
+    <div class="ct-cifra"><small>Tu web</small><p><span data-total>640 €</span><span class="ct-medida">+ reservas a medida</span></p><small>Pago único, cuando ves tu web terminada</small></div>
+    <ul class="ct-lineas" data-lineas></ul>
     <div class="ct-botones"><a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><a class="hablar" href="analisis.html" data-hablar="Hola, quiero una web así." data-hablar-ro="Bună, vreau un site așa.">Pedir esta web por WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
   </div>
 </div>
@@ -1977,7 +2042,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=4b7d06cd" defer></script>
-<script src="js/main.js?v=30beec2d" defer></script>
+<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=da704a12" defer></script>
+<script src="js/main.js?v=4fd3b238" defer></script>
 </body>
 </html>
