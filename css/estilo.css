@@ -653,7 +653,7 @@ html.hoja-abierta,html.hoja-abierta body{overflow:hidden}
 .cv-llamada small{font-size:11.5px;opacity:.8}
 .cv-oscuro{background:#111;color:#fff}
 /* Con una sola página no hace falta menú: solo el logo y «Presupuesto» */
-.config:not(.con-servicios):not(.con-sobre):not(.con-faq):not(.con-contacto) .cv-menu{display:none}
+.config:not(.con-servicios):not(.con-sobre):not(.con-faq):not(.con-contacto) :is(.cv-menu,.config-mandos small){display:none}
 .cv-cabeza{padding:26px 18px 18px;background:#f6f5f2}
 .cv-cabeza small{font-size:11px;font-weight:600;color:#8a6d00}
 .cv-cabeza b{display:block;margin:2px 0 4px;font-size:24px;line-height:1.1;letter-spacing:-.02em}
