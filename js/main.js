@@ -332,7 +332,7 @@
       antes = b;
       config.classList.add('hoja');
       document.documentElement.classList.add('hoja-abierta');
-      $('.hoja-cerrar', config)?.focus({ preventScroll: true });
+      $('.hoja-seguir', config)?.focus({ preventScroll: true });
     }));
     $$('[data-hoja-cerrar]', config).forEach(b => b.addEventListener('click', cerrarHoja));
     config.addEventListener('click', e => { if (e.target === config) cerrarHoja(); });

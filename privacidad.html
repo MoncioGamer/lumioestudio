@@ -1103,19 +1103,17 @@ html:has(.ficha[open]){overflow:hidden}
   .op-texto b{font-size:15.5px}
   .op-texto small{font-size:13px}
   .config-mandos,.cv-total,.cv-wa em{display:none}
-  .config-der{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:70;display:flex;flex-direction:column;height:calc(100dvh - 40px);padding:0 12px calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#f3f2f0;box-shadow:0 -24px 60px rgba(17,17,17,.3);transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
-  .config.hoja .config-der{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  .config::after{content:"";position:fixed;inset:0;z-index:69;background:rgba(17,17,17,.45);opacity:0;pointer-events:none;transition:opacity .3s ease}
+  .config-der{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;height:100dvh;align-items:stretch;padding:0;border-radius:0;background:#fff;opacity:0;transform:scale(.92);visibility:hidden;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
+  .config.hoja .config-der{opacity:1;transform:none;visibility:visible;transition:opacity .25s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  .config::after{content:"";position:fixed;inset:0;z-index:69;background:#111;opacity:0;pointer-events:none;transition:opacity .3s ease}
   .config.hoja::after{opacity:1;pointer-events:auto}
-  .hoja-cabeza{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:18px 4px 12px}
-  .hoja-asa{position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:rgba(17,17,17,.2)}
-  .hoja-cabeza b{font-size:17px;letter-spacing:-.01em}
-  .hoja-total{font-weight:700;font-variant-numeric:tabular-nums}
-  .hoja-cerrar{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#fff;color:var(--tinta);cursor:pointer}
-  .hoja-cerrar svg{width:16px;height:16px}
-  .config-vista{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:16px;box-shadow:none}
-  .cv-pantalla{flex:1;min-height:0;height:auto}
-  .hoja-seguir{display:block;width:100%;min-height:50px;margin-top:10px;border:0;border-radius:99px;background:var(--tinta);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+  .hoja-cabeza,.cv-barra{display:none}
+  .config-vista{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}
+  .cv-pantalla{flex:1;min-height:0;height:auto;padding-top:env(safe-area-inset-top);background:#fff}
+  .cv-pie{padding-bottom:96px}
+  .cv-wa{bottom:86px}
+  .hoja-seguir{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 8px 0 18px;border:0;border-radius:99px;background:var(--tinta);color:#fff;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 14px 34px -8px rgba(0,0,0,.5);transform:translateX(-50%);cursor:pointer}
+  .hoja-seguir b{padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
   .config-total{position:sticky;bottom:10px;z-index:3;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cifra ver" "demo demo";align-items:center;gap:10px 12px;padding:12px 12px 12px 18px;border-radius:20px;box-shadow:0 14px 34px -14px rgba(17,17,17,.5)}
   .ct-cifra{grid-area:cifra;position:relative}
   .ct-cifra small:first-child{font-size:12px}
@@ -1412,6 +1410,6 @@ html.precarga .precarga-capa{
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
 <script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=0b600e00" defer></script>
-<script src="js/main.js?v=729a02d2" defer></script>
+<script src="js/main.js?v=14b28e41" defer></script>
 </body>
 </html>
