@@ -343,6 +343,34 @@
       ir('inicio');
       pintar(null);
     }));
+    // Packs en el móvil: slider. Al entrar y al elegir uno, queda en el centro; los puntos siguen
+    // a la tarjeta que se ve
+    const fila = $('.config-packs > div', config);
+    const puntos = $$('.packs-puntos i', config);
+    const centrar = (b, suave) => {
+      if (!fila || fila.scrollWidth <= fila.clientWidth + 2) return;
+      const f = fila.getBoundingClientRect(), r = b.getBoundingClientRect();
+      fila.scrollTo({ left: fila.scrollLeft + (r.left + r.width / 2) - (f.left + f.width / 2), behavior: suave && !quieto ? 'smooth' : 'auto' });
+    };
+    const marcarPunto = () => {
+      if (!fila) return;
+      const f = fila.getBoundingClientRect(), medio = f.left + f.width / 2;
+      let cerca = 0, dist = Infinity;
+      ejemplos.forEach((b, i) => { const r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - medio); if (d < dist) { dist = d; cerca = i; } });
+      puntos.forEach((p, i) => p.classList.toggle('activo', i === cerca));
+    };
+    if (fila) {
+      let pendiente = false;
+      fila.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; marcarPunto(); }); } }, { passive: true });
+      const inicial = ejemplos.find(b => b.getAttribute('aria-pressed') === 'true');
+      if (inicial) requestAnimationFrame(() => { centrar(inicial, false); marcarPunto(); });
+      ejemplos.forEach(b => b.addEventListener('click', () => centrar(b, true)));
+      matchMedia('(max-width: 900px)').addEventListener('change', () => requestAnimationFrame(() => {
+        const elegido = ejemplos.find(b => b.getAttribute('aria-pressed') === 'true');
+        if (elegido) centrar(elegido, false);
+        marcarPunto();
+      }));
+    }
     // «Añadirlo»: completa el pack que ya se está pagando
     $('[data-completar]', config)?.addEventListener('click', ev => {
       $(`[data-ejemplo="${ev.currentTarget.dataset.completar}"]`, config)?.click();

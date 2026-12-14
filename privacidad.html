@@ -563,6 +563,8 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .pack-precio{font-size:23px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pack-antes{display:block;min-height:17px;font-size:12.5px;line-height:17px;color:var(--gris);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pack-premium .pack-antes{color:rgba(255,255,255,.45)}
+.pack:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(249,87,34,.35)}
+.packs-puntos{display:none}
 .ct-cifra .ct-pack{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--naranja)}
 .ct-pack:empty{display:none}
 .ct-lineas li.ahorro{color:var(--naranja);font-weight:600}
@@ -1135,15 +1137,14 @@ html:has(.ficha[open]){overflow:hidden}
   .config-abrir svg{width:14px;height:14px}
   .config-ejemplos{margin-bottom:24px}
   .config-packs{margin-bottom:24px}
-  .config-packs>div{gap:8px}
-  .pack{min-height:124px;padding-left:11px;padding-right:9px}
-  .pack-nombre{padding-right:0}
-  .pack-completa{--arriba:34px}
-  .pack-sello{padding:4px 11px;font-size:10.5px}
-  .pack-marca{display:none}
-  .pack[aria-pressed=true]{border-width:2px}
-  .pack-precio{font-size:19px}
-  .pack-resumen{font-size:11.5px}
+  .config-packs>div{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:4px var(--margen) 16px;scroll-padding-inline:var(--margen)}
+  .config-packs>div::-webkit-scrollbar{display:none}
+  .pack{flex:0 0 74%;min-height:150px;scroll-snap-align:center}
+  .pack:hover{transform:none}
+  .pack-precio{font-size:27px}
+  .packs-puntos{display:flex;justify-content:center;gap:6px;margin-top:2px}
+  .packs-puntos i{width:6px;height:6px;border-radius:99px;background:rgba(17,17,17,.18);transition:width .3s ease,background-color .3s ease}
+  .packs-puntos i.activo{width:18px;background:var(--tinta)}
   .ct-pista{grid-column:1 / -1;margin-top:0}
   .ct-cifra .ct-pack{margin-top:1px;font-size:11.5px;white-space:nowrap}
   .config-ejemplos div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:0 var(--margen)}
@@ -1459,6 +1460,6 @@ html.precarga .precarga-capa{
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
 <script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=8798da5c" defer></script>
-<script src="js/main.js?v=a9a5b439" defer></script>
+<script src="js/main.js?v=91b1adeb" defer></script>
 </body>
 </html>
