@@ -247,17 +247,44 @@
       setTimeout(() => { if (menu && activa && menu.scrollWidth > menu.clientWidth) menu.scrollTo({ left: Math.max(0, activa.offsetLeft - menu.offsetLeft - 40), behavior: suave }); }, quieto ? 0 : 520);
       if (arriba) sitio?.scrollTo({ top: 0, behavior: 'auto' });
     };
+    const packTxt = $('[data-pack]', config);
+    const pista = $('[data-pista]', config);
     const pintar = nueva => {
-      let suma = 0;
+      let sueltas = 0;
       const elegidas = [];
       for (const e of entradas) {
         config.classList.toggle(`con-${e.value}`, e.checked);
         if (!e.checked) continue;
-        suma += +e.dataset.precio;
+        sueltas += +e.dataset.precio;
         elegidas.push(e);
       }
-      const elegido = ejemplos.find(b => b.getAttribute('aria-pressed') === 'true');
-      if (elegido) suma = +elegido.dataset.precio;
+      // Lo más barato: todo suelto o un pack más lo que se salga de él
+      const marcadas = new Set(elegidas.filter(e => !e.disabled).map(e => e.value));
+      const precioDe = e => +e.dataset.precio;
+      let suma = sueltas, pack = null;
+      for (const b of ejemplos) {
+        const dentro = new Set(b.dataset.marca.split(' '));
+        const fuera = elegidas.filter(e => !e.disabled && !dentro.has(e.value)).reduce((t, e) => t + precioDe(e), 0);
+        if (+b.dataset.precio + fuera < suma) { suma = +b.dataset.precio + fuera; pack = b; }
+      }
+      // El pack se ve pulsado solo si lo elegido es exactamente el pack
+      const exacto = ejemplos.find(b => { const m = b.dataset.marca.split(' '); return m.length === marcadas.size && m.every(x => marcadas.has(x)); });
+      ejemplos.forEach(o => o.setAttribute('aria-pressed', o === exacto));
+      const elegido = exacto;
+      const ro = document.documentElement.lang === 'ro';
+      const nombre = b => b.dataset[ro ? 'ro' : 'es'];
+      if (packTxt) packTxt.textContent = pack ? (ro ? `Pachet ${nombre(pack)}: economisești ${miles(sueltas - suma)}` : `Pack ${nombre(pack)}: ahorras ${miles(sueltas - suma)}`) : '';
+      // Si al pack le falta algo, por el mismo precio se puede tener entero
+      const faltan = pack ? pack.dataset.marca.split(' ').filter(x => !marcadas.has(x)) : [];
+      if (pista) {
+        pista.hidden = !faltan.length;
+        if (faltan.length) {
+          const nombres = faltan.map(x => entradas.find(e => e.value === x)?.dataset[ro ? 'ro' : 'es']).filter(Boolean).join(', ');
+          pista.firstChild.textContent = ro ? `La același preț, pachetul ${nombre(pack)} include și: ${nombres}.` : `Por el mismo precio, el pack ${nombre(pack)} incluye también: ${nombres}.`;
+          pista.lastChild.textContent = ro ? 'Adaugă' : 'Añadir';
+          pista.lastChild.dataset.completar = pack.dataset.ejemplo;
+        }
+      }
       // La diferencia salta junto al total de la barra
       if (total !== null && suma !== total && !quieto) {
         saltos.forEach(salto => {
@@ -269,24 +296,30 @@
       }
       contar(total, suma);
       total = suma;
-      const ro = document.documentElement.lang === 'ro';
       // Desglose: una línea por cosa elegida; la recién marcada se ilumina un momento
       if (lineas) {
-        lineas.replaceChildren(...elegidas.map(e => {
+        const filas = elegidas.map(e => {
           const li = document.createElement('li');
-          const precio = 'medida' in e.dataset ? (ro ? 'La cerere' : 'A medida') : miles(+e.dataset.precio);
-          li.innerHTML = `<span></span><b>${precio}</b>`;
+          li.innerHTML = `<span></span><b>${miles(+e.dataset.precio)}</b>`;
           li.firstChild.textContent = e.dataset[ro ? 'ro' : 'es'];
           if (e.value === nueva) li.className = 'nueva';
           return li;
-        }));
+        });
+        if (pack) {
+          const li = document.createElement('li');
+          li.className = 'ahorro';
+          li.innerHTML = `<span></span><b>−${miles(sueltas - suma)}</b>`;
+          li.firstChild.textContent = ro ? `Pachet ${nombre(pack)}` : `Pack ${nombre(pack)}`;
+          filas.push(li);
+        }
+        lineas.replaceChildren(...filas);
       }
       // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
-      const listaEs = elegido ? `Web ${elegido.dataset.es}` : elegidas.map(e => e.dataset.es).join(', ');
-      const listaRo = elegido ? `site-ul ${elegido.dataset.ro}` : elegidas.map(e => e.dataset.ro).join(', ');
+      const listaEs = elegido ? `Pack ${elegido.dataset.es}` : elegidas.map(e => e.dataset.es).join(', ');
+      const listaRo = elegido ? `Pachetul ${elegido.dataset.ro}` : elegidas.map(e => e.dataset.ro).join(', ');
       if (pedir) {
-        pedir.dataset.hablar = `Hola, quiero la ${listaEs.replace(/^Web/, 'web')} (${miles(suma)}). ¿Lo hablamos?`;
-        pedir.dataset.hablarRo = `Bună, vreau ${listaRo} (${miles(suma)}). Putem vorbi?`;
+        pedir.dataset.hablar = `Hola, quiero una web así: ${listaEs}. Total: ${miles(suma)}. ¿Lo hablamos?`;
+        pedir.dataset.hablarRo = `Bună, vreau un site așa: ${listaRo}. Total: ${miles(suma)}. Putem vorbi?`;
       }
       try { sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)})`); } catch {}
       // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
@@ -299,9 +332,7 @@
         setTimeout(() => sitio.scrollTo({ top: Math.max(0, pieza.offsetTop - 70), behavior: suave }), 80);
       }
     };
-    const marcarEjemplo = b => ejemplos.forEach(o => o.setAttribute('aria-pressed', o === b));
     entradas.forEach(e => e.addEventListener('change', () => {
-      marcarEjemplo(null);
       if (!e.checked && config.dataset.ver === e.value) ir('inicio');
       pintar(e.checked ? e.value : null);
     }));
@@ -309,10 +340,13 @@
     ejemplos.forEach(b => b.addEventListener('click', () => {
       const marca = new Set(b.dataset.marca.split(' '));
       entradas.forEach(e => { if (!e.disabled) e.checked = marca.has(e.value); });
-      marcarEjemplo(b);
       ir('inicio');
       pintar(null);
     }));
+    // «Añadirlo»: completa el pack que ya se está pagando
+    $('[data-completar]', config)?.addEventListener('click', ev => {
+      $(`[data-ejemplo="${ev.currentTarget.dataset.completar}"]`, config)?.click();
+    });
     // El menú de la muestra se puede tocar para ir de una página a otra
     $$('[data-ir]', config).forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
     // Ver la muestra en ordenador o en móvil
