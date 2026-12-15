@@ -231,7 +231,7 @@
     const sitio = $('.cv-sitio', config);
     const cifras = $$('[data-total]', config);
     const saltos = $$('[data-salto]', config);
-    const verWeb = $('.ct-ver', config);
+    const detalle = $('[data-pack-detalle]', config);
     const lineas = $('[data-lineas]', config);
     const ruta = $('[data-ruta]', config);
     const ejemplos = $$('[data-ejemplo]', config);
@@ -302,7 +302,26 @@
       const ro = document.documentElement.lang === 'ro';
       const nombre = b => b.dataset[ro ? 'ro' : 'es'];
       if (plazos) plazos.textContent = ro ? `sau 2 plăți de ${miles(Math.ceil(suma / 2))}` : `o 2 pagos de ${miles(Math.ceil(suma / 2))}`;
-      if (packTxt) packTxt.textContent = pack ? (ro ? `Pachet ${nombre(pack)}: economisești ${miles(sueltas - suma)}` : `Pack ${nombre(pack)}: ahorras ${miles(sueltas - suma)}`) : '';
+      if (detalle) {
+        if (elegido) {
+          detalle.replaceChildren(elegido.dataset[ro ? 'resumenRo' : 'resumenEs']);
+          if (elegido.dataset.suelto) {
+            const tachado = document.createElement('s');
+            tachado.textContent = miles(+elegido.dataset.suelto);
+            detalle.append(ro ? ' · separat ' : ' · por separado ', tachado);
+          }
+        } else detalle.textContent = ro ? 'Pe măsură: alege mai jos ce vrei' : 'A tu medida: elige abajo lo que quieras';
+      }
+      // «Pack Completa: ahorras 440 €»; en el móvil la barra es estrecha y se queda en «Ahorras 440 €»
+      if (packTxt) {
+        if (pack) {
+          const quien = document.createElement('span'), cuanto = document.createElement('span');
+          quien.className = 'ct-pack-nombre';
+          quien.textContent = ro ? `Pachet ${nombre(pack)}: ` : `Pack ${nombre(pack)}: `;
+          cuanto.textContent = ro ? `economisești ${miles(sueltas - suma)}` : `ahorras ${miles(sueltas - suma)}`;
+          packTxt.replaceChildren(quien, cuanto);
+        } else packTxt.replaceChildren();
+      }
       // Si al pack le falta algo, por el mismo precio se puede tener entero
       const faltan = pack ? pack.dataset.marca.split(' ').filter(x => !marcadas.has(x)) : [];
       if (pista) {
@@ -320,8 +339,6 @@
           salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
           salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
         });
-        // En el móvil, «Ver mi web» se ilumina: ahí está el cambio
-        if (verWeb) { verWeb.classList.remove('avisa'); void verWeb.offsetWidth; verWeb.classList.add('avisa'); }
       }
       contar(total, suma);
       total = suma;
@@ -356,6 +373,7 @@
       } catch {}
       // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
       if (!nueva) { ir(config.dataset.ver, false); return; }
+      asomar();
       if (paginas.includes(nueva)) { ir(nueva); return; }
       const pieza = $(`[data-pieza="${nueva}"]`, config);
       if (pieza) {
@@ -375,33 +393,26 @@
       ir('inicio');
       pintar(null);
     }));
-    // Packs en el móvil: slider. Al entrar y al elegir uno, queda en el centro; los puntos siguen
-    // a la tarjeta que se ve
-    const fila = $('.config-packs > div', config);
-    const puntos = $$('.packs-puntos i', config);
-    const centrar = (b, suave) => {
-      if (!fila || fila.scrollWidth <= fila.clientWidth + 2) return;
-      const f = fila.getBoundingClientRect(), r = b.getBoundingClientRect();
-      fila.scrollTo({ left: fila.scrollLeft + (r.left + r.width / 2) - (f.left + f.width / 2), behavior: suave && !quieto ? 'smooth' : 'auto' });
+    // Móvil: si se añade algo con la muestra fuera de la vista, asoma en pequeño unos segundos
+    // (tocarla la amplía). Se va sola, al volver a verla en su sitio o al ampliarla
+    const opciones = $('.config-opciones', config);
+    const estrecho = matchMedia('(max-width: 900px)');
+    let tMini = 0;
+    // El hueco de la muestra es la fila justo encima de las opciones
+    const aLaVista = () => {
+      const abajo = opciones.getBoundingClientRect().top;
+      const arriba = abajo - (parseFloat(getComputedStyle($('.config-der', config)).height) || 440);
+      return abajo > 220 && arriba < innerHeight - 160;
     };
-    const marcarPunto = () => {
-      if (!fila) return;
-      const f = fila.getBoundingClientRect(), medio = f.left + f.width / 2;
-      let cerca = 0, dist = Infinity;
-      ejemplos.forEach((b, i) => { const r = b.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - medio); if (d < dist) { dist = d; cerca = i; } });
-      puntos.forEach((p, i) => p.classList.toggle('activo', i === cerca));
-    };
-    if (fila) {
-      let pendiente = false;
-      fila.addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(() => { pendiente = false; marcarPunto(); }); } }, { passive: true });
-      const inicial = ejemplos.find(b => b.getAttribute('aria-pressed') === 'true');
-      if (inicial) requestAnimationFrame(() => { centrar(inicial, false); marcarPunto(); });
-      ejemplos.forEach(b => b.addEventListener('click', () => centrar(b, true)));
-      matchMedia('(max-width: 900px)').addEventListener('change', () => requestAnimationFrame(() => {
-        const elegido = ejemplos.find(b => b.getAttribute('aria-pressed') === 'true');
-        if (elegido) centrar(elegido, false);
-        marcarPunto();
-      }));
+    const vigilar = () => { if (aLaVista()) quitarMini(); };
+    function quitarMini() { clearTimeout(tMini); config.classList.remove('mini'); window.removeEventListener('scroll', vigilar); }
+    function asomar() {
+      if (!estrecho.matches || !opciones || config.classList.contains('hoja')) return;
+      const yaAsoma = config.classList.contains('mini');
+      if (!yaAsoma && aLaVista()) return;
+      clearTimeout(tMini);
+      if (!yaAsoma) { config.classList.add('mini'); window.addEventListener('scroll', vigilar, { passive: true }); }
+      tMini = setTimeout(quitarMini, 3200);
     }
     // Los huecos de la muestra añaden lo que falta
     $$('[data-anadir]', config).forEach(b => b.addEventListener('click', () => {
@@ -431,6 +442,7 @@
       antes?.focus?.({ preventScroll: true });
     };
     $$('[data-hoja]', config).forEach(b => b.addEventListener('click', () => {
+      quitarMini();
       antes = b;
       config.classList.add('hoja');
       document.documentElement.classList.add('hoja-abierta');
@@ -439,7 +451,7 @@
     $$('[data-hoja-cerrar]', config).forEach(b => b.addEventListener('click', cerrarHoja));
     config.addEventListener('click', e => { if (e.target === config) cerrarHoja(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
-    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) cerrarHoja(); });
+    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) { cerrarHoja(); quitarMini(); } });
     addEventListener('lumio:idioma', () => pintar(null));
     pintar(null);
   }

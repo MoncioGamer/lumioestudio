@@ -72,6 +72,7 @@
         traducir();
       } else volver();
       actual = id;
+      raiz.lang = id;
       dispatchEvent(new CustomEvent('lumio:idioma', { detail: id }));
     }
     marcar();
