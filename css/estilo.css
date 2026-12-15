@@ -883,7 +883,6 @@ mark{background:#ffe08a;padding:0 4px}
 .idioma button:hover,.idioma button[aria-pressed=true]{color:var(--tinta)}
 .idioma button[aria-pressed=true]::after{scale:1}
 .idioma span{color:#cfcfcf}
-.menu-idioma{display:none}
 .ro-espera :is(.cabecera,main,.pie,.atajo){visibility:hidden}
 .solo-ro{display:none}
 html[lang=ro] .solo-ro{display:block;background:#fff4ef;border-radius:12px;padding:12px 16px;margin-bottom:28px;font-size:15px}
@@ -1188,11 +1187,8 @@ html:has(.ficha[open]){overflow:hidden}
 .resenas-progreso{display:none}
 
 @media (max-width:900px){
-  .cabecera:has(.abrir-menu)>.idioma{display:none}
+  /* El idioma, siempre a la vista: arriba a la derecha, junto a «Menú» */
   .cabecera>.idioma{grid-column:2}
-  .menu-idioma{display:block;margin-top:6px;border-top:1px solid #eee;padding-top:6px}
-  .menu-idioma .idioma{justify-self:start;font-size:16px;margin-left:-4px}
-  .menu-idioma .idioma button{min-width:44px}
   /* Las anclas nunca quedan bajo la cabecera fija (76 px) */
   .seccion[id]{scroll-margin-top:20px}
 
@@ -1228,9 +1224,9 @@ html:has(.ficha[open]){overflow:hidden}
 .js .aparece.visto{opacity:1;translate:0 0}
 
 @media (max-width:900px){
-  .cabecera{grid-template-columns:1fr auto}
+  .cabecera{grid-template-columns:1fr auto auto;column-gap:14px}
   .cabecera nav{position:absolute;top:0;left:0;right:0}
-  .abrir-menu{display:block;grid-column:2}
+  .abrir-menu{display:block;grid-column:3}
   .js .menu{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:8px var(--margen) 24px;box-shadow:0 20px 30px rgba(0,0,0,.1)}
   .js .menu.abierto{display:flex}
   .menu a{font-size:18px;padding:14px 0}
@@ -1614,3 +1610,9 @@ html.precarga .precarga-capa{
 .pc-anillo{border:0 solid var(--pc-tinta);border-radius:50%}
 .pc-cuad{background:var(--pc-naranja)}
 .pc-destello{border:1.5px solid var(--pc-naranja)}
+
+/* Móviles muy estrechos: marca, idioma y «Menú» caben en una fila */
+@media (max-width:360px){
+  .cabecera{column-gap:4px}
+  .cabecera>.idioma button{min-width:30px}
+}
