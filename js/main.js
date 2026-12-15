@@ -3,6 +3,21 @@
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const { whatsapp = '', email = '', registro = '' } = window.CONTACTO || {};
+  // Visitas para el panel: solo si hay registro; anónimas (página, día y web de procedencia),
+  // sin cookies. Con ?no-contar en la dirección, este aparato deja de contar (para ti).
+  try { if (new URLSearchParams(location.search).has('no-contar')) localStorage.setItem('lumio-no-contar', '1'); } catch {}
+  const anotar = (tipo, extra = {}) => {
+    if (!registro) return;
+    try { if (localStorage.getItem('lumio-no-contar')) return; } catch {}
+    const archivo = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    const datos = JSON.stringify({ tipo, pagina: !archivo || archivo === 'index' ? 'inicio' : archivo, ...extra });
+    try { navigator.sendBeacon(registro, new Blob([datos], { type: 'text/plain;charset=utf-8' })); } catch {}
+  };
+  let origen = '';
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) origen = r.hostname; } catch {}
+  anotar('visita', { origen });
+  // Clics que abren WhatsApp (cualquier enlace a wa.me)
+  document.addEventListener('click', e => { if (e.target.closest?.('a[href*="wa.me"], [data-hablar]')) anotar('whatsapp'); }, true);
 
   const cabecera = $('.cabecera');
   const circulos = $$('.circulos li');
@@ -252,6 +267,15 @@
     const packTxt = $('[data-pack]', config);
     const plazos = $('[data-plazos]', config);
     const pista = $('[data-pista]', config);
+    // Primer uso de los precios en esta visita (para el panel; no se guarda nada en el aparato)
+    let usado = false;
+    const usar = e => {
+      if (usado || !e.isTrusted) return;   // solo lo que toca una persona, no lo que dispara el código
+      usado = true;
+      setTimeout(() => anotar('configurador', { pack: ejemplos.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.es || '' }), 0);
+    };
+    config.addEventListener('change', usar);
+    config.addEventListener('click', e => { if (e.target.closest('[data-ejemplo], [data-cambiar], [data-anadir], [data-completar], .op')) usar(e); });
     const pintar = nueva => {
       let sueltas = 0;
       const elegidas = [];
@@ -834,7 +858,8 @@
     const aviso = $('.aviso', form);
     const t = window.lumioTexto || (s => s);
     if (registro) {
-      const datos = JSON.stringify({ ...Object.fromEntries(['nombre', 'empresa', 'sector', 'zona', 'web', 'contacto', 'pack'].map(k => [k, d.get(k) || ''])), idioma: document.documentElement.lang });
+      const datos = JSON.stringify({ ...Object.fromEntries(['nombre', 'empresa', 'sector', 'zona', 'web', 'contacto'].map(k => [k, d.get(k) || ''])),
+        tipo: 'demo', pack: botonPack?.dataset.es || '', eligio: elegida && !elegida.startsWith('Pack ') ? elegida : '', idioma: document.documentElement.lang });
       // text/plain: no hace falta permiso CORS y el envío sigue aunque la página cambie a WhatsApp
       try { navigator.sendBeacon(registro, new Blob([datos], { type: 'text/plain;charset=utf-8' })) || fetch(registro, { method: 'POST', body: datos, mode: 'no-cors', keepalive: true }); } catch {}
     }

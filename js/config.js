@@ -2,7 +2,7 @@
 // Si hay WhatsApp, el formulario usa WhatsApp; el email queda en el pie.
 window.CONTACTO = {
   whatsapp: '34644884194',  // con prefijo y sin espacios ni «+»
-  // Dirección de la hoja de Google que guarda cada solicitud (ver registro-formulario.gs).
+  // Dirección de la hoja de Google que guarda cada solicitud (ver panel/INSTRUCCIONES.md).
   // Vacía = no se guarda nada y el formulario solo abre WhatsApp o el correo.
   registro: '',
   email: 'nomaressentials@gmail.com'
