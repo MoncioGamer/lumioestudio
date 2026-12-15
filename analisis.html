@@ -764,6 +764,18 @@ details p{padding:0 0 26px;max-width:56ch;color:var(--gris)}
 .radio-incluye .lista-numerada{margin-top:16px}
 .atajo{display:none}
 .atajo-wa[hidden]{display:none}
+.demo-packs{display:grid;gap:10px;min-width:0;margin:0 0 4px;padding:0;border:0}
+.demo-packs legend{display:grid;gap:6px;margin-bottom:10px;padding:0;font-size:15px;font-weight:600}
+.demo-packs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.demo-packs .pack small{margin-top:0}
+.demo-packs .pack-resumen{margin-top:2px}
+.demo-propia{font-size:13.5px;line-height:1.45;color:var(--gris)}
+.demo-propia b{color:var(--tinta)}
+.demo-plazo{margin-top:14px;font-size:14px;font-weight:700;color:var(--naranja)}
+.demo-incluye .lista-numerada{margin-top:12px}
+.demo-incluye .lista-numerada b{font-weight:600;color:var(--tinta)}
+.demo-luego{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--suave);font-size:14.5px;line-height:1.5;color:var(--gris)}
+.demo-luego b{color:var(--tinta)}
 .formulario label.casilla{display:flex;gap:12px;align-items:flex-start;font-weight:400}
 .casilla input{width:22px;height:22px;flex:none;accent-color:var(--tinta)}
 .aviso{font-size:15px;font-weight:600}
@@ -1158,6 +1170,15 @@ html:has(.ficha[open]){overflow:hidden}
   .packs-puntos{display:flex;justify-content:center;gap:6px;margin-top:2px}
   .packs-puntos i{width:6px;height:6px;border-radius:99px;background:rgba(17,17,17,.18);transition:width .3s ease,background-color .3s ease}
   .packs-puntos i.activo{width:18px;background:var(--tinta)}
+  .demo-packs>div{grid-template-columns:minmax(0,1fr);gap:8px}
+  .demo-packs .pack{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nombre cifras" "resumen cifras";align-items:center;column-gap:12px;min-height:0;padding-right:44px}
+  .demo-packs .pack-nombre{grid-area:nombre;padding-right:0}
+  .demo-packs .pack-resumen{grid-area:resumen}
+  .demo-packs .pack-cifras{grid-area:cifras;align-items:flex-end;margin:0;padding:0;text-align:right}
+  .demo-packs .pack-antes{min-height:0;font-size:11px}
+  .demo-packs .pack-precio{font-size:21px}
+  .demo-packs .pack-marca{display:grid;top:50%;margin-top:-10px}
+  .demo-packs .pack-completa .pack-marca{margin-top:2px}
   .ct-pista{grid-column:1 / -1;margin-top:0}
   .ct-cifra .ct-pack{margin-top:1px;font-size:11.5px;white-space:nowrap}
   .config-ejemplos div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:0 var(--margen)}
@@ -1430,9 +1451,10 @@ html.precarga .precarga-capa{
   <div class="radio-intro">
     <p class="etiqueta">Gratis · 5 plazas por semana</p>
     <h1>Demostración <em>de tu negocio</em></h1>
-    <p class="entradilla">¿Cómo se vería tu negocio con una web que da ganas de escribirte? Te lo enseño en 48 horas, gratis y sin compromiso.</p>
+    <p class="entradilla">¿Cómo se vería tu negocio con una web que da ganas de escribirte? Elige tu pack y te lo enseño hecho con tu negocio, gratis y sin compromiso.</p>
   </div>
   <form class="formulario" id="analisis" autocomplete="on">
+    <fieldset class="demo-packs"><legend>Qué web te interesa<small>La demo se prepara con lo que trae ese pack</small></legend><div role="group" aria-label="Packs"><button type="button" class="pack pack-premium" data-demo-pack="premium" data-precio="2500" data-es="Premium" data-ro="Premium" data-marca="cambios contacto exclusivo faq formulario idiomas maps prioridad resenas reservas servicios sobre whatsapp" aria-pressed="false"><span class="pack-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="pack-nombre">Premium</span><small class="pack-resumen">Todo, con diseño propio</small><span class="pack-cifras"><span class="pack-antes"><span>Por separado</span> <s>3.380 €</s></span><span class="pack-precio">2.500 €<small>+ IVA</small></span></span></button><button type="button" class="pack pack-completa" data-demo-pack="completa" data-precio="590" data-es="Completa" data-ro="Completă" data-marca="contacto faq formulario maps resenas servicios sobre whatsapp" aria-pressed="true"><span class="pack-sello">La más elegida</span><span class="pack-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="pack-nombre">Completa</span><small class="pack-resumen">5 páginas + Google</small><span class="pack-cifras"><span class="pack-antes"><span>Por separado</span> <s>1.030 €</s></span><span class="pack-precio">590 €<small>+ IVA</small></span></span></button><button type="button" class="pack pack-basica" data-demo-pack="basica" data-precio="290" data-es="Básica" data-ro="De bază" data-marca="whatsapp" aria-pressed="false"><span class="pack-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="pack-nombre">Básica</span><small class="pack-resumen">1 página</small><span class="pack-cifras"><span class="pack-antes" aria-hidden="true"></span><span class="pack-precio">290 €<small>+ IVA</small></span></span></button></div><input type="hidden" name="pack" value="completa"><p class="demo-propia" hidden></p></fieldset>
     <label>Tu nombre<small>El de verdad: lo lee una persona</small><input name="nombre" autocomplete="name" autocapitalize="words" enterkeyhint="next" required></label>
     <label>Nombre del negocio<small>Aunque sea «el bar de siempre»</small><input name="empresa" autocomplete="organization" autocapitalize="words" enterkeyhint="next" required></label>
     <div class="campo-sector">
@@ -1449,13 +1471,8 @@ html.precarga .precarga-capa{
     <noscript><p>El formulario necesita JavaScript.</p></noscript>
   </form>
   <div class="radio-incluye">
-    <h2 class="sub">Qué incluye</h2>
-    <ol class="lista-numerada">
-      <li>La portada de tu web, hecha con tu nombre, tus servicios y tu zona.</li>
-      <li>Lo que ve hoy un cliente cuando te busca en Google y en el móvil.</li>
-      <li>Lo fácil o difícil que es contactarte, pedir cita o comprarte.</li>
-      <li>Tres arreglos concretos, ordenados por importancia.</li>
-    </ol>
+    <h2 class="sub">Qué incluye tu demo</h2>
+    <div class="demo-incluye" data-incluye="premium" hidden><p class="demo-plazo"><span>En 72 horas</span> · <span>gratis y sin compromiso</span></p><ol class="lista-numerada"><li><span>La portada con un <b>diseño propio para tu marca</b>, sin plantilla.</span></li><li><span>Un <b>calendario de reservas</b> de prueba con tus servicios y horarios.</span></li><li><span>La portada también <b>en un segundo idioma</b>.</span></li><li><span>Cómo quedaría <b>tu ficha de Google Maps</b> y lo que ve hoy un cliente cuando te busca.</span></li><li><span>Tres arreglos concretos, ordenados por importancia.</span></li></ol><p class="demo-luego"><span>Si luego la quieres</span>: <b><span>Premium</span> · 2.500 € <span>+ IVA</span></b>. <span>Pagas cuando la ves terminada.</span></p></div><div class="demo-incluye" data-incluye="completa"><p class="demo-plazo"><span>En 48 horas</span> · <span>gratis y sin compromiso</span></p><ol class="lista-numerada"><li><span>La portada de tu web, hecha con tu nombre, tus servicios y tu zona.</span></li><li><span>El <b>menú con tus 5 páginas</b> y dónde irán tus <b>reseñas</b> y el <b>formulario</b>.</span></li><li><span>Cómo quedaría <b>tu ficha de Google Maps</b> y lo que ve hoy un cliente cuando te busca.</span></li><li><span>Tres arreglos concretos, ordenados por importancia.</span></li></ol><p class="demo-luego"><span>Si luego la quieres</span>: <b><span>Completa</span> · 590 € <span>+ IVA</span></b>. <span>Pagas cuando la ves terminada.</span></p></div><div class="demo-incluye" data-incluye="basica" hidden><p class="demo-plazo"><span>En 48 horas</span> · <span>gratis y sin compromiso</span></p><ol class="lista-numerada"><li><span>La portada de tu web, hecha con tu nombre, tus servicios y tu zona.</span></li><li><span>Con tu <b>botón de WhatsApp</b> para que te escriban de un toque.</span></li><li><span>Tres arreglos concretos, ordenados por importancia.</span></li></ol><p class="demo-luego"><span>Si luego la quieres</span>: <b><span>Básica</span> · 290 € <span>+ IVA</span></b>. <span>Pagas cuando la ves terminada.</span></p></div>
   </div>
 </main>
 <footer class="pie">
@@ -1476,7 +1493,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=25388c5d" defer></script>
-<script src="js/main.js?v=766b9aa6" defer></script>
+<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=571b8832" defer></script>
+<script src="js/main.js?v=571e08eb" defer></script>
 </body>
 </html>

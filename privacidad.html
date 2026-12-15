@@ -764,6 +764,18 @@ details p{padding:0 0 26px;max-width:56ch;color:var(--gris)}
 .radio-incluye .lista-numerada{margin-top:16px}
 .atajo{display:none}
 .atajo-wa[hidden]{display:none}
+.demo-packs{display:grid;gap:10px;min-width:0;margin:0 0 4px;padding:0;border:0}
+.demo-packs legend{display:grid;gap:6px;margin-bottom:10px;padding:0;font-size:15px;font-weight:600}
+.demo-packs>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.demo-packs .pack small{margin-top:0}
+.demo-packs .pack-resumen{margin-top:2px}
+.demo-propia{font-size:13.5px;line-height:1.45;color:var(--gris)}
+.demo-propia b{color:var(--tinta)}
+.demo-plazo{margin-top:14px;font-size:14px;font-weight:700;color:var(--naranja)}
+.demo-incluye .lista-numerada{margin-top:12px}
+.demo-incluye .lista-numerada b{font-weight:600;color:var(--tinta)}
+.demo-luego{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--suave);font-size:14.5px;line-height:1.5;color:var(--gris)}
+.demo-luego b{color:var(--tinta)}
 .formulario label.casilla{display:flex;gap:12px;align-items:flex-start;font-weight:400}
 .casilla input{width:22px;height:22px;flex:none;accent-color:var(--tinta)}
 .aviso{font-size:15px;font-weight:600}
@@ -1158,6 +1170,15 @@ html:has(.ficha[open]){overflow:hidden}
   .packs-puntos{display:flex;justify-content:center;gap:6px;margin-top:2px}
   .packs-puntos i{width:6px;height:6px;border-radius:99px;background:rgba(17,17,17,.18);transition:width .3s ease,background-color .3s ease}
   .packs-puntos i.activo{width:18px;background:var(--tinta)}
+  .demo-packs>div{grid-template-columns:minmax(0,1fr);gap:8px}
+  .demo-packs .pack{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nombre cifras" "resumen cifras";align-items:center;column-gap:12px;min-height:0;padding-right:44px}
+  .demo-packs .pack-nombre{grid-area:nombre;padding-right:0}
+  .demo-packs .pack-resumen{grid-area:resumen}
+  .demo-packs .pack-cifras{grid-area:cifras;align-items:flex-end;margin:0;padding:0;text-align:right}
+  .demo-packs .pack-antes{min-height:0;font-size:11px}
+  .demo-packs .pack-precio{font-size:21px}
+  .demo-packs .pack-marca{display:grid;top:50%;margin-top:-10px}
+  .demo-packs .pack-completa .pack-marca{margin-top:2px}
   .ct-pista{grid-column:1 / -1;margin-top:0}
   .ct-cifra .ct-pack{margin-top:1px;font-size:11.5px;white-space:nowrap}
   .config-ejemplos div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--margen) * -1);padding:0 var(--margen)}
@@ -1477,7 +1498,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=25388c5d" defer></script>
-<script src="js/main.js?v=766b9aa6" defer></script>
+<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=571b8832" defer></script>
+<script src="js/main.js?v=571e08eb" defer></script>
 </body>
 </html>

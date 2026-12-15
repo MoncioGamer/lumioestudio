@@ -326,7 +326,10 @@
         pedir.dataset.hablar = `Hola, quiero una web así: ${listaEs}. Total: ${miles(suma)}. ¿Lo hablamos?`;
         pedir.dataset.hablarRo = `Bună, vreau un site așa: ${listaRo}. Total: ${miles(suma)}. Putem vorbi?`;
       }
-      try { sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)})`); } catch {}
+      try {
+        sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)})`);
+        sessionStorage.setItem('lumio-pack', JSON.stringify({ pack: (elegido || pack)?.dataset.ejemplo || '', exacto: !!elegido, es: listaEs, ro: listaRo, total: miles(suma) }));
+      } catch {}
       // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
       if (!nueva) { ir(config.dataset.ver, false); return; }
       if (paginas.includes(nueva)) { ir(nueva); return; }
@@ -764,6 +767,41 @@
     marcar();
   }
 
+  // Demo: qué pack se prepara. Llega elegido desde Precios (o ?pack=) y cambia lo que incluye
+  const demoPacks = $$('[data-demo-pack]');
+  if (demoPacks.length) {
+    const campo = $('input[name=pack]');
+    const propia = $('.demo-propia');
+    const elegir = clave => {
+      demoPacks.forEach(b => b.setAttribute('aria-pressed', b.dataset.demoPack === clave));
+      $$('[data-incluye]').forEach(d => { d.hidden = d.dataset.incluye !== clave; });
+      campo.value = clave;
+    };
+    let guardado = null;
+    try { guardado = JSON.parse(sessionStorage.getItem('lumio-pack') || 'null'); } catch {}
+    const pedido = new URLSearchParams(location.search).get('pack');
+    const inicial = [pedido, guardado?.pack].find(c => c && demoPacks.some(b => b.dataset.demoPack === c));
+    if (inicial) elegir(inicial);
+    // Si en Precios eligió cosas sueltas, se le recuerda (el pack es el más parecido)
+    const pintarPropia = () => {
+      if (!propia) return;
+      const sirve = guardado && !guardado.exacto && guardado.es && campo.value === guardado.pack;
+      propia.hidden = !sirve;
+      if (sirve) {
+        const ro = document.documentElement.lang === 'ro';
+        propia.innerHTML = '';
+        const b = document.createElement('b');
+        b.textContent = `${ro ? guardado.ro : guardado.es} (${guardado.total})`;
+        propia.append(ro ? 'Ai ales în prețuri: ' : 'En precios elegiste: ', b, ro ? '. O pregătim pe baza acestui pachet.' : '. La preparo sobre este pack.');
+      }
+    };
+    pintarPropia();
+    addEventListener('lumio:idioma', pintarPropia);
+    demoPacks.forEach(b => b.addEventListener('click', () => { elegir(b.dataset.demoPack); pintarPropia(); }));
+    // Al vaciar el formulario (volver atrás), las tarjetas siguen al campo
+    campo.form?.addEventListener('reset', () => setTimeout(() => { elegir(campo.value); pintarPropia(); }));
+  }
+
   // El formulario guarda la solicitud en la hoja de Google (si hay «registro» en config.js)
   // y luego abre WhatsApp o el correo con el mensaje escrito: así no se pierde nadie
   // aunque no llegue a pulsar enviar
@@ -782,6 +820,8 @@
     const d = new FormData(form);
     let elegida = '';
     try { elegida = sessionStorage.getItem('lumio-web') || ''; } catch {}
+    const botonPack = $(`[data-demo-pack="${d.get('pack')}"]`, form);
+    const packDemo = botonPack ? `${botonPack.dataset.es} (${$('.pack-precio', botonPack).firstChild.textContent.trim()} + IVA)` : '';
     const mensaje = [
       'Hola, quiero la demostración gratis de mi negocio.',
       `Nombre: ${d.get('nombre')}`,
@@ -790,11 +830,11 @@
       `Zona: ${d.get('zona')}`,
       `Web o ficha de Google: ${d.get('web') || 'no tengo'}`,
       `Contacto: ${d.get('contacto')}`
-    ].concat(elegida ? [`Web que le interesa: ${elegida}`] : []).join('\n');
+    ].concat(packDemo ? [`Demo del pack: ${packDemo}`] : [], elegida && !elegida.startsWith('Pack ') ? [`Lo que eligió en precios: ${elegida}`] : []).join('\n');
     const aviso = $('.aviso', form);
     const t = window.lumioTexto || (s => s);
     if (registro) {
-      const datos = JSON.stringify({ ...Object.fromEntries(['nombre', 'empresa', 'sector', 'zona', 'web', 'contacto'].map(k => [k, d.get(k) || ''])), idioma: document.documentElement.lang });
+      const datos = JSON.stringify({ ...Object.fromEntries(['nombre', 'empresa', 'sector', 'zona', 'web', 'contacto', 'pack'].map(k => [k, d.get(k) || ''])), idioma: document.documentElement.lang });
       // text/plain: no hace falta permiso CORS y el envío sigue aunque la página cambie a WhatsApp
       try { navigator.sendBeacon(registro, new Blob([datos], { type: 'text/plain;charset=utf-8' })) || fetch(registro, { method: 'POST', body: datos, mode: 'no-cors', keepalive: true }); } catch {}
     }
