@@ -220,6 +220,8 @@
     const lineas = $('[data-lineas]', config);
     const ruta = $('[data-ruta]', config);
     const ejemplos = $$('[data-ejemplo]', config);
+    // En la muestra a pantalla completa (móvil), los packs también se cambian desde abajo
+    const cambiar = $$('[data-cambiar]', config);
     const pedir = $('.config-total [data-hablar]', config);
     const rutas = Object.fromEntries(config.dataset.rutas.split(' ').map(r => r.split(':')));
     const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
@@ -271,6 +273,7 @@
       // El pack se ve pulsado solo si lo elegido es exactamente el pack
       const exacto = ejemplos.find(b => { const m = b.dataset.marca.split(' '); return m.length === marcadas.size && m.every(x => marcadas.has(x)); });
       ejemplos.forEach(o => o.setAttribute('aria-pressed', o === exacto));
+      cambiar.forEach(o => o.setAttribute('aria-pressed', o.dataset.cambiar === exacto?.dataset.ejemplo));
       const elegido = exacto;
       const ro = document.documentElement.lang === 'ro';
       const nombre = b => b.dataset[ro ? 'ro' : 'es'];
@@ -378,6 +381,7 @@
       const e = entradas.find(x => x.value === b.dataset.anadir);
       if (e && !e.checked) e.click();
     }));
+    cambiar.forEach(b => b.addEventListener('click', () => $(`[data-ejemplo="${b.dataset.cambiar}"]`, config)?.click()));
     // «Añadirlo»: completa el pack que ya se está pagando
     $('[data-completar]', config)?.addEventListener('click', ev => {
       $(`[data-ejemplo="${ev.currentTarget.dataset.completar}"]`, config)?.click();

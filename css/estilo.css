@@ -647,7 +647,7 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .cv-idiomas b{color:#111}
 .config.con-idiomas .cv-idiomas{display:inline-flex}
 /* Piezas solo para el móvil (abrir la muestra en una hoja) */
-.config-abrir,.hoja-cabeza,.hoja-seguir,.ct-ver,.ct-salto{display:none}
+.config-abrir,.hoja-cabeza,.hoja-seguir,.hoja-packs,.ct-ver,.ct-salto{display:none}
 /* Mandos de la muestra: ordenador o móvil */
 .config-mandos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
 .config-mandos small{margin-left:auto;font-size:13px;color:var(--gris)}
@@ -1319,8 +1319,14 @@ html:has(.ficha[open]){overflow:hidden}
   .hoja-cabeza,.cv-barra{display:none}
   .config-vista{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;max-width:none;margin:0;border:0;border-radius:0;box-shadow:none}
   .cv-pantalla{flex:1;min-height:0;height:auto;padding-top:env(safe-area-inset-top);background:#fff}
-  .cv-pie{padding-bottom:96px}
-  .cv-wa{bottom:86px}
+  .cv-pie{padding-bottom:150px}
+  .cv-wa{bottom:138px}
+  /* Cambiar de pack sin salir de la muestra: encima de «Seguir eligiendo» */
+  .hoja-packs{position:absolute;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 28px -10px rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.08);transform:translateX(-50%)}
+  .hoja-packs button{min-height:36px;padding:0 14px;border:0;border-radius:99px;background:none;color:#555;font:inherit;font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+  .hoja-packs button[aria-pressed=true]{background:var(--tinta);color:#fff}
+  .hoja-packs button[data-cambiar=completa][aria-pressed=true]{background:var(--naranja)}
+  .hoja-packs button:focus-visible{outline:2px solid var(--naranja);outline-offset:1px}
   .hoja-seguir{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 8px 0 18px;border:0;border-radius:99px;background:var(--tinta);color:#fff;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 14px 34px -8px rgba(0,0,0,.5);transform:translateX(-50%);cursor:pointer}
   .hoja-seguir b{padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
   .config-total{position:sticky;bottom:10px;z-index:3;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cifra ver" "demo demo";align-items:center;gap:10px 12px;padding:12px 12px 12px 18px;border-radius:20px;box-shadow:0 14px 34px -14px rgba(17,17,17,.5)}
