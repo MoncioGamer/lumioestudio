@@ -248,6 +248,7 @@
       if (arriba) sitio?.scrollTo({ top: 0, behavior: 'auto' });
     };
     const packTxt = $('[data-pack]', config);
+    const plazos = $('[data-plazos]', config);
     const pista = $('[data-pista]', config);
     const pintar = nueva => {
       let sueltas = 0;
@@ -273,6 +274,7 @@
       const elegido = exacto;
       const ro = document.documentElement.lang === 'ro';
       const nombre = b => b.dataset[ro ? 'ro' : 'es'];
+      if (plazos) plazos.textContent = ro ? `sau 2 plăți de ${miles(Math.ceil(suma / 2))}` : `o 2 pagos de ${miles(Math.ceil(suma / 2))}`;
       if (packTxt) packTxt.textContent = pack ? (ro ? `Pachet ${nombre(pack)}: economisești ${miles(sueltas - suma)}` : `Pack ${nombre(pack)}: ahorras ${miles(sueltas - suma)}`) : '';
       // Si al pack le falta algo, por el mismo precio se puede tener entero
       const faltan = pack ? pack.dataset.marca.split(' ').filter(x => !marcadas.has(x)) : [];
@@ -371,6 +373,11 @@
         marcarPunto();
       }));
     }
+    // Los huecos de la muestra añaden lo que falta
+    $$('[data-anadir]', config).forEach(b => b.addEventListener('click', () => {
+      const e = entradas.find(x => x.value === b.dataset.anadir);
+      if (e && !e.checked) e.click();
+    }));
     // «Añadirlo»: completa el pack que ya se está pagando
     $('[data-completar]', config)?.addEventListener('click', ev => {
       $(`[data-ejemplo="${ev.currentTarget.dataset.completar}"]`, config)?.click();

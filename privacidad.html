@@ -561,7 +561,11 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .pack-premium .pack-resumen{color:rgba(255,255,255,.55)}
 .pack-cifras{display:flex;flex-direction:column;align-items:flex-start;margin-top:auto;padding-top:12px}
 .pack-precio{font-size:23px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pack-antes{display:block;min-height:17px;font-size:12.5px;line-height:17px;color:var(--gris);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pack-antes{display:block;min-height:32px;font-size:11.5px;line-height:16px;color:var(--gris);font-variant-numeric:tabular-nums}
+.pack-antes s{display:block;white-space:nowrap}
+.pack-precio small{margin-left:4px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--gris)}
+.pack-premium .pack-precio small{color:rgba(255,255,255,.5)}
+.ct-cifra .ct-iva{display:inline;margin-left:-6px;font-size:13px;opacity:.6}
 .pack-premium .pack-antes{color:rgba(255,255,255,.45)}
 .pack:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(249,87,34,.35)}
 .packs-puntos{display:none}
@@ -663,6 +667,12 @@ html.hoja-abierta,html.hoja-abierta body{overflow:hidden}
 .cv-pieza>div{min-height:0;overflow:hidden}
 .config.con-resenas [data-pieza=resenas],.config.con-reservas [data-pieza=reservas],.config.con-formulario [data-pieza=formulario],.config.con-maps [data-pieza=maps]{grid-template-rows:1fr;opacity:1}
 .cv-pieza.recien .cv-bloque{animation:cv-recien 1.8s ease}
+.config:not(.con-resenas) [data-hueco=resenas],.config:not(.con-formulario) [data-hueco=formulario],.config:not(.con-maps) [data-hueco=maps]{grid-template-rows:1fr;opacity:1}
+.cv-hueco>div{padding:7px 18px}
+.cv-hueco button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;padding:10px 14px;border:1.5px dashed #cfcac3;border-radius:10px;background:repeating-linear-gradient(-45deg,transparent 0 7px,rgba(17,17,17,.03) 7px 14px);color:#9a948c;font:inherit;font-size:12px;text-align:left;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.cv-hueco button:hover{border-color:var(--naranja);color:#6b655d}
+.cv-hueco em{flex:none;font-style:normal;font-weight:700;color:var(--naranja)}
+.config:not(.con-servicios):not(.con-sobre):not(.con-faq):not(.con-contacto) :is(.cv-garantias,.cv-bloque-recientes){display:none}
 @keyframes cv-recien{from{background:rgba(249,87,34,.13)}to{background:rgba(249,87,34,0)}}
 .cv-nota{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#f6f5f2;font-size:12px;font-weight:600}
 .cv-estrellas{color:#f5a524;font-size:11px;letter-spacing:1px}
@@ -1142,6 +1152,9 @@ html:has(.ficha[open]){overflow:hidden}
   .pack{flex:0 0 74%;min-height:150px;scroll-snap-align:center}
   .pack:hover{transform:none}
   .pack-precio{font-size:27px}
+  .pack-antes{min-height:16px}
+  .pack-antes s{display:inline}
+  .pack-antes span::after{content:":"}
   .packs-puntos{display:flex;justify-content:center;gap:6px;margin-top:2px}
   .packs-puntos i{width:6px;height:6px;border-radius:99px;background:rgba(17,17,17,.18);transition:width .3s ease,background-color .3s ease}
   .packs-puntos i.activo{width:18px;background:var(--tinta)}
@@ -1459,7 +1472,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=8798da5c" defer></script>
-<script src="js/main.js?v=91b1adeb" defer></script>
+<script src="js/idioma.js?v=92edfb3e" data-ro="js/ro.json?v=b3c7b453" defer></script>
+<script src="js/main.js?v=089878af" defer></script>
 </body>
 </html>
