@@ -20,43 +20,77 @@
   document.addEventListener('click', e => { if (e.target.closest?.('a[href*="wa.me"], [data-hablar]')) anotar('whatsapp'); }, true);
 
   const cabecera = $('.cabecera');
-  const circulos = $$('.circulos li');
   const movil = matchMedia('(max-width: 900px)');
   const atajo = $('.atajo');
   const pie = $('.pie');
   const menu = $('.menu');
 
-  // Portada: entra al subir la cortinilla de la pantalla de carga (o al cargar si no la hay)
-  // y la escena se inclina un poco hacia el ratón
+  // La luz se enciende al subir la cortinilla de la pantalla de carga (o al cargar si no la hay)
   const portada = $('.portada');
   if (portada) {
-    const escena = $('.escena');
-    // La escena (en móvil, bajo el texto) empieza su historia al quedar a la vista
-    const verEscena = () => {
-      if (!escena) return;
-      if (!('IntersectionObserver' in window)) return escena.classList.add('entra');
-      const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { escena.classList.add('entra'); ojo.disconnect(); } }, { threshold: 0.35 });
-      ojo.observe(escena);
-    };
     let entrada = false;
     const entrar = () => {
       if (entrada) return;
       entrada = true;
-      requestAnimationFrame(() => { portada.classList.add('entra'); verEscena(); });
+      requestAnimationFrame(() => portada.classList.add('entra'));
     };
     if (document.documentElement.classList.contains('precarga')) {
       addEventListener('lumio:revela', entrar, { once: true });
       setTimeout(entrar, 9500);   // por si la pantalla de carga no llegara a arrancar
     } else entrar();
-    if (escena && !quieto && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      portada.addEventListener('pointermove', e => {
+  }
+  // Google → web → WhatsApp: empieza al quedar a la vista y se inclina un poco hacia el ratón
+  const escena = $('.escena');
+  if (escena) {
+    if (!('IntersectionObserver' in window)) escena.classList.add('entra');
+    else {
+      const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { escena.classList.add('entra'); ojo.disconnect(); } }, { threshold: 0.35 });
+      ojo.observe(escena);
+    }
+    if (!quieto && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const zona = escena.closest('section');
+      zona.addEventListener('pointermove', e => {
         const r = escena.getBoundingClientRect();
         const x = (e.clientX - r.left - r.width / 2) / innerWidth, y = (e.clientY - r.top - r.height / 2) / innerHeight;
         escena.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
         escena.style.setProperty('--rx', `${(-y * 7).toFixed(2)}deg`);
       }, { passive: true });
-      portada.addEventListener('pointerleave', () => { escena.style.removeProperty('--ry'); escena.style.removeProperty('--rx'); });
+      zona.addEventListener('pointerleave', () => { escena.style.removeProperty('--ry'); escena.style.removeProperty('--rx'); });
     }
+  }
+
+  // El nombre del negocio: se escribe en la portada (o en el formulario de la demo) y sale en los
+  // rótulos, en el mapa y en el mensaje de reseñas. Solo se guarda en esta pestaña, para que el
+  // formulario ya lo tenga puesto; no se envía a ningún sitio.
+  const NOMBRE = 'lumio-negocio';
+  const encajar = () => $$('.rotulo').forEach(r => {
+    const n = $('.negocio', r);
+    if (!n || !r.clientWidth) return;
+    n.style.removeProperty('--encoge');
+    const cabe = r.clientWidth * 0.92 / n.getBoundingClientRect().width;
+    if (cabe < 1) n.style.setProperty('--encoge', cabe.toFixed(3));
+  });
+  const ponerNegocio = nombre => {
+    const limpio = nombre.replace(/\s+/g, ' ').trim().slice(0, 60);
+    $$('.negocio').forEach(n => {
+      const suyo = $('.negocio-suyo', n);
+      if (!suyo) return;   // el rótulo de Lumio no cambia
+      suyo.textContent = limpio;
+      suyo.hidden = !limpio;
+      $('.negocio-ejemplo', n).hidden = !!limpio;
+    });
+    encajar();
+    try { limpio ? sessionStorage.setItem(NOMBRE, limpio) : sessionStorage.removeItem(NOMBRE); } catch {}
+  };
+  const camposNombre = $$('[data-prueba] input, #analisis [name=empresa]');
+  let yaDicho = '';
+  try { yaDicho = sessionStorage.getItem(NOMBRE) || ''; } catch {}
+  if (yaDicho) { camposNombre.forEach(c => { if (!c.value) c.value = yaDicho; }); ponerNegocio(yaDicho); }
+  camposNombre.forEach(c => c.addEventListener('input', () => ponerNegocio(c.value)));
+  if ($('.rotulo')) {
+    new ResizeObserver(encajar).observe($('.rotulo'));
+    document.fonts?.ready.then(encajar);
+    addEventListener('lumio:idioma', encajar);
   }
 
   const wa = $('[data-wa]');
@@ -76,25 +110,16 @@
   // Las posiciones se miden solo al cargar y al cambiar de tamaño; al hacer scroll
   // solo se compara con números guardados y se tocan clases si algo cambia,
   // así cada fotograma de scroll no obliga al navegador a recalcular la página.
-  let pieArriba = Infinity, centros = [], arco = 0, base = 0, paso = 1;
+  let pieArriba = Infinity;
   function medir() {
     const y = scrollY;
     pieArriba = pie ? pie.getBoundingClientRect().top + y : Infinity;
-    // Centro vertical de cada círculo de Servicios en la página
-    centros = circulos.map(c => {
-      const r = c.getBoundingClientRect();
-      return r.top + y + r.height / 2;
-    });
-    const ancho = circulos[0]?.offsetWidth || 0;
-    arco = quieto ? 0 : ancho * 0.28;
-    paso = centros.length > 1 ? centros[1] - centros[0] : ancho;
-    base = ancho * (movil.matches ? 0.06 : 0.14);
     alDesplazar();
   }
-  let fija = null, visible = null, activo = -1, enPrecios = false;
+  let fija = null, visible = null, enPrecios = false;
   // La barra flotante se esconde mientras hay un carrusel en pantalla (precios, proyectos,
-  // opiniones): así nunca tapa sus botones ni su barra de progreso
-  const tapables = $$('.config, .proyectos-rejilla, .resenas');
+  // opiniones) o ya hay a la vista un botón que lleva a lo mismo (portada y cierre)
+  const tapables = $$('.config, .proyectos-rejilla, .resenas, .prueba, .cierre-texto');
   if (tapables.length && 'IntersectionObserver' in window) {
     const dentro = new Set();
     const ojoBarra = new IntersectionObserver(es => {
@@ -107,28 +132,11 @@
   function actualizar() {
     pendiente = false;
     const y = scrollY, alto = innerHeight;
-    const centro = y + alto / 2;
-    let mejor = -1, distancia = Infinity;
-    centros.forEach((c, i) => { const d = Math.abs(c - centro); if (d < distancia) { distancia = d; mejor = i; } });
     const f = y > 60;
     // Aparece tras la portada y se esconde al llegar al pie
     const v = y > alto * 0.6 && pieArriba - y > alto - 20 && !enPrecios && !menu?.classList.contains('abierto');
     if (f !== fija) cabecera?.classList.toggle('fija', fija = f);
     if (v !== visible) atajo?.classList.toggle('visible', visible = v);
-    // d: distancia al centro de la pantalla contada en círculos (0 = el del centro, 1 = su vecino)
-    if (arco && centros.length && Math.abs(centros[mejor] - centro) < alto * 2) {
-      circulos.forEach((c, i) => {
-        const d = Math.max(-2.4, Math.min(2.4, (centros[i] - centro) / paso));
-        c.style.translate = `${(base - arco * d * d).toFixed(1)}px 0`;
-        const b = Math.min(5, Math.max(0, (Math.abs(d) - 1.1) * 3.5));
-        c.style.filter = b ? `blur(${b.toFixed(1)}px)` : '';
-      });
-    }
-    if (mejor !== activo) {
-      circulos[activo]?.classList.remove('activo');
-      circulos[mejor]?.classList.add('activo');
-      activo = mejor;
-    }
   }
   let pendiente = false;
   function alDesplazar() {
@@ -156,7 +164,10 @@
       if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); }
     }), { threshold: 0.12 });
     $$('.aparece, .sube').forEach(el => ver.observe(el));
-  } else $$('.aparece, .sube').forEach(el => el.classList.add('visto'));
+    // La calle del final se enciende cuando ya se ve casi entera
+    const calleFinal = $('.calle-cierre');
+    if (calleFinal) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { calleFinal.parentElement.classList.add('visto'); o.disconnect(); } }, { threshold: 0.45 }).observe(calleFinal);
+  } else $$('.aparece, .sube, .cierre').forEach(el => el.classList.add('visto'));
 
   const carril = $('.carril');
   // Cada clic avanza una tarjeta desde donde iba a parar el anterior: así varios clics
