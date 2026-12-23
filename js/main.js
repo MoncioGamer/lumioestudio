@@ -243,17 +243,14 @@
   if (config) {
     const esRo = () => document.documentElement.lang === 'ro';
     const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€';
-    const suave = quieto ? 'auto' : 'smooth';
     const BASE = 290;                                    // Inicio: siempre va
-    const PAGINAS = ['servicios', 'sobre', 'faq', 'contacto'];
     const botones = $$('[data-pon]', config);
     const piezas = Object.fromEntries(botones.map(b => [b.dataset.pon, { b, caja: b.closest('.pz'), precio: +b.dataset.precio }]));
     const packs = $$('[data-ejemplo]', config).map(b => ({ b, clave: b.dataset.ejemplo, precio: +b.dataset.precio, marca: b.dataset.marca.split(' ') }));
     const nombre = b => b.dataset[esRo() ? 'ro' : 'es'];
     const cifras = $$('[data-total]', config), salto = $('[data-salto]', config), ahorro = $('[data-ahorro]', config);
     const aviso = $('[data-pista]', config), voz = $('[data-voz]', config), plazos = $('[data-plazos]', config);
-    const pedir = $('.pr-cuenta [data-hablar]', config), demo = $('.pr-cuenta .boton', config);
-    const cuenta = $('.pr-cuenta', config);
+    const cuenta = $('.pr-cuenta', config), demo = $('.boton', cuenta);
 
     let puestas = new Set(botones.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pon));
     let tocado = false;
@@ -308,13 +305,8 @@
       config.style.setProperty('--brillo', (puestas.size / botones.length).toFixed(2));
 
       const menos = sin - suma >= 100 ? sin - suma : 0;
-      const pags = 1 + PAGINAS.filter(c => puestas.has(c)).length, extras = puestas.size + 1 - pags;
-      const lleva = ro ? `${pags} ${pags > 1 ? 'pagini' : 'pagină'}${extras ? ` și ${extras} ${extras > 1 ? 'opțiuni' : 'opțiune'}` : ''}`
-        : `${pags} ${pags > 1 ? 'páginas' : 'página'}${extras ? ` y ${extras} ${extras > 1 ? 'extras' : 'extra'}` : ''}`;
-      const l = document.createElement('span'); l.textContent = lleva;
-      ahorro.replaceChildren(l);
-      ahorro.classList.toggle('ahorra', !!menos);
-      if (menos) { const m = document.createElement('b'); m.textContent = ro ? `Economisești ${miles(menos)}` : `Ahorras ${miles(menos)}`; ahorro.append(m); }
+      ahorro.hidden = !menos;
+      ahorro.textContent = ro ? `Economisești ${miles(menos)}` : `Ahorras ${miles(menos)}`;
       if (plazos) plazos.textContent = ro ? `Și în 2 plăți de ${miles(Math.ceil(suma / 2))}.` : `También en 2 pagos de ${miles(Math.ceil(suma / 2))}.`;
 
       // Cuando ya paga el precio de un pack, lo que falta de él entra a 0 €
@@ -323,8 +315,8 @@
       if (faltan.length) {
         const n = faltan.length;
         aviso.firstChild.textContent = ro
-          ? (n > 1 ? `Încă ${n} lucruri din ${nombre(pack.b)}, la 0\u00a0€` : `Încă un lucru din ${nombre(pack.b)}, la 0\u00a0€`)
-          : (n > 1 ? `${n} cosas más de la ${nombre(pack.b)}, a 0\u00a0€` : `1 cosa más de la ${nombre(pack.b)}, a 0\u00a0€`);
+          ? (n > 1 ? `Încă ${n} lucruri, la 0\u00a0€` : 'Încă un lucru, la 0\u00a0€')
+          : (n > 1 ? `${n} cosas más, a 0\u00a0€` : '1 cosa más, a 0\u00a0€');
         aviso.lastChild.dataset.completar = pack.clave;
       }
 
@@ -339,13 +331,9 @@
       contar(total, suma, ms);
       total = suma;
 
-      // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
+      // Resumen para el formulario de la demo, con lo elegido
       const lista = i => exacto ? (i === 'ro' ? `Pachetul ${exacto.b.dataset.ro}` : `Pack ${exacto.b.dataset.es}`)
         : [i === 'ro' ? 'Acasă' : 'Inicio', ...botones.filter(b => puestas.has(b.dataset.pon)).map(b => b.dataset[i])].join(', ');
-      if (pedir) {
-        pedir.dataset.hablar = `Hola, quiero una web así: ${lista('es')}. Total: ${miles(suma)}. ¿Lo hablamos?`;
-        pedir.dataset.hablarRo = `Bună, vreau un site așa: ${lista('ro')}. Total: ${miles(suma)}. Putem vorbi?`;
-      }
       if (tocado) try {
         sessionStorage.setItem('lumio-piezas', JSON.stringify([...puestas]));
         sessionStorage.setItem('lumio-web', `${lista('es')} (${miles(suma)})`);
@@ -424,14 +412,13 @@
 
     // La web de muestra se viste con el nombre y el oficio del visitante
     const oficios = JSON.parse($('[data-oficios]', config).textContent);
-    const botonesOficio = $$('[data-oficio]', config);
+    const elegirOficio = $('[data-oficio]', config);
     const campoNombre = $('[data-prueba-nombre]', config);
     let oficio = 'reformas', oficioDicho = false;
     try { const g = sessionStorage.getItem('lumio-oficio'); if (oficios[g]) { oficio = g; oficioDicho = true; } } catch {}
     const vestirNombre = () => {
       const d = oficios[oficio], suyo = campoNombre.value.replace(/\s+/g, ' ').trim().slice(0, 60), n = suyo || d.marca;
       $$('[data-nombre-web]', config).forEach(e => { e.textContent = n; });
-      $('[data-inicial]', config).textContent = n[0].toUpperCase();
       const limpio = suyo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 26);
       $('[data-dominio]', config).textContent = limpio ? `${limpio}.es` : d.dominio;
     };
@@ -440,17 +427,16 @@
       $$('[data-of]', config).forEach(e => { e.textContent = d.t[e.dataset.of][i]; });
       $$('[data-foto]', config).forEach(e => { const src = d.fotos[e.dataset.foto][0]; if (e.getAttribute('src') !== src) e.src = src; });
       $$('.p-marca', config).forEach(m => { m.dataset.logo = oficio; $('svg', m).innerHTML = d.logo; });
-      botonesOficio.forEach(b => b.setAttribute('aria-pressed', b.dataset.oficio === oficio));
+      elegirOficio.value = oficio;
       if (oficioDicho) demo.href = `analisis.html?sector=${encodeURIComponent(d.sector)}`;
       vestirNombre();
     };
-    botonesOficio.forEach(b => b.addEventListener('click', e => {
+    elegirOficio.addEventListener('change', e => {
       usar(e);
-      oficio = b.dataset.oficio; oficioDicho = true;
+      oficio = elegirOficio.value; oficioDicho = true;
       try { sessionStorage.setItem('lumio-oficio', oficio); } catch {}
       vestir();
-      b.parentElement.scrollTo({ left: b.offsetLeft - (b.parentElement.clientWidth - b.offsetWidth) / 2, behavior: suave });
-    }));
+    });
     addEventListener('lumio:negocio', vestirNombre);
     campoNombre.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); campoNombre.blur(); } });
 
@@ -469,34 +455,15 @@
     v.addEventListener('close', () => b.focus({ preventScroll: true }));
   });
 
-  // Proyectos de muestra: filtros por sector y ficha en una ventana
+  // Proyectos de muestra: la ficha se abre en una ventana
   const rejilla = $('.proyectos-rejilla');
   const ficha = $('.ficha:not(.plan-info)');
   if (rejilla) {
-    const tarjetas = $$('.proyecto', rejilla);
-    const filtros = $$('[data-filtro]');
-    const remedir = progreso(rejilla, $('.proyectos-progreso i'));
-    // En ordenador salen las primeras muestras; el botón (o un filtro) enseña el resto
+    progreso(rejilla, $('.proyectos-progreso i'));
+    // En ordenador salen las primeras muestras; el botón enseña el resto
     const mas = $('.mas-proyectos');
-    let todas = !mas;
-    const acortar = si => rejilla.classList.toggle('corta', si && !todas);
-    acortar(true);
-    mas?.addEventListener('click', () => { todas = true; acortar(false); $('.proyecto:nth-child(6) .proyecto-abrir', rejilla)?.focus({ preventScroll: true }); });
-    filtros.forEach(b => b.addEventListener('click', () => {
-      const f = b.dataset.filtro;
-      acortar(f === 'todos');
-      filtros.forEach(o => o.setAttribute('aria-pressed', o === b));
-      let n = 0;
-      for (const t of tarjetas) {
-        const ver = f === 'todos' || t.dataset.cat === f;
-        t.hidden = !ver;
-        // Las que quedan entran con un fundido corto, una detrás de otra
-        if (ver && !quieto && t.animate) t.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }],
-          { duration: 420, delay: n++ * 50, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
-      }
-      rejilla.scrollLeft = 0;
-      remedir?.();
-    }));
+    rejilla.classList.toggle('corta', !!mas);
+    mas?.addEventListener('click', () => { rejilla.classList.remove('corta'); $('.proyecto:nth-child(6) .proyecto-abrir', rejilla)?.focus({ preventScroll: true }); });
 
     if (ficha?.showModal) {
       const cuerpo = $('.ficha-cuerpo', ficha);
@@ -533,17 +500,6 @@
       // Al cambiar de idioma, la copia abierta quedaría en el idioma anterior
       addEventListener('lumio:idioma', () => { if (ficha.open) ficha.close(); });
     }
-  }
-
-  // Cinta de oficios: se para fuera de pantalla y con su botón (también en el móvil)
-  const oficios = $('.oficios');
-  if (oficios) {
-    const pausa = $('.cinta-pausa', oficios);
-    pausa?.addEventListener('click', () => {
-      oficios.classList.toggle('parada');
-    });
-    if ('IntersectionObserver' in window)
-      new IntersectionObserver(([e]) => oficios.classList.toggle('fuera', !e.isIntersecting)).observe(oficios);
   }
 
   // Demo de la ficha: un trocito de la web de muestra que se puede tocar.
@@ -651,7 +607,6 @@
     const antes = $('.vista.antes', comparador);
     const divisor = $('.divisor', comparador);
     const rango = $('.comparador-rango', comparador);
-    const impacto = $('.impacto');
     let pct = 50, ancho = 0, pendienteC = false, pista = null, caja = null;
 
     const pintarC = () => {
@@ -659,9 +614,6 @@
       mascara.style.transform = `translateX(${(pct - 100).toFixed(2)}%)`;
       antes.style.transform = `translateX(${(100 - pct).toFixed(2)}%)`;
       divisor.style.transform = `translateX(${(pct / 100 * ancho).toFixed(1)}px)`;
-      // Las métricas cambian al cruzar la mitad (en el empate gana «después»)
-      const estado = pct > 50 ? 'antes' : 'despues';
-      if (impacto && impacto.dataset.estado !== estado) impacto.dataset.estado = estado;
     };
     const poner = v => {
       pct = Math.min(100, Math.max(0, v));
@@ -727,20 +679,6 @@
       }, { threshold: 0.3 });
       vigia.observe(comparador);
     }
-
-    // Ver como ordenador o como móvil
-    const navegador = comparador.closest('.navegador');
-    const modos = document.querySelectorAll('[data-modo]');
-    for (const b of modos) b.addEventListener('click', () => {
-      const movil = b.dataset.modo === 'movil';
-      if (movil === navegador.classList.contains('telefono')) return;
-      const cambiar = () => {
-        navegador.classList.toggle('telefono', movil);
-        for (const o of modos) o.setAttribute('aria-pressed', o === b);
-      };
-      if (!quieto && document.startViewTransition) document.startViewTransition(cambiar);
-      else cambiar();
-    });
 
     // Invitación: al aparecer en pantalla se mueve solo una vez (50 → 68 → 32 → 50)
     if (!quieto && 'IntersectionObserver' in window) {
