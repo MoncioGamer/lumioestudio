@@ -265,14 +265,19 @@
       };
       anim = requestAnimationFrame(paso);
     };
+    let moverPieza, moverMenu;
     const ir = (pagina, arriba = true) => {
       if (!paginas.includes(pagina) || !config.classList.contains(`con-${pagina}`)) pagina = 'inicio';
+      clearTimeout(moverPieza);
+      clearTimeout(moverMenu);
       config.dataset.ver = pagina;
+      const entrada = entradas.find(e => e.value === pagina);
+      if (entrada) anunciar(entrada);
       if (ruta) ruta.textContent = rutas[pagina] ? `/${rutas[pagina]}` : '';
       // En la muestra estrecha el menú es una fila que se desliza: la pestaña activa, a la vista
       const menu = $('.cv-menu', config), activa = $(`[data-ir="${pagina}"]`, config);
       // (espera a que la pestaña nueva termine de abrirse)
-      setTimeout(() => { if (menu && activa && menu.scrollWidth > menu.clientWidth) menu.scrollTo({ left: Math.max(0, activa.offsetLeft - menu.offsetLeft - 40), behavior: suave }); }, quieto ? 0 : 520);
+      moverMenu = setTimeout(() => { if (menu && activa && menu.scrollWidth > menu.clientWidth) menu.scrollTo({ left: Math.max(0, activa.offsetLeft - menu.offsetLeft - 40), behavior: suave }); }, quieto ? 0 : 520);
       if (arriba) sitio?.scrollTo({ top: 0, behavior: 'auto' });
     };
     const packTxt = $('[data-pack]', config);
@@ -384,18 +389,22 @@
       } catch {}
       // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
       if (!nueva) { ir(config.dataset.ver, false); return; }
-      asomar();
       if (paginas.includes(nueva)) { ir(nueva); return; }
+      clearTimeout(moverPieza);
       const pieza = $(`[data-pieza="${nueva}"]`, config);
       if (pieza) {
         if (config.dataset.ver !== 'inicio') ir('inicio');
         pieza.classList.remove('recien'); void pieza.offsetWidth; pieza.classList.add('recien');
-        setTimeout(() => sitio.scrollTo({ top: Math.max(0, pieza.offsetTop - 70), behavior: suave }), 80);
+        moverPieza = setTimeout(() => {
+          const y = pieza.getBoundingClientRect().top - sitio.getBoundingClientRect().top;
+          sitio.scrollTo({ top: sitio.scrollTop + y - $('.cv-nav', sitio).offsetHeight, behavior: suave });
+        }, 80);
       }
     };
     entradas.forEach(e => e.addEventListener('change', () => {
       if (!e.checked && config.dataset.ver === e.value) ir('inicio');
       pintar(e.checked ? e.value : null);
+      anunciar(e);
     }));
     // Ejemplos de un toque: marcan su lista y la muestra vuelve a Inicio
     ejemplos.forEach(b => b.addEventListener('click', () => {
@@ -404,26 +413,36 @@
       ir('inicio');
       pintar(null);
     }));
-    // Móvil: si se añade algo con la muestra fuera de la vista, asoma en pequeño unos segundos
-    // (tocarla la amplía). Se va sola, al volver a verla en su sitio o al ampliarla
-    const opciones = $('.config-opciones', config);
+    // La muestra acompaña al formulario en móvil. Los atajos usan el scroll de la landing.
     const estrecho = matchMedia('(max-width: 900px)');
-    let tMini = 0;
-    // El hueco de la muestra es la fila justo encima de las opciones
-    const aLaVista = () => {
-      const abajo = opciones.getBoundingClientRect().top;
-      const arriba = abajo - (parseFloat(getComputedStyle($('.config-der', config)).height) || 440);
-      return abajo > 220 && arriba < innerHeight - 160;
+    const vista = $('.config-der', config);
+    const grupos = $$('.config-opciones fieldset', config);
+    const atajos = $$('.editor-grupos button', config);
+    const estado = $('.editor-estado', config);
+    const horizontal = matchMedia('(min-width: 560px) and (max-height: 520px)');
+    const superior = () => parseFloat(getComputedStyle(vista).top) + (horizontal.matches ? 0 : vista.offsetHeight) + 8;
+    let grupoActivo = -1;
+    const actualizarGrupo = () => {
+      if (!estrecho.matches || config.classList.contains('hoja')) return;
+      const rect = config.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      const limite = superior() + 24;
+      let actual = 0;
+      grupos.forEach((g, i) => { if (g.getBoundingClientRect().top <= limite) actual = i; });
+      if (actual === grupoActivo) return;
+      grupoActivo = actual;
+      atajos.forEach((b, i) => b.setAttribute('aria-pressed', i === actual));
     };
-    const vigilar = () => { if (aLaVista()) quitarMini(); };
-    function quitarMini() { clearTimeout(tMini); config.classList.remove('mini'); window.removeEventListener('scroll', vigilar); }
-    function asomar() {
-      if (!estrecho.matches || !opciones || config.classList.contains('hoja')) return;
-      const yaAsoma = config.classList.contains('mini');
-      if (!yaAsoma && aLaVista()) return;
-      clearTimeout(tMini);
-      if (!yaAsoma) { config.classList.add('mini'); window.addEventListener('scroll', vigilar, { passive: true }); }
-      tMini = setTimeout(quitarMini, 3200);
+    atajos.forEach((b, i) => b.addEventListener('click', () => {
+      window.scrollBy({ top: grupos[i].getBoundingClientRect().top - superior(), behavior: suave });
+    }));
+    addEventListener('scroll', actualizarGrupo, { passive: true });
+    addEventListener('resize', actualizarGrupo);
+    actualizarGrupo();
+    function anunciar(entrada) {
+      const ro = document.documentElement.lang === 'ro';
+      const nombre = entrada.dataset[ro ? 'ro' : 'es'];
+      estado.textContent = entrada.checked ? nombre : (ro ? 'Eliminat · ' : 'Quitado · ') + nombre;
     }
     // Los huecos de la muestra añaden lo que falta
     $$('[data-anadir]', config).forEach(b => b.addEventListener('click', () => {
@@ -453,7 +472,6 @@
       antes?.focus?.({ preventScroll: true });
     };
     $$('[data-hoja]', config).forEach(b => b.addEventListener('click', () => {
-      quitarMini();
       antes = b;
       config.classList.add('hoja');
       document.documentElement.classList.add('hoja-abierta');
@@ -462,7 +480,7 @@
     $$('[data-hoja-cerrar]', config).forEach(b => b.addEventListener('click', cerrarHoja));
     config.addEventListener('click', e => { if (e.target === config) cerrarHoja(); });
     addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHoja(); });
-    matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) { cerrarHoja(); quitarMini(); } });
+    estrecho.addEventListener('change', () => { cerrarHoja(); actualizarGrupo(); });
     addEventListener('lumio:idioma', () => pintar(null));
     pintar(null);
   }
