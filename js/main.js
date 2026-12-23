@@ -236,101 +236,191 @@
     });
   }
 
-  // Precios. La muestra es la web del visitante: su nombre, su oficio y el pack elegido. Cada opción marcada
-  // pone «con-<clave>» en .config (el CSS enseña esa página o pieza). Al elegir un pack, la muestra se recorre
-  // sola una vez para enseñar lo que trae. Las opciones sueltas están en un editor a pantalla completa.
+  // Precios: el visitante está dentro de una web a oscuras y enciende lo que quiere. Cada pieza tiene su botón;
+  // al añadirla se enciende, una luz va hasta la cuenta y el total sube. Se cobra siempre lo más barato
+  // (sueltas, o un pack más lo que se salga de él), así que cada botón dice lo que subiría de verdad la cuenta.
   const config = $('.config');
   if (config) {
-    const raiz = document.documentElement;
-    const esRo = () => raiz.lang === 'ro';
-    const entradas = $$('.config-opciones input', config);
-    const paginas = entradas.filter(e => e.name === 'pagina').map(e => e.value);
-    const sitio = $('.cv-sitio', config);
-    const cifras = $$('[data-total]', config);
-    const saltos = $$('[data-salto]', config);
-    const ahorros = $$('[data-ahorro]', config);
-    const detalle = $('[data-pack-detalle]', config);
-    const trae = $('[data-trae]', config);
-    const ruta = $('[data-ruta]', config);
-    const ejemplos = $$('[data-ejemplo]', config);
-    const cambiar = $$('[data-cambiar]', config);
-    const pedir = $('.pr-botones [data-hablar]', config);
-    const demo = $('.pr-botones .boton', config);
-    const plazos = $('[data-plazos]', config);
-    const pistas = $$('[data-pista]', config);
-    const rutas = Object.fromEntries(config.dataset.rutas.split(' ').map(r => r.split(':')));
-    const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+    const esRo = () => document.documentElement.lang === 'ro';
+    const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + '\u00a0€';
     const suave = quieto ? 'auto' : 'smooth';
-    const modo = () => ['editando', 'hoja'].find(m => config.classList.contains(m));
+    const BASE = 290;                                    // Inicio: siempre va
+    const PAGINAS = ['servicios', 'sobre', 'faq', 'contacto'];
+    const botones = $$('[data-pon]', config);
+    const piezas = Object.fromEntries(botones.map(b => [b.dataset.pon, { b, caja: b.closest('.pz'), precio: +b.dataset.precio }]));
+    const packs = $$('[data-ejemplo]', config).map(b => ({ b, clave: b.dataset.ejemplo, precio: +b.dataset.precio, marca: b.dataset.marca.split(' ') }));
+    const nombre = b => b.dataset[esRo() ? 'ro' : 'es'];
+    const cifras = $$('[data-total]', config), salto = $('[data-salto]', config), ahorro = $('[data-ahorro]', config);
+    const aviso = $('[data-pista]', config), voz = $('[data-voz]', config), plazos = $('[data-plazos]', config);
+    const pedir = $('.pr-cuenta [data-hablar]', config), demo = $('.pr-cuenta .boton', config);
+    const cuenta = $('.pr-cuenta', config);
+
+    let puestas = new Set(botones.filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.pon));
+    let tocado = false;
+    // Al volver de otra página, la web sigue como la dejó
+    try {
+      const g = JSON.parse(sessionStorage.getItem('lumio-piezas') || 'null');
+      if (Array.isArray(g)) { puestas = new Set(g.filter(c => piezas[c])); tocado = true; }
+    } catch {}
+
+    const sueltas = s => [...s].reduce((t, c) => t + piezas[c].precio, BASE);
+    const coste = s => {
+      let mejor = { suma: sueltas(s), pack: null };
+      for (const p of packs) {
+        const suma = [...s].reduce((t, c) => t + (p.marca.includes(c) ? 0 : piezas[c].precio), p.precio);
+        if (suma < mejor.suma) mejor = { suma, pack: p };
+      }
+      return mejor;
+    };
+
     let total = null, anim = 0;
-    const contar = (de, a) => {
+    const contar = (de, a, ms) => {
       cancelAnimationFrame(anim);
       const poner = n => cifras.forEach(c => { c.textContent = miles(n); });
-      if (quieto || de === null) { poner(a); return; }
+      if (quieto || de === null || de === a) { poner(a); return; }
       const t0 = performance.now();
       const paso = t => {
-        const k = Math.min(1, (t - t0) / 450);
+        const k = Math.min(1, Math.max(0, (t - t0) / ms));
         poner(Math.round(de + (a - de) * (1 - (1 - k) ** 3)));
         if (k < 1) anim = requestAnimationFrame(paso);
       };
       anim = requestAnimationFrame(paso);
     };
 
-    // La muestra va con «zoom»: las medidas de pantalla se pasan a las de dentro
-    const dentro = el => {
-      const r = sitio.getBoundingClientRect(), z = r.height / sitio.offsetHeight || 1;
-      return (el.getBoundingClientRect().top - r.top) / z + sitio.scrollTop;
+    const pintar = (ms = 500) => {
+      const ro = esRo(), { suma, pack } = coste(puestas), sin = sueltas(puestas);
+      const exacto = packs.find(p => p.marca.length === puestas.size && p.marca.every(c => puestas.has(c)));
+      for (const [c, { b, caja, precio }] of Object.entries(piezas)) {
+        const on = puestas.has(c);
+        config.classList.toggle(`con-${c}`, on);
+        caja.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on);
+        const sube = on ? 0 : coste(new Set([...puestas, c])).suma - suma;
+        if (!on) {
+          $('.pz-pon s', b).hidden = sube >= precio;
+          $('.pz-pon b', b).textContent = miles(sube);
+        }
+        b.setAttribute('aria-label', on ? `${ro ? 'Scoate' : 'Quitar'} ${nombre(b)}` : `${ro ? 'Adaugă' : 'Añadir'} ${nombre(b)}: ${miles(sube)}`);
+      }
+      packs.forEach(p => p.b.setAttribute('aria-pressed', p === exacto));
+      config.dataset.packVer = exacto?.clave || 'medida';
+      config.dataset.calle = suma >= 590 ? 'toda' : 'local';   // cuanto más lleva la web, más luces en la calle
+      config.style.setProperty('--brillo', (puestas.size / botones.length).toFixed(2));
+
+      const menos = sin - suma >= 100 ? sin - suma : 0;
+      const pags = 1 + PAGINAS.filter(c => puestas.has(c)).length, extras = puestas.size + 1 - pags;
+      const lleva = ro ? `${pags} ${pags > 1 ? 'pagini' : 'pagină'}${extras ? ` și ${extras} ${extras > 1 ? 'opțiuni' : 'opțiune'}` : ''}`
+        : `${pags} ${pags > 1 ? 'páginas' : 'página'}${extras ? ` y ${extras} ${extras > 1 ? 'extras' : 'extra'}` : ''}`;
+      const l = document.createElement('span'); l.textContent = lleva;
+      ahorro.replaceChildren(l);
+      ahorro.classList.toggle('ahorra', !!menos);
+      if (menos) { const m = document.createElement('b'); m.textContent = ro ? `Economisești ${miles(menos)}` : `Ahorras ${miles(menos)}`; ahorro.append(m); }
+      if (plazos) plazos.textContent = ro ? `Și în 2 plăți de ${miles(Math.ceil(suma / 2))}.` : `También en 2 pagos de ${miles(Math.ceil(suma / 2))}.`;
+
+      // Cuando ya paga el precio de un pack, lo que falta de él entra a 0 €
+      const faltan = pack ? pack.marca.filter(c => !puestas.has(c)) : [];
+      aviso.hidden = !faltan.length;
+      if (faltan.length) {
+        const n = faltan.length;
+        aviso.firstChild.textContent = ro
+          ? (n > 1 ? `Încă ${n} lucruri din ${nombre(pack.b)}, la 0\u00a0€` : `Încă un lucru din ${nombre(pack.b)}, la 0\u00a0€`)
+          : (n > 1 ? `${n} cosas más de la ${nombre(pack.b)}, a 0\u00a0€` : `1 cosa más de la ${nombre(pack.b)}, a 0\u00a0€`);
+        aviso.lastChild.dataset.completar = pack.clave;
+      }
+
+      if (total !== null && suma !== total) {
+        voz.textContent = `Total: ${miles(suma)}`;
+        if (!quieto) {
+          salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
+          salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
+        }
+      }
+      config.classList.toggle('largo', suma > 999);
+      contar(total, suma, ms);
+      total = suma;
+
+      // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
+      const lista = i => exacto ? (i === 'ro' ? `Pachetul ${exacto.b.dataset.ro}` : `Pack ${exacto.b.dataset.es}`)
+        : [i === 'ro' ? 'Acasă' : 'Inicio', ...botones.filter(b => puestas.has(b.dataset.pon)).map(b => b.dataset[i])].join(', ');
+      if (pedir) {
+        pedir.dataset.hablar = `Hola, quiero una web así: ${lista('es')}. Total: ${miles(suma)}. ¿Lo hablamos?`;
+        pedir.dataset.hablarRo = `Bună, vreau un site așa: ${lista('ro')}. Total: ${miles(suma)}. Putem vorbi?`;
+      }
+      if (tocado) try {
+        sessionStorage.setItem('lumio-piezas', JSON.stringify([...puestas]));
+        sessionStorage.setItem('lumio-web', `${lista('es')} (${miles(suma)})`);
+        sessionStorage.setItem('lumio-pack', JSON.stringify({ pack: (exacto || pack)?.clave || '', exacto: !!exacto, es: lista('es'), ro: lista('ro'), total: miles(suma) }));
+      } catch {}
     };
-    let gira = 0, espera = 0, moverPieza;
-    const parar = () => {
-      cancelAnimationFrame(gira); clearTimeout(espera); gira = 0;
-      trae.querySelectorAll('.mira').forEach(l => l.classList.remove('mira'));
+
+    // La luz que va del botón a la cuenta
+    const volar = b => {
+      if (quieto || !b.animate) return;
+      const a = $('i', b).getBoundingClientRect(), z = $('.pr-cifra', cuenta).getBoundingClientRect();
+      const luz = document.createElement('i');
+      luz.className = 'pr-vuela'; luz.setAttribute('aria-hidden', 'true');
+      luz.style.left = `${a.left + a.width / 2}px`; luz.style.top = `${a.top + a.height / 2}px`;
+      document.body.append(luz);
+      const x = z.left + z.width / 2 - a.left - a.width / 2, y = z.top + z.height / 2 - a.top - a.height / 2;
+      luz.animate([
+        { transform: 'translate(0,0) scale(1)' },
+        { transform: `translate(${x * .35}px,${Math.min(0, y) - 46 + Math.max(0, y) * .2}px) scale(1.25)`, offset: .4 },
+        { transform: `translate(${x}px,${y}px) scale(.5)` },
+      ], { duration: 560, easing: 'cubic-bezier(.45,.05,.6,1)' }).finished.then(() => {
+        luz.remove();
+        cuenta.classList.remove('late'); void cuenta.offsetWidth; cuenta.classList.add('late');
+      }, () => luz.remove());
     };
-    const ir = (pagina, arriba = true) => {
-      if (!paginas.includes(pagina) || !config.classList.contains(`con-${pagina}`)) pagina = 'inicio';
-      clearTimeout(moverPieza);
-      config.dataset.ver = pagina;
-      if (ruta) ruta.textContent = rutas[pagina] ? `/${rutas[pagina]}` : '';
-      // En la muestra estrecha el menú es una fila que se desliza: la pestaña activa, a la vista
-      const menu = $('.cv-menu', config), activa = $(`[data-ir="${pagina}"]`, config);
-      setTimeout(() => { if (menu && activa && menu.scrollWidth > menu.clientWidth) menu.scrollTo({ left: Math.max(0, activa.offsetLeft - menu.offsetLeft - 40), behavior: suave }); }, quieto ? 0 : 520);
-      if (arriba) sitio.scrollTo({ top: 0, behavior: 'auto' });
+
+    // Primer uso de los precios en esta visita (para el panel; no se guarda nada en el aparato)
+    let usado = false;
+    const usar = e => {
+      tocado = true;
+      if (usado || !e.isTrusted) return;   // solo lo que toca una persona, no lo que dispara el código
+      usado = true;
+      setTimeout(() => anotar('configurador', { pack: packs.find(p => p.b.getAttribute('aria-pressed') === 'true')?.b.dataset.es || '' }), 0);
     };
-    // Paseo: baja por la portada, enciende en la lista lo que se está viendo y vuelve arriba
-    let aLaVista = false;
-    const recorrer = () => {
-      parar();
-      if (quieto || !aLaVista || modo() === 'editando') return;
-      ir('inicio');
-      espera = setTimeout(() => {
-        const max = sitio.scrollHeight - sitio.clientHeight;
-        if (max < 60) return;
-        const alto = sitio.clientHeight;
-        const paradas = $$('li[data-k]', trae).map(l => ({ l, p: $(`[data-pieza="${l.dataset.k}"]`, config) })).filter(x => x.p)
-          .map(x => ({ l: x.l, y: dentro(x.p), h: x.p.offsetHeight }));
-        const baja = Math.min(13000, Math.max(3500, max * 6)), sube = 1300, t0 = performance.now();
-        const paso = t => {
-          const s = t - t0;
-          let y;
-          if (s < baja) { const k = s / baja; y = max * (k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2); }
-          else if (s < baja + 700) y = max;
-          else { const k = Math.min(1, (s - baja - 700) / sube); y = max * (1 - k) ** 3; }
-          sitio.scrollTop = y;
-          const centro = y + alto * .55;
-          paradas.forEach(x => x.l.classList.toggle('mira', s < baja + 700 && centro > x.y && centro < x.y + x.h));
-          if (s < baja + 700 + sube) gira = requestAnimationFrame(paso); else parar();
-        };
-        gira = requestAnimationFrame(paso);
-      }, 900);
+    const cambiar = (c, e) => {
+      usar(e);
+      const on = !puestas.has(c), { b, caja } = piezas[c];
+      if (on) { volar(b); puestas.add(c); } else puestas.delete(c);
+      caja.style.removeProperty('--d');
+      pintar(on ? 700 : 400);
     };
-    if ('IntersectionObserver' in window) {
-      let paseado = false;
-      new IntersectionObserver(([e]) => {
-        aLaVista = e.isIntersecting;
-        if (!aLaVista) parar(); else if (!paseado) { paseado = true; recorrer(); }
-      }, { threshold: .55 }).observe($('.pr-escena', config));
+    botones.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); cambiar(b.dataset.pon, e); }));
+    // A oscuras se puede tocar toda la pieza; encendida, solo su botón
+    Object.entries(piezas).forEach(([c, { caja }]) => caja.addEventListener('click', e => { if (!puestas.has(c)) cambiar(c, e); }));
+
+    // Un pack enciende lo suyo, pieza a pieza
+    const ponerPack = (p, e) => {
+      usar(e);
+      const cambian = botones.map(b => b.dataset.pon).filter(c => puestas.has(c) !== p.marca.includes(c));
+      cambian.forEach((c, i) => piezas[c].caja.style.setProperty('--d', `${i * 80}ms`));
+      puestas = new Set(p.marca);
+      pintar(500 + cambian.length * 80);
+    };
+    packs.forEach(p => p.b.addEventListener('click', e => ponerPack(p, e)));
+    $('[data-completar]', config).addEventListener('click', e => {
+      const p = packs.find(x => x.clave === e.currentTarget.dataset.completar);
+      const faltan = p.marca.filter(c => !puestas.has(c));
+      usar(e);
+      faltan.forEach((c, i) => { piezas[c].caja.style.setProperty('--d', `${i * 80}ms`); puestas.add(c); });
+      pintar();
+    });
+
+    // Las lámparas parpadean y se encienden la primera vez que se ven
+    const pared = $('.wz-piezas', config);
+    if (!quieto && 'IntersectionObserver' in window) {
+      $$('.pz', pared).forEach((p, i) => p.style.setProperty('--n', i));
+      pared.classList.add('espera');
+      const ojo = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        ojo.disconnect();
+        pared.classList.replace('espera', 'llega');
+        setTimeout(() => pared.classList.remove('llega'), 1800);
+      }, { rootMargin: '0px 0px -22% 0px' });
+      ojo.observe(pared);
     }
-    ['pointerdown', 'wheel'].forEach(t => $('.config-vista', config).addEventListener(t, parar, { passive: true }));
 
     // La web de muestra se viste con el nombre y el oficio del visitante
     const oficios = JSON.parse($('[data-oficios]', config).textContent);
@@ -342,202 +432,31 @@
       const d = oficios[oficio], suyo = campoNombre.value.replace(/\s+/g, ' ').trim().slice(0, 60), n = suyo || d.marca;
       $$('[data-nombre-web]', config).forEach(e => { e.textContent = n; });
       $('[data-inicial]', config).textContent = n[0].toUpperCase();
-      const limpio = suyo.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 26);
+      const limpio = suyo.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 26);
       $('[data-dominio]', config).textContent = limpio ? `${limpio}.es` : d.dominio;
     };
     const vestir = () => {
       const d = oficios[oficio], i = esRo() ? 1 : 0;
-      ['--marca', '--marca-t', '--marca-o'].forEach((v, k) => config.style.setProperty(v, d.color[k]));
       $$('[data-of]', config).forEach(e => { e.textContent = d.t[e.dataset.of][i]; });
-      $$('[data-foto]', config).forEach(e => {
-        const [src, zona] = d.fotos[e.dataset.foto];
-        if (e.getAttribute('src') !== src) e.src = src;
-        const recorte = e.closest('.cv-galeria') && zona;
-        e.style.scale = recorte ? '2' : ''; e.style.transformOrigin = recorte ? zona : '';
-      });
+      $$('[data-foto]', config).forEach(e => { const src = d.fotos[e.dataset.foto][0]; if (e.getAttribute('src') !== src) e.src = src; });
       $$('.p-marca', config).forEach(m => { m.dataset.logo = oficio; $('svg', m).innerHTML = d.logo; });
       botonesOficio.forEach(b => b.setAttribute('aria-pressed', b.dataset.oficio === oficio));
       if (oficioDicho) demo.href = `analisis.html?sector=${encodeURIComponent(d.sector)}`;
       vestirNombre();
     };
-    botonesOficio.forEach(b => b.addEventListener('click', () => {
+    botonesOficio.forEach(b => b.addEventListener('click', e => {
+      usar(e);
       oficio = b.dataset.oficio; oficioDicho = true;
       try { sessionStorage.setItem('lumio-oficio', oficio); } catch {}
       vestir();
-      b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: suave });
-      recorrer();
+      b.parentElement.scrollTo({ left: b.offsetLeft - (b.parentElement.clientWidth - b.offsetWidth) / 2, behavior: suave });
     }));
     addEventListener('lumio:negocio', vestirNombre);
     campoNombre.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); campoNombre.blur(); } });
 
-    // Primer uso de los precios en esta visita (para el panel; no se guarda nada en el aparato)
-    let usado = false;
-    const usar = e => {
-      if (usado || !e.isTrusted) return;   // solo lo que toca una persona, no lo que dispara el código
-      usado = true;
-      setTimeout(() => anotar('configurador', { pack: ejemplos.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.es || '' }), 0);
-    };
-    config.addEventListener('change', e => { if (e.target.closest('.op')) usar(e); });
-    config.addEventListener('click', e => { if (e.target.closest('[data-ejemplo], [data-cambiar], [data-completar], [data-oficio], .op')) usar(e); });
-
-    const pintar = nueva => {
-      const ro = esRo();
-      const nombre = b => b.dataset[ro ? 'ro' : 'es'];
-      let sueltas = 0;
-      const elegidas = [];
-      for (const e of entradas) {
-        config.classList.toggle(`con-${e.value}`, e.checked);
-        if (!e.checked) continue;
-        sueltas += +e.dataset.precio;
-        elegidas.push(e);
-      }
-      // Lo más barato: todo suelto o un pack más lo que se salga de él
-      const marcadas = new Set(elegidas.filter(e => !e.disabled).map(e => e.value));
-      let suma = sueltas, pack = null;
-      for (const b of ejemplos) {
-        const suyas = new Set(b.dataset.marca.split(' '));
-        const fuera = elegidas.filter(e => !e.disabled && !suyas.has(e.value)).reduce((t, e) => t + +e.dataset.precio, 0);
-        if (+b.dataset.precio + fuera < suma) { suma = +b.dataset.precio + fuera; pack = b; }
-      }
-      // El pack se ve encendido solo si lo elegido es exactamente el pack
-      const exacto = ejemplos.find(b => { const m = b.dataset.marca.split(' '); return m.length === marcadas.size && m.every(x => marcadas.has(x)); });
-      ejemplos.forEach(o => o.setAttribute('aria-pressed', o === exacto));
-      cambiar.forEach(o => o.setAttribute('aria-pressed', o.dataset.cambiar === exacto?.dataset.ejemplo));
-      config.dataset.packVer = exacto?.dataset.ejemplo || 'medida';
-      config.dataset.calle = suma > 290 ? 'toda' : 'local';   // cuanto más lleva la web, más luces en la calle
-      if (plazos) plazos.textContent = ro ? `Și în 2 plăți de ${miles(Math.ceil(suma / 2))}.` : `También en 2 pagos de ${miles(Math.ceil(suma / 2))}.`;
-      const menos = sueltas - suma >= 100 ? sueltas - suma : 0;
-      ahorros.forEach(a => { a.hidden = !menos; a.textContent = ro ? `Economisești ${miles(menos)}` : `Ahorras ${miles(menos)}`; });
-      if (menos) {
-        const tachado = document.createElement('s');
-        tachado.textContent = miles(sueltas);
-        detalle.replaceChildren(ro ? 'separat ' : 'por separado ', tachado);
-      } else detalle.textContent = exacto ? exacto.dataset[ro ? 'resumenRo' : 'resumenEs'] : (ro ? 'Pe măsura ta' : 'A tu medida');
-      // Qué trae: las páginas en una línea y cada pieza en la suya
-      const pags = elegidas.filter(e => e.name === 'pagina');
-      const linea = (titulo, resto, k) => {
-        const li = document.createElement('li'), span = document.createElement('span'), b = document.createElement('b');
-        li.innerHTML = '<svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
-        b.textContent = titulo; span.append(b);
-        if (resto) { const s = document.createElement('small'); s.textContent = resto; span.append(s); }
-        if (k) li.dataset.k = k;
-        li.append(span);
-        return li;
-      };
-      // La Premium se cuenta desde la Completa: solo lo que añade
-      const base = exacto?.dataset.ejemplo === 'premium' ? ejemplos.find(b => b.dataset.ejemplo === 'completa') : null;
-      const deBase = new Set(base?.dataset.marca.split(' '));
-      trae.replaceChildren(
-        base ? linea(ro ? 'Tot ce are Completă' : 'Todo lo de la Completa', [ro ? `${pags.length} pagini` : `${pags.length} páginas`, ...elegidas.filter(e => e.name === 'pieza' && deBase.has(e.value)).map(nombre)].join(', ')) : linea(pags.length === 1 ? (ro ? '1 pagină' : '1 página') : (ro ? `${pags.length} pagini` : `${pags.length} páginas`), pags.map(nombre).join(', ')),
-        ...elegidas.filter(e => e.name === 'pieza' && !deBase.has(e.value)).map(e => linea(nombre(e), '', e.value)));
-      // Si al pack le falta algo, por el mismo precio se puede tener entero
-      const faltan = pack ? pack.dataset.marca.split(' ').filter(x => !marcadas.has(x)) : [];
-      pistas.forEach(pista => {
-        pista.hidden = !faltan.length;
-        if (!faltan.length) return;
-        const nombres = faltan.map(x => entradas.find(e => e.value === x)).filter(Boolean).map(nombre).join(', ');
-        pista.firstChild.textContent = ro ? `La același preț, pachetul ${nombre(pack)} include și: ${nombres}.` : `Por el mismo precio, el pack ${nombre(pack)} incluye también: ${nombres}.`;
-        pista.lastChild.textContent = ro ? 'Adaugă' : 'Añadir';
-        pista.lastChild.dataset.completar = pack.dataset.ejemplo;
-      });
-      // La diferencia salta junto al total
-      if (total !== null && suma !== total && !quieto) {
-        saltos.forEach(salto => {
-          salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
-          salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
-        });
-      }
-      config.classList.toggle('largo', suma > 999);
-      contar(total, suma);
-      total = suma;
-      // Mensaje de WhatsApp y resumen para el formulario de la demo, con lo elegido
-      const listaEs = exacto ? `Pack ${exacto.dataset.es}` : elegidas.map(e => e.dataset.es).join(', ');
-      const listaRo = exacto ? `Pachetul ${exacto.dataset.ro}` : elegidas.map(e => e.dataset.ro).join(', ');
-      if (pedir) {
-        pedir.dataset.hablar = `Hola, quiero una web así: ${listaEs}. Total: ${miles(suma)}. ¿Lo hablamos?`;
-        pedir.dataset.hablarRo = `Bună, vreau un site așa: ${listaRo}. Total: ${miles(suma)}. Putem vorbi?`;
-      }
-      try {
-        sessionStorage.setItem('lumio-web', `${listaEs} (${miles(suma)})`);
-        sessionStorage.setItem('lumio-pack', JSON.stringify({ pack: (exacto || pack)?.dataset.ejemplo || '', exacto: !!exacto, es: listaEs, ro: listaRo, total: miles(suma) }));
-      } catch {}
-      // La muestra enseña lo nuevo: una página se abre; una pieza, en Inicio y bajando hasta ella
-      if (!nueva) { ir(config.dataset.ver, false); return; }
-      if (paginas.includes(nueva)) { ir(nueva); return; }
-      const pieza = $(`[data-pieza="${nueva}"]`, config);
-      if (config.dataset.ver !== 'inicio' || !pieza) ir('inicio');
-      if (pieza) {
-        pieza.classList.remove('recien'); void pieza.offsetWidth; pieza.classList.add('recien');
-        moverPieza = setTimeout(() => sitio.scrollTo({ top: dentro(pieza) - $('.cv-nav', sitio).offsetHeight, behavior: suave }), 80);
-      }
-    };
-    entradas.forEach(e => e.addEventListener('change', () => {
-      parar();
-      if (!e.checked && config.dataset.ver === e.value) ir('inicio');
-      pintar(e.checked ? e.value : null);
-    }));
-    // Un pack marca su lista y la muestra se pasea por lo que trae
-    ejemplos.forEach(b => b.addEventListener('click', () => {
-      const marca = new Set(b.dataset.marca.split(' '));
-      entradas.forEach(e => { if (!e.disabled) e.checked = marca.has(e.value); });
-      ir('inicio');
-      pintar(null);
-      recorrer();
-    }));
-    cambiar.forEach(b => b.addEventListener('click', () => $(`[data-ejemplo="${b.dataset.cambiar}"]`, config)?.click()));
-    $$('[data-completar]', config).forEach(b => b.addEventListener('click', () => $(`[data-ejemplo="${b.dataset.completar}"]`, config)?.click()));
-    // El menú de la muestra se puede tocar para ir de una página a otra
-    $$('[data-ir]', config).forEach(b => b.addEventListener('click', () => ir(b.dataset.ir)));
-    const aparatos = $$('[data-aparato]', config);
-    aparatos.forEach(b => b.addEventListener('click', () => {
-      aparatos.forEach(o => o.setAttribute('aria-pressed', o === b));
-      config.classList.toggle('movil', b.dataset.aparato === 'movil');
-      recorrer();
-    }));
-
-    // Pantalla completa: «editando» (muestra y opciones) u «hoja» (solo la muestra, en el móvil).
-    // El botón Atrás del teléfono, Esc y las X vuelven a los precios.
-    let antes = null;
-    const resto = [...$$('.cabecera, .pie, .atajo'), ...$$('#contenido > *').filter(s => !s.contains(config)), ...$$('.pr-cabeza, .pr-tuya, .pr-panel, .pr-pagos', config)];
-    const cerrar = () => {
-      const m = modo();
-      if (!m) return;
-      config.classList.remove(m);
-      raiz.classList.remove('hoja-abierta');
-      resto.forEach(e => { e.inert = false; });
-      sitio.scrollTop = 0;
-      ir('inicio');
-      antes?.focus?.({ preventScroll: true });
-    };
-    const volver = () => { if (history.state?.lumio) history.back(); else cerrar(); };
-    $$('[data-abrir]', config).forEach(b => b.addEventListener('click', () => {
-      antes = b;
-      parar();
-      saltos.forEach(x => x.classList.remove('va'));
-      config.classList.add(b.dataset.abrir);
-      raiz.classList.add('hoja-abierta');
-      resto.forEach(e => { e.inert = true; });
-      history.pushState({ lumio: b.dataset.abrir }, '');
-      $(b.dataset.abrir === 'hoja' ? '.hoja-seguir' : '.editor-cerrar', config).focus({ preventScroll: true });
-    }));
-    $$('[data-cerrar]', config).forEach(b => b.addEventListener('click', volver));
-    addEventListener('popstate', cerrar);
-    addEventListener('keydown', e => { if (e.key === 'Escape' && modo()) volver(); });
-    matchMedia('(max-width: 900px)').addEventListener('change', () => { if (modo() === 'hoja') volver(); });
-    // Editor: atajos a cada grupo de opciones
-    const lista = $('.config-opciones', config);
-    const grupos = $$('fieldset', lista), atajos = $$('.editor-grupos button', lista);
-    const barra = $('.editor-grupos', lista);
-    lista.addEventListener('scroll', () => {
-      const y = lista.scrollTop + barra.offsetHeight + 40, fin = lista.scrollTop + lista.clientHeight >= lista.scrollHeight - 4;
-      const actual = fin ? grupos.length - 1 : grupos.reduce((a, g, i) => (g.offsetTop <= y ? i : a), 0);
-      atajos.forEach((b, i) => b.setAttribute('aria-pressed', i === actual));
-    }, { passive: true });
-    atajos.forEach((b, i) => b.addEventListener('click', () => lista.scrollTo({ top: grupos[i].offsetTop - barra.offsetHeight - 8, behavior: suave })));
-
-    addEventListener('lumio:idioma', () => { vestir(); pintar(null); });
+    addEventListener('lumio:idioma', () => { vestir(); pintar(); });
     vestir();
-    pintar(null);
+    pintar();
   }
 
   // «Más información» de cada plan: abre su ventana; se cierra con la X, Esc o tocando fuera

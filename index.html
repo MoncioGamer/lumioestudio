@@ -549,32 +549,6 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .nota{font-size:13px;opacity:.75;margin-top:14px}
 .precios{background:linear-gradient(#fff 30%,#ecebe9)}
 .titulo-fila{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
-.config-der{grid-area:der;position:sticky;top:96px;min-width:0}
-.config-ejemplos{margin-bottom:30px}
-.config-ejemplos p{font-size:14px;color:var(--gris);margin-bottom:10px}
-.config-ejemplos div{display:flex;flex-wrap:wrap;gap:8px}
-.config-ejemplos button,.config-mandos button{font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:99px;border:1.5px solid rgba(17,17,17,.14);background:#fff;color:var(--tinta);cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
-.config-ejemplos button:hover,.config-mandos button:hover{border-color:var(--tinta)}
-.config-ejemplos button[aria-pressed=true],.config-mandos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
-.config-opciones fieldset{border:0;display:grid;gap:8px;min-width:0}
-.config-opciones fieldset+fieldset{margin-top:30px}
-.config-opciones legend{display:flex;align-items:center;gap:10px;width:100%;font-size:15px;font-weight:600;margin-bottom:12px}
-.config-opciones legend span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tinta);color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
-.config-opciones legend small{margin-left:auto;font-size:13px;font-weight:500;color:var(--gris)}
-.op{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 16px;border:1.5px solid rgba(17,17,17,.1);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
-.op input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.op:hover{border-color:rgba(17,17,17,.32)}
-.op:has(input:checked){border-color:var(--tinta)}
-.op:has(input:focus-visible){outline:3px solid var(--naranja);outline-offset:2px}
-.op:has(input:disabled){cursor:default;border-color:rgba(17,17,17,.1);background:#faf9f7}
-.op-marca{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(17,17,17,.28);transition:background-color .2s ease,border-color .2s ease}
-.op-marca .check{width:14px;height:14px;fill:none;stroke:var(--tinta);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:15;stroke-dashoffset:15;transition:stroke-dashoffset .3s ease}
-.op:has(input:checked) .op-marca{background:var(--naranja);border-color:var(--naranja)}
-.op:has(input:checked) .check{stroke-dashoffset:0}
-.op:has(input:disabled) .op-marca{background:#e9e7e3;border-color:#e9e7e3}
-.op-texto b{display:block;font-size:16px;font-weight:600;line-height:1.3}
-.op-texto small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:var(--gris)}
-.op-precio{font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pack{--arriba:14px;position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:calc(var(--arriba) + 2px) 14px 14px;border:1.5px solid rgba(17,17,17,.12);border-radius:18px;overflow:hidden;background:#fff;color:var(--tinta);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
 .pack:hover{transform:translateY(-2px);border-color:rgba(17,17,17,.4)}
 .pack[aria-pressed=true]{border-color:var(--tinta);box-shadow:0 16px 30px -22px rgba(17,17,17,.55)}
@@ -605,145 +579,6 @@ html.js .comparador:not(.cargada) .a-revela{clip-path:inset(0 0 100% 0)}
 .pack-premium .pack-precio small{color:rgba(255,255,255,.5)}
 .pack-premium .pack-antes{color:rgba(255,255,255,.45)}
 .pack:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(249,87,34,.35)}
-.ct-pista{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(249,87,34,.14);font-size:13px;line-height:1.4}
-.ct-pista[hidden]{display:none}
-.ct-pista button{padding:7px 12px;border:0;border-radius:99px;background:var(--naranja);color:#fff;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
-.cv-idiomas{position:absolute;top:calc(100% + 10px);right:14px;display:none;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px -8px rgba(0,0,0,.4);font-size:11px;color:#888;white-space:nowrap}
-.cv-idiomas b{color:#111}
-.config.con-idiomas .cv-idiomas{display:inline-flex}
-.cv-ampliar,.hoja-seguir,.hoja-packs{display:none}
-.config-mandos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
-.config-mandos small{margin-left:auto;font-size:13px;color:var(--gris)}
-.config-vista{margin-inline:auto;max-width:100%;border-radius:18px;overflow:hidden;background:#fff;border:1px solid rgba(17,17,17,.1);box-shadow:0 40px 80px -44px rgba(17,17,17,.4);transition:max-width .6s cubic-bezier(.2,.8,.2,1),border-radius .6s ease}
-.config.movil .config-vista{max-width:340px;border-radius:30px;border:8px solid var(--tinta)}
-.cv-barra{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f3f2f0;border-bottom:1px solid rgba(17,17,17,.06)}
-.cv-barra>i{width:9px;height:9px;border-radius:50%;background:#d8d5d0;flex:none}
-.cv-url{flex:1;min-width:0;margin-left:10px;padding:4px 12px;border-radius:99px;background:#fff;font-size:12px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cv-url span{color:var(--tinta)}
-html.hoja-abierta,html.hoja-abierta body{overflow:hidden}
-.cv-muestra{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--tinta);color:#fff;flex:none}
-.config.movil .cv-barra>i{display:none}
-.cv-pantalla{position:relative;height:clamp(460px,64vh,600px)}
-.cv-sitio{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;container-type:inline-size;font-size:13px;line-height:1.45;color:#1a1a1a}
-.cv-sitio::-webkit-scrollbar{display:none}
-.cv-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 18px;background:#fff;border-bottom:1px solid rgba(0,0,0,.06)}
-.cv-nav .p-marca,.cv-pie .p-marca{font-size:14px}
-.cv-nav-cta{order:3}
-.cv-menu{order:2;display:flex;min-width:0}
-.cv-menu button{flex:none;font:inherit;font-size:12px;color:#444;background:none;border:0;padding:5px 7px;border-radius:7px;cursor:pointer;white-space:nowrap;max-width:140px;overflow:hidden;transition:max-width .5s cubic-bezier(.2,.8,.2,1),padding .5s ease,opacity .35s ease,background-color .2s ease}
-.cv-menu button:hover{background:#f3f2f0}
-.config:not(.con-servicios) [data-ir=servicios],.config:not(.con-sobre) [data-ir=sobre],.config:not(.con-faq) [data-ir=faq],.config:not(.con-contacto) [data-ir=contacto]{max-width:0;padding-inline:0;opacity:0;pointer-events:none}
-.config[data-ver=inicio] [data-ir=inicio],.config[data-ver=servicios] [data-ir=servicios],.config[data-ver=sobre] [data-ir=sobre],.config[data-ver=faq] [data-ir=faq],.config[data-ver=contacto] [data-ir=contacto]{font-weight:700;color:#111;box-shadow:inset 0 -2px 0 var(--marca)}
-.cv-nav-cta,.cv-boton{display:inline-block;padding:7px 13px;border-radius:99px;background:var(--marca);color:var(--marca-t);font-size:12px;font-weight:700;white-space:nowrap}
-.cv-pag{display:none;flex-direction:column;min-height:calc(100% - 57px)}
-.cv-pag>.cv-pie{margin-top:auto}
-.config[data-ver=inicio] [data-pag=inicio],.config[data-ver=servicios] [data-pag=servicios],.config[data-ver=sobre] [data-pag=sobre],.config[data-ver=faq] [data-pag=faq],.config[data-ver=contacto] [data-pag=contacto]{display:flex;animation:cv-pag .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes cv-pag{from{opacity:0;transform:translateX(14px)}}
-.cv-portada{position:relative;display:grid;align-items:end;min-height:230px;overflow:hidden;color:#fff}
-.cv-portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cv-portada::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(0,0,0,.66))}
-.cv-portada>div{position:relative;z-index:2;max-width:340px;padding:22px 20px}
-.cv-portada small{font-size:11px;font-weight:600;opacity:.85}
-.cv-portada b{display:block;margin:4px 0 6px;font-size:24px;line-height:1.08;letter-spacing:-.02em}
-.cv-portada p{margin-bottom:12px;font-size:12.5px;opacity:.9}
-.cv-garantias{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:11px 18px;background:#111;color:#fff;font-size:11.5px;font-weight:600}
-.cv-garantias li{display:flex;align-items:center;gap:6px}
-.cv-garantias .check{width:12px;height:12px;fill:none;stroke:var(--marca);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.cv-llamada{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin:4px 18px 22px;padding:18px;border-radius:14px;background:var(--marca);color:var(--marca-t)}
-.cv-llamada b{display:block;font-size:16px;letter-spacing:-.01em}
-.cv-llamada small{font-size:11.5px;opacity:.8}
-.cv-oscuro{background:#111;color:#fff}
-.config:not(.con-servicios):not(.con-sobre):not(.con-faq):not(.con-contacto) :is(.cv-menu,.config-mandos small){display:none}
-.cv-cabeza{padding:26px 18px 18px;background:#f6f5f2}
-.cv-cabeza small{font-size:11px;font-weight:600;color:#8a6d00}
-.cv-cabeza b{display:block;margin:2px 0 4px;font-size:24px;line-height:1.1;letter-spacing:-.02em}
-.cv-cabeza p{font-size:12.5px;color:#555}
-.cv-bloque{padding:20px 18px;border-top:1px solid rgba(0,0,0,.05)}
-.cv-cabeza+.cv-bloque{border-top:0}
-.cv-bloque h5{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;font-size:15px;font-weight:700;letter-spacing:-.01em}
-.cv-tarjetas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cv-tarjetas li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:#f6f5f2}
-.cv-tarjetas b{font-size:12.5px}
-.cv-tarjetas span{font-size:11.5px;color:#666}
-.cv-servicios{list-style:none;display:grid;gap:10px;margin-bottom:16px}
-.cv-servicios li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.07)}
-.cv-num{font-size:11px;font-weight:700;color:#a16207}
-.cv-servicios b{font-size:14px}
-.cv-servicios p{font-size:12px;color:#555}
-.cv-desde{font-size:12px;font-weight:700;white-space:nowrap}
-.cv-galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.cv-galeria figure{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#eee}
-.cv-galeria img{width:100%;height:100%;object-fit:cover}
-.cv-galeria figcaption{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.92);font-size:10px;font-weight:600}
-.cv-sobre{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center}
-.cv-sobre-foto{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--marca);color:var(--marca-t);font-size:22px;font-weight:800}
-.cv-sobre p{font-size:13px;color:#333}
-.cv-valores,.cv-datos{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cv-valores li,.cv-datos li{display:grid;gap:2px;padding:12px;border-radius:10px;background:#f6f5f2}
-.cv-valores b,.cv-datos b{font-size:13px}
-.cv-valores span,.cv-datos small{font-size:11.5px;color:#666}
-.cv-faq{list-style:none}
-.cv-faq li{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.08)}
-.cv-faq b{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
-.cv-faq i{position:relative;width:12px;height:12px;flex:none;margin-top:3px}
-.cv-faq i::before,.cv-faq i::after{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#111;border-radius:2px}
-.cv-faq i::after{transform:rotate(90deg)}
-.cv-faq .abierta i::after{transform:none}
-.cv-faq p{margin-top:6px;font-size:12.5px;color:#555}
-.cv-pieza{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
-.cv-pieza>div{min-height:0;overflow:hidden}
-.config.con-resenas [data-pieza=resenas],.config.con-reservas [data-pieza=reservas],.config.con-formulario [data-pieza=formulario],.config.con-maps [data-pieza=maps]{grid-template-rows:1fr;opacity:1}
-.cv-pieza.recien .cv-bloque{animation:cv-recien 1.8s ease}
-.config:not(.con-resenas) [data-hueco=resenas],.config:not(.con-formulario) [data-hueco=formulario],.config:not(.con-maps) [data-hueco=maps]{grid-template-rows:1fr;opacity:1}
-.config:not(.con-servicios):not(.con-sobre):not(.con-faq):not(.con-contacto) :is(.cv-garantias,.cv-bloque-recientes){display:none}
-@keyframes cv-recien{from{background:rgba(249,87,34,.13)}to{background:rgba(249,87,34,0)}}
-.cv-nota{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#f6f5f2;font-size:12px;font-weight:600}
-.cv-estrellas{color:#f5a524;font-size:11px;letter-spacing:1px}
-.cv-resenas{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.cv-resenas li{padding:10px 12px;border:1px solid rgba(0,0,0,.08);border-radius:10px}
-.cv-resenas p{margin:4px 0;font-size:12px}
-.cv-resenas small{font-size:11px;font-weight:600;color:#777}
-.cv-reserva{display:grid;justify-items:start;gap:10px}
-.cv-dias,.cv-horas{display:flex;flex-wrap:wrap;gap:6px}
-.cv-dias span{display:grid;place-items:center;width:44px;padding:6px 0;border:1px solid rgba(0,0,0,.1);border-radius:10px;font-size:13px;font-weight:700}
-.cv-dias small{font-size:10px;font-weight:500;color:#777}
-.cv-dias .sel{background:#111;border-color:#111;color:#fff}
-.cv-dias .sel small{color:#bbb}
-.cv-horas span{padding:5px 10px;border:1px solid rgba(0,0,0,.12);border-radius:99px;font-size:12px}
-.cv-horas .sel{background:var(--marca);border-color:var(--marca);color:var(--marca-t);font-weight:700}
-.cv-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cv-form>span:not(.cv-boton){padding:9px 10px;border:1px solid rgba(0,0,0,.14);border-radius:8px;font-size:12px;color:#888}
-.cv-form .cv-area{grid-column:1/-1;height:58px}
-.cv-form .cv-boton{grid-column:1/-1;justify-self:start}
-.cv-mapa{position:relative;height:180px;border-radius:12px;overflow:hidden}
-.cv-mapa svg{position:absolute;inset:0;width:100%;height:100%}
-.cv-pin{position:absolute;left:58%;top:22%;width:22px;height:22px;border-radius:50% 50% 50% 0;background:#ea4335;transform:rotate(-45deg);box-shadow:0 3px 6px rgba(0,0,0,.25)}
-.cv-pin::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
-.cv-ficha{position:absolute;left:10px;bottom:10px;display:grid;gap:2px;max-width:min(260px,calc(100% - 20px));padding:10px 12px;border-radius:10px;background:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);font-size:11.5px}
-.cv-ficha b{font-size:13.5px}
-.cv-abierto{color:#188038}
-.cv-ficha-botones{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.cv-ficha-botones i{padding:3px 8px;border:1px solid #dadce0;border-radius:99px;font-style:normal;font-size:11px;color:#1a73e8}
-.cv-pie{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px 22px;background:#141414;color:#ccc;font-size:11.5px}
-.cv-pie .p-marca{margin-right:0;color:#fff}
-.cv-wa{position:absolute;right:14px;bottom:14px;z-index:3;display:flex;flex-direction:row-reverse;align-items:center;gap:8px;pointer-events:none;opacity:0;transform:scale(.4);transform-origin:90% 90%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
-.cv-wa svg{width:48px;height:48px;padding:9px;border-radius:50%;background:#25d366;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
-.cv-wa em{padding:7px 11px;border-radius:12px 12px 2px 12px;background:#fff;color:#111;font-size:12px;font-style:normal;font-weight:600;box-shadow:0 6px 16px -6px rgba(0,0,0,.3);opacity:0;transform:translateX(6px);transition:opacity .35s ease .35s,transform .35s ease .35s}
-.config.con-whatsapp .cv-wa{opacity:1;transform:none}
-.config.con-whatsapp .cv-wa em{opacity:1;transform:none}
-.config.movil .cv-wa em{display:none}
-@container (max-width:560px){
-  .cv-menu{order:4;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -6px}
-  .cv-menu::-webkit-scrollbar{display:none}
-  .cv-tarjetas,.cv-resenas,.cv-valores,.cv-datos{grid-template-columns:minmax(0,1fr)}
-  .cv-recientes figure:nth-child(3){display:none}
-  .cv-garantias{justify-content:flex-start}
-  .cv-galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cv-portada{min-height:200px}
-  .cv-portada b,.cv-cabeza b{font-size:20px}
-  .cv-wa em{display:none}
-}
-@media (prefers-reduced-motion:reduce){.cv-pieza,.cv-menu button,.cv-wa,.cv-wa em,.config-vista{transition:none}.cv-pieza.recien .cv-bloque,.cv-pag,.cv-galeria figure,.ct-lineas li.nueva,.cv-salto.va{animation:none!important}}
 .dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:var(--margen)}
 details{border-bottom:1px solid #ddd}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:26px 0;font-size:clamp(19px,2vw,24px);font-weight:400}
@@ -1435,115 +1270,210 @@ html.precarga .precarga-capa{
   .cabecera{column-gap:4px}
   .cabecera>.idioma button{min-width:30px}
 }
+@property --r{syntax:'<percentage>';inherits:false;initial-value:-20%}
 .seccion.precios{padding:0;contain:none;background:#0b111f;color:#fff}
-.config{position:relative;display:grid;grid-template-columns:minmax(380px,430px) minmax(0,1fr);grid-template-areas:"cabeza tuya" "panel escena" "pagos pagos";gap:0 clamp(36px,5vw,88px);padding:clamp(72px,7vw,104px) var(--margen) clamp(56px,5vw,80px);overflow:hidden}
-.config.editando,.config.hoja{overflow:visible;isolation:auto}
-.pr-fondo{position:absolute;inset:0 0 auto;height:min(100%,1080px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.config{--noche:#121a2b;--raya:rgba(255,255,255,.13);--papel-web:#fff;--letra:#111;--letra-2:#5d5d5d;--linea:rgba(17,17,17,.12);--marca:#111;--marca-t:#fff;--curva:cubic-bezier(.2,.8,.2,1);
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,480px);grid-template-areas:"cabeza atajos" "dentro dentro" "pagos pagos";gap:0 clamp(32px,5vw,80px);align-items:end;padding:clamp(72px,7vw,104px) var(--margen) clamp(56px,5vw,80px)}
+.wz-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pr-fondo{position:absolute;inset:0 0 auto;height:min(100%,1080px);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 .pr-fondo img{position:absolute;right:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 30%}
-.pr-fondo .pr-todos{opacity:0;transition:opacity .9s ease}
+.pr-fondo .pr-todos{opacity:0;transition:opacity 1.2s ease}
 .config[data-calle=toda] .pr-todos{opacity:1}
-.pr-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b111f 14%,rgba(11,17,31,.86) 36%,rgba(11,17,31,.18) 62%,rgba(11,17,31,.3)),linear-gradient(#0b111f,rgba(11,17,31,0) 24%)}
+.pr-fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(#0b111f,rgba(11,17,31,.5) 30%,rgba(11,17,31,.3))}
 .pr-cabeza{grid-area:cabeza;position:relative}
-.pr-cabeza h2{font-size:clamp(38px,4vw,60px);line-height:1.04}
+.pr-cabeza h2{font-size:clamp(38px,4.6vw,68px);line-height:1.02}
 .precios .etiqueta.niebla::before{background:linear-gradient(90deg,rgba(255,255,255,.26),rgba(255,255,255,.14) 45%,rgba(255,255,255,0))}
 .precios .etiqueta.niebla>span{color:#fff}
 .precios .etiqueta.niebla>span::before{background:var(--naranja)}
-.pr-tuya{grid-area:tuya;position:relative;display:grid;gap:12px;align-content:end;justify-items:center;padding-bottom:24px;min-width:0}
-.pr-nombre{display:grid;gap:8px;width:min(420px,100%)}
-.pr-nombre span{font-size:14px;font-weight:500;text-align:center;color:rgba(255,255,255,.86)}
-.pr-nombre input{width:100%;height:52px;padding:0 20px;border:1.5px solid rgba(255,255,255,.34);border-radius:99px;background:rgba(9,14,27,.62);color:#fff;font:inherit;font-size:17px;font-weight:600;text-align:center}
-.pr-nombre input::placeholder{color:rgba(255,255,255,.66);font-weight:400}
-.pr-nombre input:focus{outline:none;border-color:var(--naranja);box-shadow:0 0 0 3px rgba(249,87,34,.35)}
-.pr-oficios{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
-.pr-oficios button{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:99px;background:rgba(9,14,27,.62);color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.pr-oficios button:hover{background:rgba(40,50,75,.9)}
-.pr-oficios button[aria-pressed=true]{background:#fff;color:#111;font-weight:600}
-.pr-escena{grid-area:escena;position:relative;align-self:start;min-width:0}
-.pr-escena::after{content:"";position:absolute;left:8%;right:8%;bottom:-34px;height:64px;border-radius:50%;background:var(--marca);opacity:.5;filter:blur(30px);pointer-events:none;transition:background-color .6s ease}
-.config-der{position:relative;top:auto;z-index:1}
-.cv-portada::before{background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.74))}
-.cv-portada>div{max-width:min(360px,100%)}
-.config-mandos{justify-content:center}
-.config-mandos button{background:rgba(9,14,27,.62);border-color:transparent;color:#fff}
-.config-mandos button[aria-pressed=true]{background:#fff;color:#111}
-.config-vista{border:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}
-.cv-pantalla{height:clamp(500px,68vh,680px)}
-.config.movil .config-vista{max-width:320px;border:0;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 8px #0a0a0b,0 0 0 9px #4a4a50}
-.cv-cabeza small,.cv-num{color:var(--marca-o)}
-.cv-galeria img{transition:none}
-.cv-nav .p-marca{min-width:0;overflow:hidden}
-.cv-nav .p-marca>span{padding-right:.15em;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
-.cv-nav-cta{flex:none}
-@container (min-width:561px){.cv-nav{flex-wrap:nowrap}.cv-menu{margin-left:auto}.cv-menu button{padding-inline:6px}}
-.con-exclusivo .cv-sitio{background:#121110;color:#f3eee4}
-.con-exclusivo .cv-nav{position:sticky;background:rgba(18,17,16,.94);border-color:rgba(255,255,255,.1);color:#fff}
-.con-exclusivo .cv-menu button{color:#cfc8bb}
-.con-exclusivo .cv-menu button:hover{background:rgba(255,255,255,.08)}
-.config.con-exclusivo[data-ver] .cv-menu button{color:#e9e2d5}
-.con-exclusivo .cv-portada{min-height:360px}
-.con-exclusivo .cv-portada b{font-size:clamp(27px,11cqw,38px);font-weight:300;line-height:1;letter-spacing:-.045em}
-.con-exclusivo .cv-portada::before{background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(18,17,16,.96))}
-.con-exclusivo .cv-garantias{background:none;border-top:1px solid rgba(255,255,255,.12)}
-.con-exclusivo .cv-bloque{border-color:rgba(255,255,255,.1);padding-block:26px}
-.con-exclusivo .cv-bloque h5{font-size:22px;font-weight:300;letter-spacing:-.03em}
-.con-exclusivo :is(.cv-tarjetas,.cv-valores,.cv-datos) li{background:none;border:1px solid rgba(255,255,255,.16);border-radius:4px}
-.con-exclusivo :is(.cv-tarjetas span,.cv-valores span,.cv-datos small,.cv-resenas small,.cv-faq p,.cv-cabeza p,.cv-servicios p,.cv-sobre p){color:#b9b2a5}
-.con-exclusivo .cv-galeria{grid-template-columns:repeat(2,minmax(0,1fr))}
-.con-exclusivo .cv-galeria figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
-.con-exclusivo .cv-galeria figure{border-radius:4px}
-.con-exclusivo .cv-galeria figure:nth-child(3){display:block}
-.con-exclusivo .cv-galeria figcaption{color:#111}
-.con-exclusivo .cv-resenas li{border-color:rgba(255,255,255,.16);border-radius:4px}
-.con-exclusivo .cv-nota{background:rgba(255,255,255,.1)}
-.con-exclusivo .cv-dias span,.con-exclusivo .cv-horas span{border-color:rgba(255,255,255,.2)}
-.con-exclusivo .cv-dias .sel{background:#fff;color:#111}
-.con-exclusivo .cv-dias .sel small{color:#666}
-.con-exclusivo .cv-horas .sel{color:var(--marca-t);border-color:var(--marca)}
-.con-exclusivo .cv-form>span:not(.cv-boton){border-color:rgba(255,255,255,.22);color:#a59e91}
-.con-exclusivo .cv-ficha{color:#111}
-.con-exclusivo .cv-cabeza{background:#1b1917}
-.con-exclusivo :is(.cv-cabeza small,.cv-num){color:var(--marca)}
-.con-exclusivo .cv-llamada{border-radius:4px}
-.con-exclusivo .cv-faq i::before,.con-exclusivo .cv-faq i::after{background:#fff}
-.pr-panel{grid-area:panel;position:relative;padding-top:36px}
+.pr-atajos{grid-area:atajos;position:relative;padding-bottom:6px}
+.pr-atajos p{margin-bottom:28px;font-size:18px;line-height:1.45;color:rgba(255,255,255,.86)}
 .pr-packs{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-radius:18px;background:#05080f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.pr-luz{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:13px;background:var(--naranja);box-shadow:0 0 34px -2px rgba(249,87,34,.75);transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .4s ease,box-shadow .4s ease,opacity .3s ease}
-.config[data-pack-ver=premium] .pr-luz{transform:none;background:#ecc77d;box-shadow:0 0 34px -2px rgba(236,199,125,.65)}
+.pr-luz{position:absolute;z-index:0;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:13px;background:var(--naranja);box-shadow:0 0 34px -2px rgba(249,87,34,.75);transform:translateX(100%);transition:transform .5s var(--curva),opacity .3s ease}
+.config[data-pack-ver=premium] .pr-luz{transform:none}
 .config[data-pack-ver=basica] .pr-luz{transform:translateX(200%)}
 .config[data-pack-ver=medida] .pr-luz{opacity:0}
-.pr-pack{position:relative;z-index:1;display:grid;justify-items:center;gap:1px;min-height:72px;align-content:center;padding:8px 4px;border:0;border-radius:13px;background:none;color:#fff;font:inherit;cursor:pointer;transition:color .3s ease}
+.pr-pack{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:1px;min-height:92px;padding:12px 4px 8px;border:0;border-radius:13px;background:none;color:#fff;font:inherit;cursor:pointer;transition:color .3s ease,background-color .2s ease}
+.pr-pack:not([aria-pressed=true]):hover{background:rgba(255,255,255,.08)}
 .pr-pack span{font-size:14px;font-weight:500;opacity:.82}
-.pr-pack b{font-size:23px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-pack b{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-pack small{font-size:12.5px;line-height:1.25;text-align:center;opacity:.72}
 .pr-pack[aria-pressed=true]{color:#130a05}
-.pr-pack[aria-pressed=true] span{opacity:1;font-weight:600}
+.pr-pack[aria-pressed=true] :is(span,small){opacity:1}
+.pr-pack[aria-pressed=true] span{font-weight:600}
 .pr-pack:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-.pr-sello{position:absolute;left:50%;top:-15px;translate:-50% 0;padding:3px 10px;border-radius:99px;background:#fff;color:#111;font-size:12px;font-style:normal;font-weight:600;line-height:1.35;white-space:nowrap}
-.pr-precio{margin-top:26px}
-.pr-cifra{position:relative;display:flex;align-items:baseline;gap:10px;width:fit-content;font-size:clamp(76px,7vw,104px);font-weight:700;line-height:.92;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pr-cifra small{font-size:16px;font-weight:500;letter-spacing:0;color:rgba(255,255,255,.7)}
-.pr-cifra em{position:absolute;right:0;bottom:100%;font-size:17px;font-style:normal;font-weight:700;letter-spacing:0;line-height:1.2;color:var(--naranja);opacity:0;pointer-events:none}
-.pr-cifra em.va{animation:pr-salto 1.1s ease}
-@keyframes pr-salto{0%{opacity:0;transform:translateY(8px)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
-.pr-ahorro{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:32px;margin-top:14px;font-size:15px;color:rgba(255,255,255,.74)}
-.pr-ahorro b{padding:5px 12px;border-radius:99px;background:rgba(249,87,34,.2);color:#ff9166;font-size:15px;font-weight:600}
-.pr-ahorro [hidden],.editor-ahorro[hidden]{display:none}
-.pr-trae{list-style:none;display:grid;gap:2px;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
-.pr-trae li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;margin-inline:-10px;padding:5px 10px;border-radius:10px;font-size:16px;line-height:1.35;transition:background-color .4s ease}
-.pr-trae li.mira{background:rgba(255,255,255,.14)}
-.pr-trae b{font-weight:500}
-.pr-trae small{display:block;font-size:14px;color:rgba(255,255,255,.66)}
-.pr-trae .check{width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--naranja);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.config[data-pack-ver=premium] .pr-trae .check{stroke:#ecc77d}
-.pr-siempre{margin-top:10px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.66)}
-.pr-panel .ct-pista,.editor-pie .ct-pista{margin-top:14px}
-.pr-botones{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px}
-.pr-botones .hablar{margin:0;padding:12px 4px;background:none;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:4px;font-size:15px}
-.pr-botones .hablar:hover{background:none;color:#fff;text-decoration-color:currentColor}
-.pr-medida{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-top:18px;padding:14px 18px;border:1.5px solid rgba(255,255,255,.26);border-radius:18px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
-.pr-medida:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.05)}
-.pr-medida b{display:block;font-size:16px;font-weight:600}
-.pr-medida small{display:block;margin-top:1px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.7)}
-.pr-medida i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:#111;font-size:22px;font-style:normal;line-height:1}
+.pr-sello{position:absolute;left:50%;top:-16px;translate:-50% 0;padding:3px 10px;border-radius:99px;background:#fff;color:#111;font-size:12px;font-style:normal;font-weight:600;line-height:1.35;white-space:nowrap}
+.pr-dentro{grid-area:dentro;position:relative;min-width:0;margin-top:36px}
+.pr-oficios{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pr-oficios button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:rgba(9,14,27,.72);color:#fff;font:inherit;font-size:14.5px;font-weight:500;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.pr-oficios button:hover{background:rgba(40,50,75,.9)}
+.pr-oficios button[aria-pressed=true]{background:#fff;color:#111;font-weight:600}
+.wz{position:relative;border-radius:22px;overflow:hidden;background:var(--noche);box-shadow:0 0 0 1px rgba(255,255,255,.16),0 50px 110px -40px #000,0 0 calc(40px + 130px*var(--brillo,.08)) rgba(255,214,176,calc(.5*var(--brillo,.08)));transition:box-shadow .8s ease;font-size:15px;line-height:1.4;color:var(--letra)}
+.wz-barra{display:flex;align-items:center;gap:7px;padding:11px 18px;background:#05080f}
+.wz-barra>i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);flex:none}
+.wz-url{flex:1;min-width:0;margin-inline:12px;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.09);color:rgba(255,255,255,.86);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-muestra{padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:600}
+.wz-nav,.wz-portada{background:var(--papel-web);transition:background-color .6s ease}
+.wz-nav{display:flex;align-items:center;gap:10px;min-height:64px;padding:8px 28px;border-bottom:1px solid var(--linea)}
+.wz-nav .p-marca{margin:0;font-size:19px}
+.wz-nombre{position:relative;display:flex;align-items:center;flex:0 1 300px;min-width:0}
+.wz-nombre input{width:100%;height:46px;padding:0 38px 0 12px;border:1.5px dashed rgba(17,17,17,.34);border-radius:12px;background:none;color:var(--letra);font:inherit;font-size:18px;font-weight:700;letter-spacing:-.02em;text-overflow:ellipsis;transition:border-color .2s ease}
+.wz-nombre input::placeholder{color:#6d6d6d;font-weight:500}
+.wz-nombre input:hover{border-color:var(--letra)}
+.wz-nombre input:focus{outline:none;border:1.5px solid var(--naranja);box-shadow:0 0 0 3px rgba(249,87,34,.25)}
+.wz-nombre svg{position:absolute;right:13px;width:17px;height:17px;fill:none;stroke:#6d6d6d;stroke-width:1.7;stroke-linejoin:round;pointer-events:none}
+.wz-menu{display:flex;margin-left:auto;font-size:15px;font-weight:500;white-space:nowrap}
+.wz-menu span{max-width:0;opacity:0;overflow:hidden;transition:max-width .6s var(--curva),opacity .4s ease,padding .6s var(--curva)}
+.con-servicios [data-menu=servicios],.con-sobre [data-menu=sobre],.con-faq [data-menu=faq],.con-contacto [data-menu=contacto]{max-width:200px;padding-left:24px;opacity:1}
+.wz-idiomas{display:none;margin-left:16px;padding:6px 12px;border:1px solid var(--linea);border-radius:99px;font-size:13px;color:#777;white-space:nowrap}
+.wz-idiomas b{color:var(--letra)}
+.con-idiomas .wz-idiomas{display:block}
+.wz-portada{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:330px}
+.wz-foto{grid-column:2;grid-row:1;position:relative;overflow:hidden}
+.wz-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wz-texto{grid-column:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding:20px 32px 22px 28px}
+.wz-base{margin-bottom:auto;padding:5px 12px;border-radius:99px;background:rgba(17,17,17,.07);font-size:13px;font-weight:500;color:var(--letra-2)}
+.wz-base b{color:var(--letra);font-variant-numeric:tabular-nums}
+.wz-texto small{margin-top:18px;font-size:15px;font-weight:600;color:var(--letra-2)}
+.wz-titular{margin:6px 0 12px;font-size:clamp(34px,3.5vw,52px);font-weight:700;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.wz-texto>p:not(.wz-base){max-width:36ch;font-size:17px;color:var(--letra-2)}
+.wz-boton{margin-top:16px;padding:14px 24px;border-radius:99px;background:var(--marca);color:var(--marca-t);font-size:15px;font-weight:600}
+.wz-piezas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.pz{position:relative;grid-column:span 3;display:flex;flex-direction:column;min-width:0;min-height:240px;padding:20px 24px 18px;background:var(--papel-web);color:var(--letra);border-top:1px solid var(--linea);box-shadow:1px 0 0 var(--linea);transition:background-color .35s ease}
+.wz-piezas .pz{overflow:hidden}
+.pz:not(.on){cursor:pointer}
+.pz-resenas{grid-column:span 7}.pz-maps{grid-column:span 5}
+.pz-reservas{grid-column:span 5}.pz-formulario{grid-column:span 4}.pz-idiomas{grid-column:span 3}
+.pz-exclusivo,.pz-cambios,.pz-prioridad{grid-column:span 4}
+.pz-noche{position:absolute;inset:0;background:var(--noche);--r:101%;-webkit-mask-image:radial-gradient(circle at var(--foco,60px calc(100% - 42px)),transparent var(--r),#000 calc(var(--r) + 20%));mask-image:radial-gradient(circle at var(--foco,60px calc(100% - 42px)),transparent var(--r),#000 calc(var(--r) + 20%));pointer-events:none}
+.pz.on .pz-noche{animation:pz-abre .9s cubic-bezier(.3,.1,.2,1) var(--d,0s) both}
+@keyframes pz-abre{from{--r:-20%}to{--r:101%}}
+.pz.on .pz-pie{animation:pz-pie .4s ease calc(var(--d,0s) + .22s) both}
+@keyframes pz-pie{from{opacity:0}}
+.pz:not(.on){--papel-web:var(--noche);--letra:#fff;--letra-2:#fff;--linea:rgba(255,255,255,.2);--marca:rgba(255,255,255,.22);--marca-t:#fff}
+.pz:not(.on) .pz-luz{opacity:.36;transition:opacity .25s ease}
+.pz:not(.on):hover .pz-luz{opacity:.6}
+.pz-cabeza{order:-1;position:relative;z-index:1;margin-bottom:14px}
+.pz h4{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#fff;transition:color .3s ease var(--d,0s)}
+.pz-cabeza p{margin-top:4px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.72);transition:color .3s ease var(--d,0s)}
+.pz.on h4{color:var(--letra)}
+.pz.on .pz-cabeza p{color:var(--letra-2)}
+.pz-luz{flex:1;min-height:0;padding-bottom:16px}
+.pz-pie{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.pz-ya{display:none;align-items:center;gap:6px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pz-ya .check{width:17px;height:17px;fill:none;stroke:var(--naranja);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pz.on .pz-ya{display:flex}
+.pz-b{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 18px 4px 4px;border:0;border-radius:99px;background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:17px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.pz-b i{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:var(--naranja);box-shadow:0 0 22px rgba(249,87,34,.6);transition:transform .3s var(--curva)}
+.pz-b i::before,.pz-b i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.4px;margin:-1.2px 0 0 -7px;border-radius:2px;background:#130a05}
+.pz-b i::after{transform:rotate(90deg)}
+.pz:not(.on):hover .pz-b,.pz:not(.on) .pz-b:hover{background:var(--naranja);color:#130a05}
+.pz:not(.on):hover .pz-b i{box-shadow:none}
+.pz-b:active i{transform:scale(.88)}
+.wz-piezas.espera .pz-b i{background:#3a2a2a;box-shadow:none}
+.wz-piezas.llega .pz-b i{animation:pz-lampara .7s linear calc(var(--n)*70ms) backwards}
+@keyframes pz-lampara{0%,18%,34%{background:#3a2a2a;box-shadow:none}10%,26%{background:var(--naranja)}}
+.pz-b:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.pz-pon b{font-weight:700;font-variant-numeric:tabular-nums}
+.pz-pon s{margin-right:7px;font-size:14px;opacity:.7}
+.pz-pon s[hidden],.pz-quita{display:none}
+.pz.on .pz-pon{display:none}
+.pz.on .pz-quita{display:inline}
+.pz.on .pz-b{padding:0 6px 0 14px;flex-direction:row-reverse;gap:6px;background:none;color:var(--letra-2);font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--linea)}
+.pz.on .pz-b i{width:26px;height:26px;background:none;box-shadow:none}
+.pz.on .pz-b i::before{background:currentColor;width:11px;margin-left:-5.5px}
+.pz.on .pz-b i::after{content:none}
+.pz.on .pz-b:hover{color:var(--letra);box-shadow:inset 0 0 0 1.5px var(--letra)}
+.wz-portada .pz-whatsapp{position:absolute;right:20px;bottom:20px;display:grid;grid-template-columns:auto auto;align-items:center;gap:10px 12px;min-height:0;padding:12px 14px;border:0;border-radius:18px;background:rgba(12,19,34,.9);box-shadow:0 16px 40px -14px rgba(0,0,0,.6)}
+.wz-portada .pz-whatsapp.on{background:var(--papel-web)}
+.pz-whatsapp h4{font-size:16px}
+.pz-whatsapp .pz-pie{grid-column:1/-1}
+.wz-wa svg{display:block;width:44px;height:44px;padding:8px;border-radius:50%;background:#25d366;filter:grayscale(1) brightness(.6);transition:filter .5s ease}
+.on .wz-wa svg{filter:none}
+.pz ul{list-style:none}
+.wz-lista{display:grid;grid-template-columns:minmax(0,1fr);font-size:15px}
+.wz-lista li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--linea)}
+.wz-lista li:first-child{border-top:0;padding-top:0}
+.wz-lista b{min-width:0;font-weight:600}
+.wz-lista span{color:var(--letra-2);white-space:nowrap}
+.wz-faq i{position:relative;flex:none;width:11px;height:11px;margin-top:5px;background:linear-gradient(var(--letra),var(--letra)) center/100% 2px no-repeat,linear-gradient(var(--letra),var(--letra)) center/2px 100% no-repeat}
+.wz-sobre{display:grid;gap:12px;font-size:16px}
+.wz-sobre span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--marca);color:var(--marca-t);font-size:26px;font-weight:700}
+.cv-estrellas{font-size:14px;letter-spacing:1px;color:var(--letra)}
+.wz-resenas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;height:100%}
+.wz-nota{display:grid;justify-items:center}
+.wz-nota b{font-size:72px;font-weight:700;line-height:1;letter-spacing:-.06em}
+.wz-resenas ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.wz-resenas li{padding-left:18px;border-left:1px solid var(--linea)}
+.wz-resenas li+li{margin-left:14px}
+.wz-resenas li p{margin:4px 0 6px;font-size:15px}
+.wz-resenas small{font-size:13px;color:var(--letra-2)}
+.pz-maps .wz-mapa{position:absolute;inset:0}
+.wz-mapa svg{width:100%;height:100%}
+.pz-maps:not(.on) .wz-mapa svg{opacity:.35}
+.pz-maps:not(.on) .wz-pin{background:#fff}
+.pz-maps:not(.on) .wz-ficha em{color:inherit}
+.pz-maps .pz-cabeza{width:fit-content;margin:-8px 0 0 -10px;padding:8px 14px;border-radius:12px;transition:background-color .3s ease}
+.pz-maps.on .pz-cabeza{background:var(--papel-web)}
+.pz-maps .pz-pie{margin-top:auto}
+.pz-maps.on .pz-pie{margin-inline:-6px;padding:2px 2px 2px 14px;border-radius:99px;background:var(--papel-web)}
+.wz-pin{position:absolute;left:44%;top:36%;width:30px;height:30px;border-radius:50% 50% 50% 0;background:#111;transform:rotate(-45deg)}
+.wz-pin::after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.wz-ficha{position:absolute;right:20px;top:30%;display:grid;gap:1px;max-width:52%;padding:12px 14px;border-radius:14px;background:var(--papel-web);box-shadow:0 14px 34px -14px rgba(0,0,0,.4);font-size:14px}
+.wz-ficha b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz-ficha em{font-size:13px;font-style:normal;color:#17703a}
+.wz-dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wz-dias span{display:grid;justify-items:center;padding:9px 0;border:1px solid var(--linea);border-radius:12px;font-size:19px;font-weight:700;line-height:1.2}
+.wz-dias small{font-size:12.5px;font-weight:500;color:var(--letra-2)}
+.wz-horas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.wz-horas span{padding:9px 0;border:1px solid var(--linea);border-radius:99px;font-size:14.5px;text-align:center}
+.wz-reserva .sel{background:var(--marca);border-color:var(--marca);color:var(--marca-t)}
+.wz-reserva .sel small{color:inherit;opacity:.8}
+.wz-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wz-form span{padding:11px 13px;border:1px solid var(--linea);border-radius:11px;font-size:14.5px;color:var(--letra-2)}
+.wz-form span:last-child{grid-column:1/-1;min-height:72px}
+.wz-lenguas{display:grid;gap:10px;font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.wz-lenguas p+p{padding-top:10px;border-top:1px solid var(--linea);font-weight:400}
+.wz-tipo{display:flex;align-items:flex-end;gap:10px}
+.wz-tipo b{margin-right:14px;font-size:96px;font-weight:300;line-height:.86;letter-spacing:-.08em}
+.wz-tipo span{width:36px;height:36px;border-radius:50%;background:#111}
+.wz-tipo span:nth-of-type(2){background:#b9a78c}
+.wz-tipo span:nth-of-type(3){background:#f1e8da;box-shadow:inset 0 0 0 1px rgba(17,17,17,.2)}
+.wz-meses{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wz-meses span{display:grid;place-items:center;height:40px;border-radius:9px;background:var(--marca);color:var(--marca-t);font-size:14px;font-weight:600}
+.wz-chat{display:grid;gap:8px;font-size:15px}
+.wz-chat p{width:fit-content;padding:9px 14px;border-radius:16px 16px 16px 4px;background:rgba(17,17,17,.08)}
+.wz-chat p+p{justify-self:end;border-radius:16px 16px 4px;background:var(--marca);color:var(--marca-t)}
+.con-exclusivo{--papel-web:#f1e8da;--letra:#1d1812;--letra-2:#5f5546;--linea:rgba(29,24,18,.2);--marca:#1d1812;--marca-t:#f1e8da}
+.wz-titular,.pz h4{transition:font-size .5s var(--curva),color .3s ease var(--d,0s)}
+.con-exclusivo .wz-titular{font-size:clamp(42px,4.9vw,74px);font-weight:300;letter-spacing:-.06em;line-height:.94}
+.con-exclusivo :is(.wz-boton,.wz-dias span,.wz-horas span,.wz-form span,.wz-meses span,.wz-ficha,.wz-sobre span){border-radius:0}
+.con-exclusivo .pz.on h4{font-size:23px;font-weight:400;letter-spacing:-.035em}
+.con-exclusivo .wz-foto{margin:20px 20px 20px 0}
+.con-exclusivo .wz-portada .pz-whatsapp{right:34px;bottom:34px}
+.pr-cuenta{position:sticky;z-index:20;bottom:18px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 26px;width:min(980px,calc(100% - 48px));margin:20px auto 0;padding:12px 14px 12px 32px;border-radius:26px;background:var(--naranja);color:#130a05;box-shadow:0 24px 60px -18px rgba(0,0,0,.75),0 0 70px -10px rgba(249,87,34,.5)}
+.pr-total{display:flex;align-items:center;gap:22px;min-width:0}
+.pr-cifra{display:flex;align-items:baseline;gap:7px;font-size:64px;font-weight:700;line-height:1;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-cifra small{font-size:15px;font-weight:600;letter-spacing:0}
+.pr-cifra em{position:absolute;left:24px;bottom:calc(100% + 10px);padding:6px 14px;border-radius:99px;background:#fff;color:#111;font-size:19px;font-style:normal;font-weight:700;letter-spacing:-.02em;line-height:1.2;opacity:0;pointer-events:none}
+.pr-cifra em.va{animation:pr-salto 1.3s ease .35s both}
+@keyframes pr-salto{0%{opacity:0;transform:translateY(14px)}18%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.pr-cuenta.late .pr-cifra>span{animation:pr-late .4s var(--curva)}
+@keyframes pr-late{35%{transform:scale(1.07)}}
+.pr-cifra>span{display:inline-block;transform-origin:0 70%}
+.pr-ahorro{display:grid;font-size:15px;line-height:1.3;white-space:nowrap}
+.pr-ahorro span{font-weight:500}
+.pr-ahorro b{font-weight:700}
+.pr-cuenta .hablar{margin:0;padding:12px 0;background:none;color:inherit;font-size:15px;text-decoration:underline;text-decoration-color:rgba(19,10,5,.45);text-underline-offset:4px;white-space:nowrap}
+.pr-cuenta .hablar:hover{text-decoration-color:currentColor}
+.pr-cuenta .hablar svg{display:none}
+.pr-cuenta .hablar:focus-visible,.pr-cuenta .boton:focus-visible{outline:3px solid #130a05;outline-offset:3px;border-radius:99px}
+.pr-cuenta .boton :is(.texto,.flecha){background:#130a05;color:#fff}
+.pr-aviso{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 10px -20px;padding:5px 5px 5px 20px;border-radius:99px;background:rgba(255,255,255,.94);color:#111;font-size:15px;font-weight:600;line-height:1.25;animation:pr-entra .4s var(--curva)}
+.pr-aviso[hidden]{display:none}
+.pr-aviso button{flex:none;min-height:38px;padding:0 18px;border:0;border-radius:99px;background:#130a05;color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pr-aviso button:focus-visible{outline:3px solid var(--naranja);outline-offset:2px}
+@keyframes pr-entra{from{opacity:0;transform:translateY(10px)}}
+.pr-vuela{position:fixed;z-index:60;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#ffd9b0;box-shadow:0 0 0 5px var(--naranja),0 0 46px 14px rgba(249,87,34,.75);pointer-events:none}
 .pr-pagos{grid-area:pagos;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px clamp(28px,4vw,64px);align-items:start;margin-top:clamp(56px,6vw,88px);padding-top:30px;border-top:1px solid rgba(255,255,255,.18)}
 .pr-pagos-t{font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:-.02em}
 .pr-pagos ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -1552,123 +1482,140 @@ html.precarga .precarga-capa{
 .pr-pagos li span{display:block;margin-top:8px;font-size:16px;line-height:1.35;color:rgba(255,255,255,.82)}
 .pr-pagos-n{grid-column:2;font-size:15px;line-height:1.5;color:rgba(255,255,255,.66)}
 .config:not([data-pack-ver=premium]) .si-premium,.config[data-pack-ver=premium] .no-premium{display:none!important}
-.pr-editor{display:none}
-.config:is(.editando,.hoja) .config-der{position:fixed;z-index:71}
-.config.editando .pr-editor{display:block}
-.editando .config-opciones{position:fixed;z-index:70;inset:0 auto 92px 0;width:min(460px,42vw);overflow-y:auto;overscroll-behavior:contain;padding:0 24px 24px;background:#f6f5f2;color:var(--tinta);animation:editor-entra .45s cubic-bezier(.2,.8,.2,1)}
-.editando .config-der{inset:0 0 0 min(460px,42vw);display:flex;flex-direction:column;justify-content:center;padding:28px clamp(24px,4vw,72px);background:#0b111f;animation:editor-entra .45s cubic-bezier(.2,.8,.2,1)}
-.editando .config-vista{width:100%}
-.editando .cv-pantalla{height:min(640px,calc(100vh - 190px))}
-@keyframes editor-entra{from{opacity:0;transform:translateY(26px)}}
-.editor-grupos{position:sticky;top:0;z-index:2;display:flex;gap:6px;margin:0 -24px;padding:14px 24px 10px;background:#f6f5f2}
-.editor-grupos button{flex:1;min-height:42px;border:0;border-radius:12px;background:#e8e5df;color:var(--tinta);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
-.editor-grupos button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.config-opciones legend{margin:14px 0 10px;font-size:17px;font-weight:600}
-.config-opciones fieldset+fieldset{margin-top:14px}
-.config-opciones .op{padding:12px 14px;border-radius:14px}
-.editor-pie{position:fixed;z-index:72;left:0;bottom:0;width:min(460px,42vw);min-height:92px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:2px 14px;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:var(--tinta);color:#fff}
-.editor-pie .ct-pista{grid-column:1/-1;margin:0 0 6px}
-.editor-pie .pr-cifra{font-size:36px;letter-spacing:-.04em;gap:7px}
-.editor-pie .pr-cifra small{font-size:13px}
-.editor-pie .pr-cifra em{right:auto;left:0;bottom:calc(100% - 6px);font-size:14px}
-.editor-ahorro{font-size:14px;font-weight:600;color:#ff9166}
-.editor-listo{grid-column:3;min-height:50px;padding:0 26px;border:0;border-radius:99px;background:var(--naranja);color:var(--tinta);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.editor-cerrar{position:fixed;z-index:73;top:18px;right:18px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 8px 24px -8px rgba(0,0,0,.6);cursor:pointer}
-.editor-cerrar svg{width:16px;height:16px}
+@media (min-width:1181px){
+  .pr-oficios{position:absolute;z-index:2;top:0;right:112px;height:52px;margin:0;gap:2px;align-items:center}
+  .pr-oficios button{min-height:36px;padding:0 13px;background:none;font-size:14px;color:rgba(255,255,255,.82)}
+  .wz-barra{height:52px}
+  .wz-url{flex:none;width:clamp(200px,21vw,330px)}
+  .wz-muestra{margin-left:auto}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .pz{padding-inline:18px}
+  .wz-menu{font-size:14px}
+  .con-servicios [data-menu=servicios],.con-sobre [data-menu=sobre],.con-faq [data-menu=faq],.con-contacto [data-menu=contacto]{padding-left:14px}
+  .wz-resenas li:nth-child(3){display:none}
+  .wz-resenas ul{grid-template-columns:1fr 1fr}
+  .pr-cuenta .hablar{display:none}
+  .pr-cuenta{grid-template-columns:minmax(0,1fr) auto}
+}
 @media (max-width:900px){
-  .config{grid-template-columns:minmax(0,1fr);grid-template-areas:"cabeza" "tuya" "escena" "panel" "pagos";gap:0;padding:64px var(--margen) 56px}
+  .config{grid-template-columns:minmax(0,1fr);grid-template-areas:"cabeza" "atajos" "dentro" "pagos";padding:64px 0 52px}
+  .pr-cabeza,.pr-atajos,.pr-pagos{margin-inline:var(--margen)}
   .pr-cabeza .etiqueta{margin-bottom:14px}
-  .pr-cabeza h2{font-size:clamp(34px,10vw,48px)}
-  .pr-fondo{top:150px;height:760px;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 66%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 66%,transparent)}
-  .pr-fondo img{object-position:50% 50%}
-  .pr-fondo::after{background:rgba(11,17,31,.16)}
-  .pr-tuya{gap:10px;padding:20px 0 18px}
-  .pr-nombre span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .pr-nombre input{height:50px}
-  .pr-oficios{flex-wrap:nowrap;justify-content:flex-start;width:calc(100% + 2*var(--margen));max-width:none;overflow-x:auto;overscroll-behavior-x:contain;padding-inline:var(--margen);scrollbar-width:none}
-  .pr-oficios::-webkit-scrollbar{display:none}
-  .pr-oficios button{min-height:42px}
-  .config-mandos{display:none}
-  .pr-escena{--tel:clamp(340px,49svh,430px);height:var(--tel)}
-  .pr-escena::after{left:22%;right:22%;bottom:-22px;height:48px;opacity:.6;filter:blur(22px)}
-  .config:not(.editando,.hoja) .config-der{width:calc(var(--tel)*.56);height:var(--tel);margin-inline:auto}
-  .config-vista,.config.movil .config-vista{display:flex;flex-direction:column;width:auto;max-width:none;height:100%;border:7px solid #0a0a0b;border-radius:38px;box-shadow:0 0 0 1.5px #55555c,0 40px 70px -24px rgba(0,0,0,.9)}
-  .cv-barra{display:none}
-  .cv-pantalla{flex:1;min-height:0;height:auto;padding-top:24px;background:#fff}
-  .con-exclusivo .cv-pantalla{background:#121110}
-  .config:not(.hoja) .cv-pantalla::before{content:"";position:absolute;z-index:6;top:7px;left:50%;width:58px;height:14px;margin-left:-29px;border-radius:99px;background:#0a0a0b}
-  .cv-wa em{display:none}
-  .cv-nav .p-marca{flex:1 1 0}
-  .cv-nav-cta{max-width:54%;overflow:hidden;text-overflow:ellipsis}
-  .config:not(.editando,.hoja) .cv-sitio{zoom:.72;overflow:hidden}
-  .config:not(.editando,.hoja) .cv-wa{zoom:.72}
-  .cv-ampliar{display:flex;align-items:flex-end;justify-content:center;position:absolute;inset:0 -20px -18px;z-index:9;border:0;background:none;font:inherit;cursor:pointer}
-  .cv-ampliar span{display:flex;align-items:center;gap:7px;min-height:38px;padding:0 16px;border-radius:99px;background:#fff;color:#111;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 10px 26px -8px rgba(0,0,0,.7)}
-  .cv-ampliar svg{width:11px;height:11px}
-  .cv-ampliar:focus-visible{outline:none}
-  .cv-ampliar:focus-visible span{outline:3px solid var(--naranja);outline-offset:3px}
-  .pr-panel{padding-top:52px}
-  .pr-pack{min-height:70px}
+  .pr-cabeza h2{font-size:clamp(25px,8vw,48px);line-height:1.08}
+  .pr-atajos{padding:14px 0 0}
+  .pr-atajos p{margin-bottom:26px;font-size:16.5px}
+  .pr-pack{min-height:72px;padding-block:10px 6px}
   .pr-pack b{font-size:clamp(20px,5.8vw,24px)}
-  .pr-precio{margin-top:22px;text-align:center}
-  .pr-cifra{margin-inline:auto;font-size:clamp(82px,26vw,124px)}
-  .config.largo .pr-panel .pr-cifra{font-size:clamp(62px,19.6vw,104px)}
-  .pr-ahorro{justify-content:center;margin-top:12px}
-  .pr-trae{margin-top:16px}
-  .pr-botones{margin-top:18px;gap:6px;justify-content:center}
-  .pr-medida{margin-top:12px}
-  .pr-pagos{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px;padding-top:24px}
+  .pr-pack small{display:none}
+  .pr-dentro{margin-top:18px}
+  .pr-oficios{flex-wrap:nowrap;margin-bottom:12px;padding-inline:var(--margen);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .pr-oficios::-webkit-scrollbar{display:none}
+  .pr-oficios button{min-height:44px}
+  .wz{border-radius:22px 22px 0 0;margin-inline:6px}
+  .wz-barra{padding:8px 14px}
+  .wz-barra>i{display:none}
+  .wz-url{margin:0 10px 0 0}
+  .wz-nav{min-height:62px;padding:8px 14px}
+  .wz-nombre{flex:1}
+  .wz-menu{display:none}
+  .wz-idiomas{margin-left:0;padding-inline:9px}
+  .wz-portada{display:block;min-height:0;background:#111}
+  .wz-foto,.con-exclusivo .wz-foto{position:absolute;inset:0;margin:0}
+  .wz-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.24),rgba(0,0,0,.28) 30%,rgba(0,0,0,.8))}
+  .wz-texto{min-height:252px;padding:14px 16px 78px;color:#fff}
+  .wz-base{background:rgba(255,255,255,.94);color:#444}
+  .wz-base b{color:#111}
+  .wz-texto small,.wz-texto>p:not(.wz-base){color:rgba(255,255,255,.9);font-size:15px}
+  .wz-texto small{margin-top:32px}
+  .wz-texto>p:not(.wz-base){display:none}
+  .wz-titular{margin:4px 0 8px;font-size:clamp(30px,8.6vw,44px)}
+  .con-exclusivo .wz-titular{font-size:clamp(38px,11vw,58px)}
+  .wz-texto .wz-boton{display:none}
+  .wz-portada .pz-whatsapp,.con-exclusivo .wz-portada .pz-whatsapp{left:10px;right:10px;bottom:10px;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:8px 10px}
+  .pz-whatsapp h4{font-size:15.5px}
+  .pz-whatsapp .pz-pie{grid-column:auto}
+  .pz-whatsapp .pz-ya{display:none!important}
+  .wz-wa svg{width:40px;height:40px}
+  .wz-piezas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wz-piezas .pz{grid-column:span 1;min-height:166px;padding:13px 14px 10px}
+  .wz-piezas :is(.pz-resenas,.pz-maps){grid-column:1/-1}
+  .wz{--foco:36px calc(100% - 34px)}
+  .pz-cabeza{margin-bottom:9px}
+  .pz h4{font-size:16.5px}
+  .con-exclusivo .pz.on h4{font-size:18.5px}
+  .pz-cabeza p{font-size:13px}
+  .pz-luz{padding-bottom:8px}
+  .pz-ya{gap:4px;font-size:14px}
+  .pz-ya .check{width:15px;height:15px}
+  .wz-piezas .pz.on .pz-b{padding:0 3px 0 11px;gap:1px;margin-right:-4px}
+  .wz-lista{font-size:14px}
+  .wz-lista li{padding:4px 0}
+  .wz-lista li:nth-child(3){display:none}
+  .wz-lista span{display:none}
+  .wz-lista b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wz-sobre{grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;font-size:13.5px;line-height:1.3}
+  .wz-sobre span{width:40px;height:40px;font-size:19px}
+  .wz-resenas{gap:16px}
+  .wz-nota b{font-size:54px}
+  .wz-resenas ul{grid-template-columns:minmax(0,1fr)}
+  .wz-resenas li:nth-child(n+2){display:none}
+.wz-piezas .pz-maps.on .pz-b{margin-right:0}
+  .pz-maps .wz-ficha{right:12px;top:30%;max-width:56%;padding:9px 12px;font-size:13.5px}
+  .wz-pin{left:26%;top:34%}
+  .wz-ficha em{display:none}
+  .wz-dias{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .wz-dias span{padding:5px 0;border-radius:9px;font-size:16px}
+  .wz-dias span:nth-child(n+4),.wz-horas span:nth-child(n+3){display:none}
+  .wz-horas{grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
+  .wz-horas span{padding:4px 0;font-size:13px}
+  .wz-form{grid-template-columns:1fr;gap:5px}
+  .wz-form span{padding:5px 9px;font-size:13px;border-radius:8px}
+  .wz-form span:last-child{display:none}
+  .wz-lenguas{gap:6px;font-size:14.5px}
+  .wz-lenguas p+p{padding-top:6px}
+  .wz-tipo{gap:5px}
+  .wz-tipo b{margin-right:6px;font-size:54px}
+  .wz-tipo span{width:20px;height:20px}
+  .wz-meses{gap:3px}
+  .wz-meses span{height:23px;border-radius:6px;font-size:12px}
+  .wz-chat{gap:4px;font-size:13px;line-height:1.25}
+  .wz-chat p{padding:5px 10px}
+  .pr-cuenta{bottom:0;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;margin-top:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 16px;border-radius:22px 22px 0 0;box-shadow:0 -18px 44px -14px rgba(0,0,0,.6)}
+  .pr-cuenta .hablar{display:none}
+  .pr-total{display:block}
+  .pr-cifra{font-size:42px}
+  .config.largo .pr-cuenta .pr-cifra{font-size:36px}
+  .pr-cifra small{font-size:13px}
+  .pr-cifra em{left:12px;font-size:17px}
+  .pr-ahorro{margin-top:1px;font-size:13.5px}
+  .pr-ahorro.ahorra span{display:none}
+  .pr-cuenta .boton .flecha{display:none}
+  .pr-cuenta .boton .texto{padding:14px 20px;font-size:15.5px}
+  .pr-aviso{margin:0 -4px 9px -8px;padding:4px 4px 4px 14px;font-size:14px}
+  .pr-pagos{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:34px;padding-top:0;border:0}
   .pr-pagos ol{gap:12px}
   .pr-pagos b{font-size:clamp(25px,7.6vw,38px)}
   .pr-pagos li span{margin-top:6px;font-size:14px}
   .pr-pagos-n{grid-column:1;font-size:14px}
-  .editando{--ver:clamp(200px,40dvh,380px)}
-  .editando .config-der{inset:0 0 auto;width:auto;height:var(--ver);margin:0;padding:0;justify-content:stretch}
-  .editando .config-vista{border:0;border-radius:0;box-shadow:none}
-  .editando .cv-pantalla{padding-top:env(safe-area-inset-top)}
-  .config.editando .cv-pantalla::before{content:none}
-  .editando .cv-ampliar{display:none}
-  .editando .cv-nav{padding-right:70px}
-  .editando .config-opciones{inset:var(--ver) 0 calc(72px + env(safe-area-inset-bottom));width:auto;padding:0 14px 20px}
-  .editor-grupos{margin:0 -14px;padding:10px 14px 8px}
-  .editor-pie{width:100%;min-height:72px;padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  .editor-pie .pr-cifra{margin:0;font-size:30px}
-  .editor-cerrar{top:calc(10px + env(safe-area-inset-top));right:12px;width:42px;height:42px}
-  .op-texto b{font-size:15.5px}
-  .op-texto small{font-size:13px}
-  .config.hoja .config-der{inset:0;width:auto;height:100dvh;background:#fff;animation:editor-entra .4s cubic-bezier(.2,.8,.2,1)}
-  .config.hoja .config-vista{border:0;border-radius:0;box-shadow:none}
-  .config.hoja .cv-pantalla{padding-top:env(safe-area-inset-top)}
-  .config.hoja .cv-pie{padding-bottom:150px}
-  .config.hoja .cv-wa{bottom:138px}
-  .config.hoja .cv-ampliar{display:none}
-  .config.hoja .hoja-packs{position:absolute;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.95);box-shadow:0 10px 28px -10px rgba(0,0,0,.45),0 0 0 1px rgba(17,17,17,.08);transform:translateX(-50%)}
-  .hoja-packs button{min-height:40px;padding:0 15px;border:0;border-radius:99px;background:none;color:#555;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
-  .hoja-packs button[aria-pressed=true]{background:var(--tinta);color:#fff}
-  .config.hoja .hoja-seguir{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;display:flex;align-items:center;gap:10px;min-height:50px;padding:0 8px 0 18px;border:0;border-radius:99px;background:var(--tinta);color:#fff;font:inherit;font-size:15px;font-weight:600;white-space:nowrap;box-shadow:0 14px 34px -8px rgba(0,0,0,.55);transform:translateX(-50%)}
-  .hoja-seguir b{padding:8px 12px;border-radius:99px;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums}
 }
 @media (min-width:601px) and (max-width:900px){
-  .pr-cabeza,.pr-tuya{text-align:center}
-  .pr-cabeza .etiqueta{margin-inline:auto}
-  .pr-oficios{flex-wrap:wrap;justify-content:center;width:100%;padding:0}
-  .pr-panel{width:min(560px,100%);margin-inline:auto}
+  .wz{margin-inline:var(--margen);border-radius:22px}
+  .wz-piezas .pz{min-height:210px;padding:20px 22px 18px}
+  .wz-lista span{display:inline}
+  .wz-texto{min-height:400px}
+  .pr-cuenta{bottom:14px;width:calc(100% - 2*var(--margen));margin-top:14px;padding:12px 14px 12px 24px;border-radius:24px}
 }
-@media (max-width:380px){
-  .editor-pie{gap:2px 8px}
-  .editor-pie .pr-cifra{font-size:26px;gap:4px}
-  .editor-ahorro{font-size:12.5px;line-height:1.25}
-  .editor-listo{padding:0 18px}
+@media (max-width:350px){
+  .pz-b{font-size:15.5px}
+  .wz-piezas .pz{padding-inline:11px}
+  .wz-piezas .pz.on .pz-quita{font-size:13px}
+  .pr-cifra{font-size:36px}
+  .config.largo .pr-cuenta .pr-cifra{font-size:27px;gap:4px}
+  .pr-cifra small{font-size:12px}
+  .pr-cuenta .boton .texto{padding-inline:12px;font-size:14px}
 }
-@media (max-width:900px) and (max-height:520px) and (orientation:landscape){
-  .editando .config-der{inset:0 58% 0 0;height:auto}
-  .editando .config-opciones{inset:0 0 64px 42%}
-  .editando .cv-nav{padding-right:14px}
-  .editor-pie{left:42%;width:58%;min-height:64px;padding-block:6px}
-  .editor-cerrar{top:8px}
-  .editor-grupos{padding-right:64px}
-}
-@media (prefers-reduced-motion:reduce){.pr-luz,.pr-todos,.pr-trae li{transition:none}.editando .config-opciones,.config:is(.editando,.hoja) .config-der{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pz-noche,.pz.on .pz-noche,.pz,.pz *,.pr-luz,.pr-todos,.wz,.wz *{transition:none!important}.pr-aviso{animation:none}}
 .serv-aparte-corto{display:none}
 .mas-proyectos{display:none}
 @media (min-width:901px){
@@ -1948,79 +1895,63 @@ html.precarga .precarga-capa{
 </section>
 
 <section class="seccion precios" id="precios">
-  <div class="config con-contacto con-faq con-formulario con-inicio con-maps con-resenas con-servicios con-sobre con-whatsapp" data-ver="inicio" data-rutas="inicio: servicios:servicios sobre:sobre-nosotros faq:preguntas contacto:contacto" data-pack-ver="completa" style="--marca:#facc15;--marca-t:#1a1400;--marca-o:#a16207">
+  <div class="config con-whatsapp" data-pack-ver="basica">
   <div class="pr-fondo" aria-hidden="true"><img src="img/calle/precios-on.webp?v=da87955c" alt="" width="1600" height="1152" loading="lazy" decoding="async"><img src="img/calle/precios-todos.webp?v=58d9e2f4" alt="" width="1600" height="1152" loading="lazy" decoding="async" class="pr-todos"></div>
   <div class="pr-cabeza">
     <p class="etiqueta niebla"><span>Precios</span></p>
-    <h2>Precio cerrado.<br><em>Pagas al final.</em></h2>
+    <h2>Enciende tu web.<br><em>El precio se suma solo.</em></h2>
   </div>
-  <div class="pr-tuya">
-    <label class="pr-nombre"><span>Mírala con tu nombre</span><input type="text" data-prueba-nombre maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="El nombre de tu negocio"></label>
+  <div class="pr-atajos">
+    <p>Toca el + de lo que quieras, o enciéndela de golpe con un pack.</p>
+    <div class="pr-packs" role="group" aria-label="Packs"><i class="pr-luz" aria-hidden="true"></i><button type="button" class="pr-pack pr-pack-premium" data-ejemplo="premium" data-precio="2500" data-es="Premium" data-ro="Premium" data-marca="cambios contacto exclusivo faq formulario idiomas maps prioridad resenas reservas servicios sobre whatsapp" aria-pressed="false"><span>Premium</span><b>2.500 €</b><small>Todo, con diseño propio</small></button><button type="button" class="pr-pack pr-pack-completa" data-ejemplo="completa" data-precio="590" data-es="Completa" data-ro="Completă" data-marca="contacto faq formulario maps resenas servicios sobre whatsapp" aria-pressed="false"><em class="pr-sello">Te la recomiendo</em><span>Completa</span><b>590 €</b><small>5 páginas + Google</small></button><button type="button" class="pr-pack pr-pack-basica" data-ejemplo="basica" data-precio="290" data-es="Básica" data-ro="De bază" data-marca="whatsapp" aria-pressed="true"><span>Básica</span><b>290 €</b><small>1 página</small></button></div>
+  </div>
+  <div class="pr-dentro">
     <div class="pr-oficios" role="group" aria-label="Tu oficio"><button type="button" data-oficio="reformas" aria-pressed="true">Reformas</button><button type="button" data-oficio="pelu" aria-pressed="false">Peluquería</button><button type="button" data-oficio="dental" aria-pressed="false">Clínica dental</button><button type="button" data-oficio="fisio" aria-pressed="false">Fisioterapia</button><button type="button" data-oficio="taller" aria-pressed="false">Taller mecánico</button><button type="button" data-oficio="piso" aria-pressed="false">Inmobiliaria</button></div>
-  </div>
-  <div class="pr-escena">
-    <div class="config-der" id="config-hoja">
-      <div class="config-mandos" role="group" aria-label="Ver la muestra en"><button type="button" data-aparato="ordenador" aria-pressed="true">Ordenador</button><button type="button" data-aparato="movil" aria-pressed="false">Móvil</button></div>
-      <div class="config-vista" aria-hidden="true">
-  <div class="cv-barra"><i></i><i></i><i></i><span class="cv-url"><span data-dominio data-sin-traducir>brisareformas.es</span><span data-ruta></span></span><span class="cv-muestra">Muestra</span></div>
-  <div class="cv-pantalla">
-    <div class="cv-sitio">
-      <div class="cv-nav"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span data-nombre-web data-sin-traducir>Brisa Reformas</span></span><span class="cv-idiomas" aria-hidden="true"><b>ES</b> · EN</span><span data-of="cta" data-sin-traducir class="cv-nav-cta">Pedir presupuesto</span><nav class="cv-menu"><button type="button" tabindex="-1" data-ir="inicio">Inicio</button><button type="button" tabindex="-1" data-ir="servicios">Servicios</button><button type="button" tabindex="-1" data-ir="sobre">Sobre nosotros</button><button type="button" tabindex="-1" data-ir="faq">Preguntas frecuentes</button><button type="button" tabindex="-1" data-ir="contacto">Contacto</button></nav></div>
-      <div class="cv-pag" data-pag="inicio">
-        <div class="cv-portada"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" decoding="async" loading="lazy" data-foto="0"><div><small data-of="sitio" data-sin-traducir>Reformas · Alicante</small><b data-of="titular" data-sin-traducir>Tu casa reformada, sin sorpresas.</b><p data-of="sub" data-sin-traducir>Cocinas, baños y pisos completos con precio cerrado.</p><span data-of="cta" data-sin-traducir class="cv-boton">Pedir presupuesto</span></div></div>
-        <ul class="cv-garantias"><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Precio claro desde el principio</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Te respondemos hoy</span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span>Abierto los sábados</span></li></ul>
-        <div class="cv-bloque"><h5 data-of="tserv" data-sin-traducir>Lo que hacemos</h5><ul class="cv-tarjetas"><li><b data-of="s0" data-sin-traducir>Cocina completa</b><span data-of="p0" data-sin-traducir>Desde 6.900 €</span></li><li><b data-of="s1" data-sin-traducir>Baño completo</b><span data-of="p1" data-sin-traducir>Desde 4.900 €</span></li><li><b data-of="s2" data-sin-traducir>Piso integral</b><span data-of="p2" data-sin-traducir>Desde 390 €/m²</span></li></ul></div>
-        <div class="cv-bloque cv-bloque-recientes"><h5 data-of="tgal" data-sin-traducir>Obras recientes</h5><div class="cv-galeria cv-recientes"><figure><img src="img/muestras/reformas.webp?v=5be9413c" alt="" loading="lazy" decoding="async" data-foto="0"><figcaption data-of="g0" data-sin-traducir>Cocina · San Blas</figcaption></figure><figure><img src="img/muestras/banos.webp?v=1cb7a376" alt="" loading="lazy" decoding="async" data-foto="1"><figcaption data-of="g1" data-sin-traducir>Baño · San Juan</figcaption></figure><figure><img src="img/muestras/piso.webp?v=7785f2ea" alt="" loading="lazy" decoding="async" data-foto="2"><figcaption data-of="g2" data-sin-traducir>Salón · Centro</figcaption></figure></div></div>
-        <div class="cv-pieza" data-pieza="resenas"><div><div class="cv-bloque"><h5>Lo que dicen en Google <span class="cv-nota">4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span></span></h5><ul class="cv-resenas"><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Trato cercano y el precio que me dijeron.</p><small>Marta G.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Escribí por la noche y por la mañana ya tenía respuesta.</p><small>Luis P.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Todo muy claro desde el primer día. Repetiré.</p><small>Ana R.</small></li></ul></div></div></div>
-        <div class="cv-pieza" data-pieza="reservas"><div><div class="cv-bloque"><h5>Reserva tu cita</h5><div class="cv-reserva"><div class="cv-dias"><span class=""><small>Lun</small>14</span><span class="sel"><small>Mar</small>15</span><span class=""><small>Mié</small>16</span><span class=""><small>Jue</small>17</span><span class=""><small>Vie</small>18</span></div><div class="cv-horas"><span class="">9:00</span><span class="sel">10:30</span><span class="">12:00</span><span class="">16:30</span><span class="">18:00</span></div><span class="cv-boton">Reservar el martes a las 10:30</span></div></div></div></div>
-        <div class="cv-pieza" data-pieza="formulario"><div><div class="cv-bloque"><h5>Cuéntanos qué necesitas</h5><div class="cv-form"><span>Nombre</span><span>Teléfono</span><span class="cv-area">¿En qué te ayudamos?</span><span class="cv-boton">Enviar</span></div></div></div></div>
-        <div class="cv-pieza" data-pieza="maps"><div><div class="cv-bloque"><h5>Así te ven en Google Maps</h5><div class="cv-mapa"><svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><rect width="300" height="120" fill="#e8eef0"/><path d="M0 84 300 60M120 0l30 120M0 30l300 34M230 0l-40 120" stroke="#fff" stroke-width="9" fill="none"/><path d="M40 0v120" stroke="#fde68a" stroke-width="6"/><rect x="190" y="8" width="70" height="38" rx="4" fill="#cfe8d1"/></svg><span class="cv-pin"></span><div class="cv-ficha"><b><span data-nombre-web data-sin-traducir>Brisa Reformas</span></b><span>4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span> · <span data-of="sitio" data-sin-traducir>Reformas · Alicante</span></span><span class="cv-abierto">Abierto · Cierra a las 20:00</span><span class="cv-ficha-botones"><i>Cómo llegar</i><i>Llamar</i><i>Sitio web</i></span></div></div></div></div></div>
-        <div class="cv-llamada"><div><b>¿Hablamos?</b><small>Lun – Sáb · 9:00 – 20:00</small></div><span class="cv-boton cv-oscuro">Llamar · 600 000 000</span></div>
-        <div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span data-nombre-web data-sin-traducir>Brisa Reformas</span></span><span>Lun – Sáb · 9:00 – 20:00</span></div>
-      </div>
-      <div class="cv-pag" data-pag="servicios"><div class="cv-cabeza"><small><span data-nombre-web data-sin-traducir>Brisa Reformas</span></small><b>Servicios</b><p>Con precios claros desde el principio.</p></div><div class="cv-bloque"><ul class="cv-servicios"><li><span class="cv-num">01</span><div><b data-of="s0" data-sin-traducir>Cocina completa</b><p data-of="d0" data-sin-traducir>Muebles, encimera e instalación.</p></div><span data-of="p0" data-sin-traducir class="cv-desde">Desde 6.900 €</span></li><li><span class="cv-num">02</span><div><b data-of="s1" data-sin-traducir>Baño completo</b><p data-of="d1" data-sin-traducir>Ducha, alicatado y mampara.</p></div><span data-of="p1" data-sin-traducir class="cv-desde">Desde 4.900 €</span></li><li><span class="cv-num">03</span><div><b data-of="s2" data-sin-traducir>Piso integral</b><p data-of="d2" data-sin-traducir>Una sola persona al frente.</p></div><span data-of="p2" data-sin-traducir class="cv-desde">Desde 390 €/m²</span></li></ul><span data-of="cta" data-sin-traducir class="cv-boton">Pedir presupuesto</span></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span data-nombre-web data-sin-traducir>Brisa Reformas</span></span><span>Lun – Sáb · 9:00 – 20:00</span></div></div>
-      <div class="cv-pag" data-pag="sobre"><div class="cv-cabeza"><small><span data-nombre-web data-sin-traducir>Brisa Reformas</span></small><b>Sobre nosotros</b><p>Quién te atiende.</p></div><div class="cv-bloque cv-sobre"><div class="cv-sobre-foto" aria-hidden="true" data-inicial data-sin-traducir>B</div><p>Un equipo pequeño: quien te da el precio es quien hace el trabajo.</p></div><div class="cv-bloque"><ul class="cv-valores"><li><b>Precio claro</b><span>Lo sabes antes de empezar</span></li><li><b>Trato directo</b><span>Siempre con la misma persona</span></li><li><b>Cerca de ti</b><span>En tu barrio, de lunes a sábado</span></li></ul></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span data-nombre-web data-sin-traducir>Brisa Reformas</span></span><span>Lun – Sáb · 9:00 – 20:00</span></div></div>
-      <div class="cv-pag" data-pag="faq"><div class="cv-cabeza"><small><span data-nombre-web data-sin-traducir>Brisa Reformas</span></small><b>Preguntas frecuentes</b><p>Lo que casi todo el mundo pregunta antes de llamar.</p></div><div class="cv-bloque"><ul class="cv-faq"><li class="abierta"><b>¿Puedo saber el precio antes?<i></i></b><p>Sí. Te lo decimos por escrito antes de empezar.</p></li><li class=""><b>¿Con cuánta antelación pido cita?<i></i></b></li><li class=""><b>¿Atendéis los sábados?<i></i></b></li></ul></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span data-nombre-web data-sin-traducir>Brisa Reformas</span></span><span>Lun – Sáb · 9:00 – 20:00</span></div></div>
-      <div class="cv-pag" data-pag="contacto"><div class="cv-cabeza"><small><span data-nombre-web data-sin-traducir>Brisa Reformas</span></small><b>Contacto</b><p>Llámanos o ven a vernos.</p></div><div class="cv-bloque"><ul class="cv-datos"><li><small>Teléfono</small><b>600 000 000</b></li><li><small>Dirección</small><b>Calle Mayor, 12</b></li><li><small>Horario</small><b>Lun – Sáb · 9:00 – 20:00</b></li></ul></div><div class="cv-pie"><span class="p-marca" data-logo="reformas"><i class="p-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i><span data-nombre-web data-sin-traducir>Brisa Reformas</span></span><span>Lun – Sáb · 9:00 – 20:00</span></div></div>
+    <div class="wz">
+    <div class="wz-barra" aria-hidden="true"><i></i><i></i><i></i><span class="wz-url"><span data-dominio data-sin-traducir>brisareformas.es</span></span><span class="wz-muestra">Muestra</span></div>
+    <div class="wz-nav">
+      <span class="p-marca" data-logo="reformas" aria-hidden="true"><i class="p-logo"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/><path d="M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0"/></svg></i></span>
+      <label class="wz-nombre"><span class="wz-oculto">El nombre de tu negocio</span><input type="text" data-prueba-nombre maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Escribe tu negocio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 16.5l.8-3.6L13 4.2l2.8 2.8-8.7 8.7z"/></svg></label>
+      <span class="wz-menu" aria-hidden="true"><span data-menu="servicios">Servicios</span><span data-menu="sobre">Sobre nosotros</span><span data-menu="faq">Preguntas frecuentes</span><span data-menu="contacto">Contacto</span></span>
+      <span class="wz-idiomas" aria-hidden="true"><b>ES</b> · EN</span>
     </div>
-    <span class="cv-wa"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2z" fill="#fff"/><path d="M9 8.1c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .6-.3 1.3-.9 1.6-.6.3-1.4.4-3-.3-2-.9-3.4-2.9-3.6-3.2-.2-.3-.9-1.2-.9-2.3 0-1 .5-1.5.7-1.7z" fill="#25d366"/></svg><em>¿Hablamos?</em></span>
-  </div>
-</div>
-      <button type="button" class="cv-ampliar" data-abrir="hoja" aria-controls="config-hoja" aria-label="Ver tu web en grande"><span>Verla en grande<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></span></button>
-      <div class="hoja-packs" role="group" aria-label="Cambiar de pack"><button type="button" data-cambiar="premium" aria-pressed="false">Premium</button><button type="button" data-cambiar="completa" aria-pressed="true">Completa</button><button type="button" data-cambiar="basica" aria-pressed="false">Básica</button></div>
-      <button type="button" class="hoja-seguir" data-cerrar><span aria-hidden="true">←</span>Volver a los precios<b data-total>590 €</b></button>
+    <div class="wz-portada">
+      <div class="wz-foto" aria-hidden="true"><img src="img/muestras/reformas.webp?v=5be9413c" alt="" width="880" height="563" loading="lazy" decoding="async" data-foto="0"></div>
+      <div class="wz-texto"><p class="wz-base">Tu portada <b>290 €</b></p>
+        <small aria-hidden="true"><span data-nombre-web data-sin-traducir>Brisa Reformas</span></small><b data-of="titular" data-sin-traducir class="wz-titular">Tu casa reformada, sin sorpresas.</b><p data-of="sub" data-sin-traducir>Cocinas, baños y pisos completos con precio cerrado.</p><span data-of="cta" data-sin-traducir class="wz-boton">Pedir presupuesto</span></div>
+      <div class="pz pz-whatsapp on" data-pz="whatsapp"><span class="wz-wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2z" fill="#fff"/><path d="M9 8.1c.2-.4.4-.4.6-.4h.5c.2 0 .4 0 .5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.5.9 1.3 1.7 2.3 2.2.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.2.1.4.2.4.4 0 .6-.3 1.3-.9 1.6-.6.3-1.4.4-3-.3-2-.9-3.4-2.9-3.6-3.2-.2-.3-.9-1.2-.9-2.3 0-1 .5-1.5.7-1.7z" fill="#25d366"/></svg></span><h4>Botón de WhatsApp</h4><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>40 €</span><button type="button" class="pz-b" data-pon="whatsapp" data-precio="40" data-es="Botón de WhatsApp" data-ro="Buton de WhatsApp" aria-pressed="true"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s>40 €</s><b>0 €</b></span><span class="pz-quita">Quitar</span></button></div></div>
+    </div>
+    <div class="wz-piezas">
+      <article class="pz pz-servicios" data-pz="servicios"><div class="pz-luz" aria-hidden="true"><ul class="wz-lista"><li><b data-of="s0" data-sin-traducir>Cocina completa</b><span data-of="p0" data-sin-traducir>Desde 6.900 €</span></li><li><b data-of="s1" data-sin-traducir>Baño completo</b><span data-of="p1" data-sin-traducir>Desde 4.900 €</span></li><li><b data-of="s2" data-sin-traducir>Piso integral</b><span data-of="p2" data-sin-traducir>Desde 390 €/m²</span></li></ul></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Servicios</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>50 €</span><button type="button" class="pz-b" data-pon="servicios" data-precio="50" data-es="Servicios" data-ro="Servicii" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>50 €</s><b>50 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-sobre" data-pz="sobre"><div class="pz-luz" aria-hidden="true"><div class="wz-sobre"><span data-inicial data-sin-traducir>B</span><p>Quien te da el precio es quien hace el trabajo.</p></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Sobre nosotros</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>50 €</span><button type="button" class="pz-b" data-pon="sobre" data-precio="50" data-es="Sobre nosotros" data-ro="Despre noi" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>50 €</s><b>50 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-faq" data-pz="faq"><div class="pz-luz" aria-hidden="true"><ul class="wz-lista wz-faq"><li><b>¿Puedo saber el precio antes?</b><i></i></li><li><b>¿Atendéis los sábados?</b><i></i></li><li><b>¿Cuánto tardáis?</b><i></i></li></ul></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Preguntas frecuentes</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>50 €</span><button type="button" class="pz-b" data-pon="faq" data-precio="50" data-es="Preguntas frecuentes" data-ro="Întrebări frecvente" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>50 €</s><b>50 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-contacto" data-pz="contacto"><div class="pz-luz" aria-hidden="true"><ul class="wz-lista"><li><b>600 000 000</b></li><li><b>Calle Mayor, 12</b></li><li><b>Lun – Sáb · 9:00 – 20:00</b></li></ul></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Contacto</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>50 €</span><button type="button" class="pz-b" data-pon="contacto" data-precio="50" data-es="Contacto" data-ro="Contact" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>50 €</s><b>50 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-resenas" data-pz="resenas"><div class="pz-luz" aria-hidden="true"><div class="wz-resenas"><p class="wz-nota"><b>4,9</b><span class="cv-estrellas" aria-hidden="true">★★★★★</span></p><ul><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Trato cercano y el precio que me dijeron.</p><small>Marta G.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Escribí por la noche y por la mañana ya tenía respuesta.</p><small>Luis P.</small></li><li><span class="cv-estrellas" aria-hidden="true">★★★★★</span><p>Todo muy claro desde el primer día. Repetiré.</p><small>Ana R.</small></li></ul></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Reseñas en tu web</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>150 €</span><button type="button" class="pz-b" data-pon="resenas" data-precio="150" data-es="Reseñas en tu web" data-ro="Recenzii pe site" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>150 €</s><b>150 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-maps" data-pz="maps"><div class="pz-luz" aria-hidden="true"><div class="wz-mapa"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice"><rect width="600" height="260" fill="#e9ebee"/><path d="M0 190 600 130M250 0l70 260M0 60l600 78M470 0l-90 260" stroke="#fff" stroke-width="15" fill="none"/><path d="M95 0v260" stroke="#d3d8df" stroke-width="10"/><rect x="395" y="14" width="150" height="74" rx="8" fill="#d5dfd7"/><rect x="120" y="150" width="96" height="60" rx="6" fill="#dcdfe4"/></svg><span class="wz-pin"></span><div class="wz-ficha"><b><span data-nombre-web data-sin-traducir>Brisa Reformas</span></b><span>4,9 <span class="cv-estrellas" aria-hidden="true">★★★★★</span></span><em>Abierto · Cierra a las 20:00</em></div></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Ficha de Google Maps al día</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>290 €</span><button type="button" class="pz-b" data-pon="maps" data-precio="290" data-es="Ficha de Google Maps al día" data-ro="Profil Google Maps la zi" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>290 €</s><b>290 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-reservas" data-pz="reservas"><div class="pz-luz" aria-hidden="true"><div class="wz-reserva"><div class="wz-dias"><span><small>Lun</small>14</span><span class="sel"><small>Mar</small>15</span><span><small>Mié</small>16</span><span><small>Jue</small>17</span><span><small>Vie</small>18</span></div><div class="wz-horas"><span>9:00</span><span class="sel">10:30</span><span>12:00</span><span>16:30</span></div></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Reservas online</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>390 €</span><button type="button" class="pz-b" data-pon="reservas" data-precio="390" data-es="Reservas online" data-ro="Rezervări online" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>390 €</s><b>390 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-formulario" data-pz="formulario"><div class="pz-luz" aria-hidden="true"><div class="wz-form"><span>Nombre</span><span>Teléfono</span><span>¿En qué te ayudamos?</span></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Formulario de contacto</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>60 €</span><button type="button" class="pz-b" data-pon="formulario" data-precio="60" data-es="Formulario de contacto" data-ro="Formular de contact" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>60 €</s><b>60 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-idiomas" data-pz="idiomas"><div class="pz-luz" aria-hidden="true"><div class="wz-lenguas"><p>Hola, ¿en qué te ayudamos?</p><p>Hello, how can we help?</p></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Web en 2 idiomas</h4></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>290 €</span><button type="button" class="pz-b" data-pon="idiomas" data-precio="290" data-es="Web en 2 idiomas" data-ro="Site în 2 limbi" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>290 €</s><b>290 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-exclusivo" data-pz="exclusivo"><div class="pz-luz" aria-hidden="true"><div class="wz-tipo"><b>Aa</b><span></span><span></span><span></span></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Diseño exclusivo</h4><p>Sin plantilla, solo para tu marca.</p></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>990 €</span><button type="button" class="pz-b" data-pon="exclusivo" data-precio="990" data-es="Diseño exclusivo" data-ro="Design exclusiv" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>990 €</s><b>990 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-cambios" data-pz="cambios"><div class="pz-luz" aria-hidden="true"><div class="wz-meses" data-sin-traducir><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>12 meses de cambios</h4><p>Textos, fotos y precios al día.</p></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>490 €</span><button type="button" class="pz-b" data-pon="cambios" data-precio="490" data-es="12 meses de cambios" data-ro="12 luni de modificări" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>490 €</s><b>490 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
+      <article class="pz pz-prioridad" data-pz="prioridad"><div class="pz-luz" aria-hidden="true"><div class="wz-chat"><p>¿Me cambias una foto?</p><p>Hecho. Ya está puesta.</p></div></div><span class="pz-noche" aria-hidden="true"></span><div class="pz-cabeza"><h4>Atención prioritaria</h4><p>Te respondo antes que a nadie.</p></div><div class="pz-pie"><span class="pz-ya" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>190 €</span><button type="button" class="pz-b" data-pon="prioridad" data-precio="190" data-es="Atención prioritaria" data-ro="Atenție prioritară" aria-pressed="false"><i aria-hidden="true"></i><span class="pz-pon" data-sin-traducir><s hidden>190 €</s><b>190 €</b></span><span class="pz-quita">Quitar</span></button></div></article>
     </div>
   </div>
-  <div class="pr-panel">
-    <div class="pr-packs" role="group" aria-label="Packs"><i class="pr-luz" aria-hidden="true"></i><button type="button" class="pr-pack pr-pack-premium" data-ejemplo="premium" data-precio="2500" data-es="Premium" data-ro="Premium" data-resumen-es="Todo, con diseño propio" data-resumen-ro="Tot, cu design propriu" data-suelto="3380" data-marca="cambios contacto exclusivo faq formulario idiomas maps prioridad resenas reservas servicios sobre whatsapp" aria-pressed="false"><span>Premium</span><b>2.500 €</b></button><button type="button" class="pr-pack pr-pack-completa" data-ejemplo="completa" data-precio="590" data-es="Completa" data-ro="Completă" data-resumen-es="5 páginas + Google" data-resumen-ro="5 pagini + Google" data-suelto="1030" data-marca="contacto faq formulario maps resenas servicios sobre whatsapp" aria-pressed="true"><em class="pr-sello">Te la recomiendo</em><span>Completa</span><b>590 €</b></button><button type="button" class="pr-pack pr-pack-basica" data-ejemplo="basica" data-precio="290" data-es="Básica" data-ro="De bază" data-resumen-es="1 página" data-resumen-ro="1 pagină" data-marca="whatsapp" aria-pressed="false"><span>Básica</span><b>290 €</b></button></div>
-    <div class="pr-precio" aria-live="polite">
-      <p class="pr-cifra"><span data-total>590 €</span><small>+ IVA</small><em data-salto aria-hidden="true"></em></p>
-      <p class="pr-ahorro"><b data-ahorro data-sin-traducir>Ahorras 440 €</b><span data-pack-detalle data-sin-traducir></span></p>
+    <div class="pr-cuenta">
+      <p class="pr-aviso" data-pista hidden><span data-sin-traducir></span><button type="button" data-completar>Añadir</button></p>
+      <div class="pr-total"><p class="pr-cifra" aria-hidden="true"><span data-total>290 €</span><small>+ IVA</small><em data-salto></em></p><p class="pr-ahorro" data-ahorro data-sin-traducir>1 página + WhatsApp</p></div>
+      <a class="hablar" href="analisis.html" data-hablar="Hola, quiero una web así." data-hablar-ro="Bună, vreau un site așa.">O pídela por WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a>
+      <a class="boton tinta" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+      <p class="wz-oculto" aria-live="polite" data-voz data-sin-traducir></p>
     </div>
-    <ul class="pr-trae" data-trae data-sin-traducir><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>5 páginas</b></span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Botón de WhatsApp</b></span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Formulario de contacto</b></span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Reseñas en tu web</b></span></li><li><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg><span><b>Ficha de Google Maps al día</b></span></li></ul>
-    <p class="pr-siempre">Siempre incluido: textos, versión para móvil y dominio a tu nombre.</p>
-    <p class="ct-pista" data-pista hidden><span></span><button type="button" data-completar></button></p>
-    <div class="pr-botones"><a class="boton naranja" href="analisis.html"><span class="texto">Pedir demo gratis</span><span class="flecha" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a><a class="hablar" href="analisis.html" data-hablar="Hola, quiero una web así." data-hablar-ro="Bună, vreau un site așa.">Pedir esta web por WhatsApp<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-    <button type="button" class="pr-medida" data-abrir="editando" aria-controls="config-editor"><span><b>Hazla a tu medida</b><small>Quita o añade páginas y extras, y mira cómo cambia</small></span><i aria-hidden="true">+</i></button>
   </div>
   <div class="pr-pagos">
     <p class="pr-pagos-t">Cuándo pagas</p>
     <ol>
       <li><b>0 €</b><span class="no-premium">Ves tu demo en 48 horas</span><span class="si-premium">Ves tu demo en 72 horas</span></li>
       <li><b>0 €</b><span>Ves la web entera y pides cambios</span></li>
-      <li><b data-total>590 €</b><span>La apruebas y sale a internet</span></li>
+      <li><b data-total>290 €</b><span>La apruebas y sale a internet</span></li>
     </ol>
-    <p class="pr-pagos-n"><span>Si no te convence, no pagas y no se publica.</span> <span data-plazos data-sin-traducir>También en 2 pagos de 295 €.</span> <span>Sin permanencia, con la web y el dominio a tu nombre.</span></p>
-  </div>
-  <div class="pr-editor" id="config-editor" role="dialog" aria-modal="true" aria-label="Hazla a tu medida">
-    <form class="config-opciones" onsubmit="return false">
-      <div class="editor-grupos" role="group" aria-label="Ir a"><button type="button" aria-pressed="true">Páginas</button><button type="button" aria-pressed="false">Extras</button><button type="button" aria-pressed="false">Premium</button></div>
-      <fieldset><legend>Tus páginas</legend><label class="op op-inicio"><input type="checkbox" name="pagina" value="inicio" data-precio="290" data-es="Inicio" data-ro="Acasă" checked disabled><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Inicio</b><small>Tu portada: lo que haces, tus trabajos y un botón para llamarte.</small></span><span class="op-precio">290 €</span></label><label class="op op-servicios"><input type="checkbox" name="pagina" value="servicios" data-precio="50" data-es="Servicios" data-ro="Servicii" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Servicios</b><small>Lo que haces, con precios orientativos.</small></span><span class="op-precio">+50 €</span></label><label class="op op-sobre"><input type="checkbox" name="pagina" value="sobre" data-precio="50" data-es="Sobre nosotros" data-ro="Despre noi" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Sobre nosotros</b><small>Quién hay detrás y por qué fiarse de ti.</small></span><span class="op-precio">+50 €</span></label><label class="op op-faq"><input type="checkbox" name="pagina" value="faq" data-precio="50" data-es="Preguntas frecuentes" data-ro="Întrebări frecvente" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Preguntas frecuentes</b><small>Las dudas de siempre, resueltas antes de que llamen.</small></span><span class="op-precio">+50 €</span></label><label class="op op-contacto"><input type="checkbox" name="pagina" value="contacto" data-precio="50" data-es="Contacto" data-ro="Contact" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Contacto</b><small>Teléfono, dirección y horario, a un toque.</small></span><span class="op-precio">+50 €</span></label></fieldset>
-      <fieldset><legend>Lo que le añades</legend><label class="op op-whatsapp"><input type="checkbox" name="pieza" value="whatsapp" data-precio="40" data-es="Botón de WhatsApp" data-ro="Buton de WhatsApp" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Botón de WhatsApp</b><small>Te escriben con un toque desde cualquier página.</small></span><span class="op-precio">+40 €</span></label><label class="op op-formulario"><input type="checkbox" name="pieza" value="formulario" data-precio="60" data-es="Formulario de contacto" data-ro="Formular de contact" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Formulario de contacto</b><small>Para quien prefiere dejarte sus datos y que le llames.</small></span><span class="op-precio">+60 €</span></label><label class="op op-resenas"><input type="checkbox" name="pieza" value="resenas" data-precio="150" data-es="Reseñas en tu web" data-ro="Recenzii pe site" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Reseñas en tu web</b><small>Un método para pedirlas y las mejores, a la vista.</small></span><span class="op-precio">+150 €</span></label><label class="op op-maps"><input type="checkbox" name="pieza" value="maps" data-precio="290" data-es="Ficha de Google Maps al día" data-ro="Profil Google Maps la zi" checked><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Ficha de Google Maps al día</b><small>Fotos, horario y servicios para quien busca cerca.</small></span><span class="op-precio">+290 €</span></label><label class="op op-reservas"><input type="checkbox" name="pieza" value="reservas" data-precio="390" data-es="Reservas online" data-ro="Rezervări online"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Reservas online</b><small>Tus clientes eligen día y hora sin llamarte.</small></span><span class="op-precio">+390 €</span></label><label class="op op-idiomas"><input type="checkbox" name="pieza" value="idiomas" data-precio="290" data-es="Web en 2 idiomas" data-ro="Site în 2 limbi"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Web en 2 idiomas</b><small>Para clientes de fuera, en su idioma.</small></span><span class="op-precio">+290 €</span></label></fieldset>
-      <fieldset><legend>Para ir a lo grande</legend><label class="op op-exclusivo"><input type="checkbox" name="pieza" value="exclusivo" data-precio="990" data-es="Diseño exclusivo" data-ro="Design exclusiv"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Diseño exclusivo</b><small>Sin plantilla: pensado solo para tu marca.</small></span><span class="op-precio">+990 €</span></label><label class="op op-cambios"><input type="checkbox" name="pieza" value="cambios" data-precio="490" data-es="12 meses de cambios" data-ro="12 luni de modificări"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>12 meses de cambios</b><small>Textos, fotos y precios al día durante un año.</small></span><span class="op-precio">+490 €</span></label><label class="op op-prioridad"><input type="checkbox" name="pieza" value="prioridad" data-precio="190" data-es="Atención prioritaria" data-ro="Atenție prioritară"><span class="op-marca" aria-hidden="true"><svg class="check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span><span class="op-texto"><b>Atención prioritaria</b><small>Te respondo antes que a nadie por WhatsApp.</small></span><span class="op-precio">+190 €</span></label></fieldset>
-    </form>
-    <div class="editor-pie"><p class="ct-pista" data-pista hidden><span></span><button type="button" data-completar></button></p><p class="pr-cifra"><span data-total>590 €</span><small>+ IVA</small><em data-salto aria-hidden="true"></em></p><b class="editor-ahorro" data-ahorro data-sin-traducir></b><button type="button" class="editor-listo" data-cerrar>Listo</button></div>
-    <button type="button" class="editor-cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l10 10M14 4 4 14"/></svg></button>
+    <p class="pr-pagos-n"><span>Si no te convence, no pagas y no se publica.</span> <span data-plazos data-sin-traducir>También en 2 pagos de 145 €.</span> <span>Siempre incluido: textos, versión para móvil y dominio a tu nombre. Sin permanencia.</span></p>
   </div>
   <script type="application/json" data-oficios>{"reformas":{"marca":"Brisa Reformas","dominio":"brisareformas.es","color":["#facc15","#1a1400","#a16207"],"logo":"<path d=\"M4 11.5 12 5l8 6.5\"/><path d=\"M5.5 15.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0\"/><path d=\"M5.5 19.5c2.2-1.6 4.3-1.6 6.5 0s4.3 1.6 6.5 0\"/>","fotos":[["img/muestras/reformas.webp?v=5be9413c",""],["img/muestras/banos.webp?v=1cb7a376",""],["img/muestras/piso.webp?v=7785f2ea",""]],"sector":"Reformas","t":{"sitio":["Reformas · Alicante","Renovări · Alicante"],"titular":["Tu casa reformada, sin sorpresas.","Casa ta renovată, fără surprize."],"sub":["Cocinas, baños y pisos completos con precio cerrado.","Bucătării, băi și apartamente complete, la preț fix."],"cta":["Pedir presupuesto","Cere ofertă"],"tserv":["Lo que hacemos","Ce facem"],"tgal":["Obras recientes","Lucrări recente"],"s0":["Cocina completa","Bucătărie completă"],"p0":["Desde 6.900 €","De la 6.900 €"],"d0":["Muebles, encimera e instalación.","Mobilier, blat și instalare."],"g0":["Cocina · San Blas","Bucătărie · San Blas"],"s1":["Baño completo","Baie completă"],"p1":["Desde 4.900 €","De la 4.900 €"],"d1":["Ducha, alicatado y mampara.","Duș, faianță și paravan."],"g1":["Baño · San Juan","Baie · San Juan"],"s2":["Piso integral","Apartament complet"],"p2":["Desde 390 €/m²","De la 390 €/m²"],"d2":["Una sola persona al frente.","O singură persoană responsabilă."],"g2":["Salón · Centro","Living · Centru"]}},"pelu":{"marca":"Estudio Raíz","dominio":"estudioraiz.es","color":["#c026d3","#fff","#86198f"],"logo":"<path d=\"M12 13V8.5\"/><path d=\"M12 9.5C12 6.4 9.8 4.5 6.5 4.5c0 3.2 2.2 5 5.5 5zM12 8c0-2.6 1.9-4.2 4.8-4.2 0 2.7-1.9 4.2-4.8 4.2z\"/><path d=\"M5 13h14M12 13v7M12 15.6l-3.4 3.4M12 15.6l3.4 3.4\"/>","fotos":[["img/muestras/pelu.webp?v=e404b0c9","12% 70%"],["img/muestras/pelu.webp?v=e404b0c9","88% 30%"],["img/muestras/pelu.webp?v=e404b0c9","55% 95%"]],"sector":"Peluquería","t":{"sitio":["Peluquería · Alicante","Coafor · Alicante"],"titular":["Tu pelo, en buenas manos.","Părul tău, pe mâini bune."],"sub":["Corte, color y peinados con cita online.","Tuns, vopsit și coafat cu programare online."],"cta":["Pedir cita","Fă o programare"],"tserv":["Servicios","Servicii"],"tgal":["Trabajos","Lucrări"],"s0":["Corte y peinado","Tuns și coafat"],"p0":["18 €","18 €"],"d0":["Lavado, corte y secado.","Spălat, tuns și uscat."],"g0":["Balayage","Balayage"],"s1":["Color","Vopsit"],"p1":["Desde 35 €","De la 35 €"],"d1":["Raíz o completo, sin amoniaco.","Rădăcină sau complet, fără amoniac."],"g1":["Corte bob","Tunsoare bob"],"s2":["Balayage","Balayage"],"p2":["Desde 65 €","De la 65 €"],"d2":["Luz natural, a tu medida.","Lumină naturală, pe măsura ta."],"g2":["Recogido","Coc"]}},"dental":{"marca":"Dental Palmeral","dominio":"dentalpalmeral.es","color":["#2563eb","#fff","#1d4ed8"],"logo":"<path d=\"M8 5.2c-2.3 0-3.6 1.7-3.6 4 0 2.4 1.2 3.7 1.8 6.1.5 2.2.8 4.2 2 4.2 1.3 0 1.5-2.3 2.1-4 .4-1 2-1 2.4 0 .6 1.7.8 4 2.1 4 1.2 0 1.5-2 2-4.2.6-2.4 1.8-3.7 1.8-6.1 0-2.3-1.3-4-3.6-4-1.7 0-2.6.9-4 .9s-2.3-.9-4-.9z\"/><path d=\"M12 6.1c.4-1.6 1.6-2.6 3.3-2.6\"/>","fotos":[["img/muestras/dental.webp?v=b7fbbcc0","12% 70%"],["img/muestras/dental.webp?v=b7fbbcc0","88% 30%"],["img/muestras/dental.webp?v=b7fbbcc0","55% 95%"]],"sector":"Clínica dental","t":{"sitio":["Clínica dental · Elche","Clinică dentară · Elche"],"titular":["Sonríe sin miedo al dentista.","Zâmbește fără frică de dentist."],"sub":["Primera visita y presupuesto sin compromiso.","Prima vizită și ofertă fără obligații."],"cta":["Pedir cita","Fă o programare"],"tserv":["Tratamientos","Tratamente"],"tgal":["La clínica","Clinica"],"s0":["Limpieza dental","Detartraj"],"p0":["45 €","45 €"],"d0":["Con revisión incluida.","Cu control inclus."],"g0":["Recepción","Recepție"],"s1":["Ortodoncia invisible","Ortodonție invizibilă"],"p1":["Desde 2.900 €","De la 2.900 €"],"d1":["Sin hierros a la vista.","Fără sârmă la vedere."],"g1":["Gabinete","Cabinet"],"s2":["Implante","Implant"],"p2":["Desde 890 €","De la 890 €"],"d2":["Estudio y revisiones incluidos.","Studiu și controale incluse."],"g2":["Revisión","Revizie"]}},"fisio":{"marca":"Fisio Mar","dominio":"fisiomar.es","color":["#22c55e","#052e16","#15803d"],"logo":"<circle cx=\"12\" cy=\"5.2\" r=\"1.7\"/><path d=\"M5.5 8.6 12 10l6.5-1.4M12 10v4.2l-3 3M12 14.2l3 3\"/><path d=\"M4.5 20.2c2.5-1.4 5-1.4 7.5 0s5 1.4 7.5 0\"/>","fotos":[["img/muestras/fisio.webp?v=be4d950f","12% 70%"],["img/muestras/fisio.webp?v=be4d950f","88% 30%"],["img/muestras/fisio.webp?v=be4d950f","55% 95%"]],"sector":"Fisioterapia","t":{"sitio":["Fisioterapia · San Juan","Fizioterapie · San Juan"],"titular":["Menos dolor, más vida.","Mai puțină durere, mai multă viață."],"sub":["Valoración el primer día y un plan claro desde la primera sesión.","Evaluare din prima zi și un plan clar de la prima ședință."],"cta":["Reservar","Rezervă"],"tserv":["Sesiones","Ședințe"],"tgal":["El centro","Centrul"],"s0":["Valoración inicial","Evaluare inițială"],"p0":["35 €","35 €"],"d0":["Qué te pasa y qué plan seguir.","Ce ai și ce plan urmăm."],"g0":["Sala de ejercicio","Sală de exerciții"],"s1":["Sesión de fisio","Ședință de fizioterapie"],"p1":["45 €","45 €"],"d1":["45 minutos, solo contigo.","45 de minute, doar cu tine."],"g1":["Camillas","Paturi de tratament"],"s2":["Bono 5 sesiones","Abonament 5 ședințe"],"p2":["200 €","200 €"],"d2":["Para usar en tres meses.","De folosit în trei luni."],"g2":["Pilates","Pilates"]}},"taller":{"marca":"Taller Ruta","dominio":"tallerruta.es","color":["#dc2626","#fff","#b91c1c"],"logo":"<path d=\"M9.6 4 5 20M14.4 4 19 20\"/><path d=\"M12 5v2.2M12 10v2.6M12 15.6v3.6\"/><path d=\"M3.5 4h17\"/>","fotos":[["img/muestras/taller.webp?v=c90a64fc","12% 70%"],["img/muestras/taller.webp?v=c90a64fc","88% 30%"],["img/muestras/taller.webp?v=c90a64fc","55% 95%"]],"sector":"Taller mecánico","t":{"sitio":["Taller · Mutxamel","Service auto · Mutxamel"],"titular":["Tu coche listo, sin esperas.","Mașina ta gata, fără așteptare."],"sub":["Revisión, pre-ITV y neumáticos con cita.","Revizie, pre-ITV și anvelope, cu programare."],"cta":["Pedir cita","Fă o programare"],"tserv":["Servicios","Servicii"],"tgal":["El taller","Service-ul"],"s0":["Revisión completa","Revizie completă"],"p0":["Desde 89 €","De la 89 €"],"d0":["Aceite, filtros y 30 puntos.","Ulei, filtre și 30 de puncte."],"g0":["Diagnosis","Diagnoză"],"s1":["Pre-ITV","Pre-ITP"],"p1":["Desde 45 €","De la 45 €"],"d1":["Repasamos todo antes de la ITV.","Verificăm totul înainte de ITP."],"g1":["Neumáticos","Anvelope"],"s2":["Neumáticos","Anvelope"],"p2":["Desde 60 €","De la 60 €"],"d2":["Montaje y equilibrado.","Montaj și echilibrare."],"g2":["Frenos","Frâne"]}},"piso":{"marca":"Altura Inmobiliaria","dominio":"alturainmobiliaria.es","color":["#7c3aed","#fff","#6d28d9"],"logo":"<path d=\"M4.5 20V13h4v7M10 20V8.5h4V20M15.5 20V4h4v16M3 20h18\"/>","fotos":[["img/muestras/piso.webp?v=7785f2ea","12% 70%"],["img/muestras/piso.webp?v=7785f2ea","88% 30%"],["img/muestras/piso.webp?v=7785f2ea","55% 95%"]],"sector":"Inmobiliaria","t":{"sitio":["Inmobiliaria · Benidorm","Imobiliare · Benidorm"],"titular":["Vende tu piso al precio justo.","Vinde-ți apartamentul la prețul corect."],"sub":["Pisos en venta en Benidorm y valoración gratis del tuyo.","Apartamente de vânzare în Benidorm și evaluare gratuită a apartamentului tău."],"cta":["Valorar mi piso","Evaluează-mi apartamentul"],"tserv":["Pisos destacados","Apartamente recomandate"],"tgal":["Por barrios","Pe cartiere"],"s0":["Ático · Levante","Penthouse · Levante"],"p0":["289.000 €","289.000 €"],"d0":["Tres habitaciones y terraza.","Trei camere și terasă."],"g0":["Levante","Levante"],"s1":["2 hab. · Rincón","2 cam. · Rincón"],"p1":["214.000 €","214.000 €"],"d1":["A cinco minutos de la playa.","La cinci minute de plajă."],"g1":["Poniente","Poniente"],"s2":["Estudio · Centro","Garsonieră · Centru"],"p2":["139.000 €","139.000 €"],"d2":["Reformado, para entrar a vivir.","Renovat, gata de locuit."],"g2":["Casco antiguo","Centrul vechi"]}}}</script>
 </div>
@@ -2440,7 +2371,7 @@ html.precarga .precarga-capa{
   <p class="pie-base">© 2026 Lumio Estudio. Webs y marketing para negocios locales y autónomos.</p>
 </footer>
 <script>window.CONTACTO = { whatsapp: '34644884194', registro: '', email: 'nomaressentials@gmail.com' };</script>
-<script src="js/idioma.js?v=99b9d6c1" data-ro="js/ro.json?v=6cc4f45f" defer></script>
-<script src="js/main.js?v=7a844a31" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script src="js/idioma.js?v=99b9d6c1" data-ro="js/ro.json?v=a1f7e2b8" defer></script>
+<script src="js/main.js?v=1fa3dad2" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
