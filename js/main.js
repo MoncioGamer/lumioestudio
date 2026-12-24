@@ -236,9 +236,9 @@
     });
   }
 
-  // Precios: el visitante está dentro de una web a oscuras y enciende lo que quiere. Cada pieza tiene su botón;
-  // al añadirla se enciende, una luz va hasta la cuenta y el total sube. Se cobra siempre lo más barato
-  // (sueltas, o un pack más lo que se salga de él), así que cada botón dice lo que subiría de verdad la cuenta.
+  // Precios: una web de muestra por renglones. Al añadir uno se despliega dentro de la web y el total sube.
+  // Se cobra siempre lo más barato (sueltas, o un pack más lo que se salga de él), así que cada renglón dice
+  // lo que subiría de verdad la cuenta.
   const config = $('.config');
   if (config) {
     const esRo = () => document.documentElement.lang === 'ro';
@@ -248,7 +248,7 @@
     const piezas = Object.fromEntries(botones.map(b => [b.dataset.pon, { b, caja: b.closest('.pz'), precio: +b.dataset.precio }]));
     const packs = $$('[data-ejemplo]', config).map(b => ({ b, clave: b.dataset.ejemplo, precio: +b.dataset.precio, marca: b.dataset.marca.split(' ') }));
     const nombre = b => b.dataset[esRo() ? 'ro' : 'es'];
-    const cifras = $$('[data-total]', config), salto = $('[data-salto]', config), ahorro = $('[data-ahorro]', config);
+    const cifras = $$('[data-total]', config), ahorro = $('[data-ahorro]', config);
     const aviso = $('[data-pista]', config), voz = $('[data-voz]', config), plazos = $('[data-plazos]', config);
     const cuenta = $('.pr-cuenta', config), demo = $('.boton', cuenta);
 
@@ -301,8 +301,6 @@
       }
       packs.forEach(p => p.b.setAttribute('aria-pressed', p === exacto));
       config.dataset.packVer = exacto?.clave || 'medida';
-      config.dataset.calle = suma >= 590 ? 'toda' : 'local';   // cuanto más lleva la web, más luces en la calle
-      config.style.setProperty('--brillo', (puestas.size / botones.length).toFixed(2));
 
       const menos = sin - suma >= 100 ? sin - suma : 0;
       ahorro.hidden = !menos;
@@ -322,12 +320,7 @@
 
       if (total !== null && suma !== total) {
         voz.textContent = `Total: ${miles(suma)}`;
-        if (!quieto) {
-          salto.textContent = (suma > total ? '+' : '−') + miles(Math.abs(suma - total));
-          salto.classList.remove('va'); void salto.offsetWidth; salto.classList.add('va');
-        }
       }
-      config.classList.toggle('largo', suma > 999);
       contar(total, suma, ms);
       total = suma;
 
@@ -341,23 +334,13 @@
       } catch {}
     };
 
-    // La luz que va del botón a la cuenta
-    const volar = b => {
-      if (quieto || !b.animate) return;
-      const a = $('i', b).getBoundingClientRect(), z = $('.pr-cifra', cuenta).getBoundingClientRect();
-      const luz = document.createElement('i');
-      luz.className = 'pr-vuela'; luz.setAttribute('aria-hidden', 'true');
-      luz.style.left = `${a.left + a.width / 2}px`; luz.style.top = `${a.top + a.height / 2}px`;
-      document.body.append(luz);
-      const x = z.left + z.width / 2 - a.left - a.width / 2, y = z.top + z.height / 2 - a.top - a.height / 2;
-      luz.animate([
-        { transform: 'translate(0,0) scale(1)' },
-        { transform: `translate(${x * .35}px,${Math.min(0, y) - 46 + Math.max(0, y) * .2}px) scale(1.25)`, offset: .4 },
-        { transform: `translate(${x}px,${y}px) scale(.5)` },
-      ], { duration: 560, easing: 'cubic-bezier(.45,.05,.6,1)' }).finished.then(() => {
-        luz.remove();
-        cuenta.classList.remove('late'); void cuenta.offsetWidth; cuenta.classList.add('late');
-      }, () => luz.remove());
+    // Lo que se acaba de desplegar tiene que verse entero por encima de la cuenta
+    const asomar = caja => {
+      const dentro = $('.pz-dentro', caja);
+      if (!dentro) return;
+      const r = caja.getBoundingClientRect(), cabeza = $('h4', caja).offsetHeight;
+      const falta = r.top + cabeza + dentro.scrollHeight - (innerHeight - cuenta.offsetHeight - 32);
+      if (falta > 0) scrollBy({ top: Math.min(falta, r.top - 96), behavior: quieto ? 'instant' : 'smooth' });
     };
 
     // Primer uso de los precios en esta visita (para el panel; no se guarda nada en el aparato)
@@ -370,45 +353,38 @@
     };
     const cambiar = (c, e) => {
       usar(e);
-      const on = !puestas.has(c), { b, caja } = piezas[c];
-      if (on) { volar(b); puestas.add(c); } else puestas.delete(c);
+      const on = !puestas.has(c), { caja } = piezas[c];
+      if (on) puestas.add(c); else puestas.delete(c);
       caja.style.removeProperty('--d');
       pintar(on ? 700 : 400);
+      if (on) asomar(caja);
     };
     botones.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); cambiar(b.dataset.pon, e); }));
-    // A oscuras se puede tocar toda la pieza; encendida, solo su botón
-    Object.entries(piezas).forEach(([c, { caja }]) => caja.addEventListener('click', e => { if (!puestas.has(c)) cambiar(c, e); }));
 
-    // Un pack enciende lo suyo, pieza a pieza
+    // Un pack añade lo suyo, renglón a renglón
     const ponerPack = (p, e) => {
       usar(e);
       const cambian = botones.map(b => b.dataset.pon).filter(c => puestas.has(c) !== p.marca.includes(c));
-      cambian.forEach((c, i) => piezas[c].caja.style.setProperty('--d', `${i * 80}ms`));
+      cambian.forEach((c, i) => piezas[c].caja.style.setProperty('--d', `${i * 60}ms`));
       puestas = new Set(p.marca);
-      pintar(500 + cambian.length * 80);
+      pintar(500 + cambian.length * 60);
     };
     packs.forEach(p => p.b.addEventListener('click', e => ponerPack(p, e)));
     $('[data-completar]', config).addEventListener('click', e => {
       const p = packs.find(x => x.clave === e.currentTarget.dataset.completar);
       const faltan = p.marca.filter(c => !puestas.has(c));
       usar(e);
-      faltan.forEach((c, i) => { piezas[c].caja.style.setProperty('--d', `${i * 80}ms`); puestas.add(c); });
+      faltan.forEach((c, i) => { piezas[c].caja.style.setProperty('--d', `${i * 60}ms`); puestas.add(c); });
       pintar();
     });
 
-    // Las lámparas parpadean y se encienden la primera vez que se ven
-    const pared = $('.wz-piezas', config);
-    if (!quieto && 'IntersectionObserver' in window) {
-      $$('.pz', pared).forEach((p, i) => p.style.setProperty('--n', i));
-      pared.classList.add('espera');
-      const ojo = new IntersectionObserver(([e]) => {
-        if (!e.isIntersecting) return;
-        ojo.disconnect();
-        pared.classList.replace('espera', 'llega');
-        setTimeout(() => pared.classList.remove('llega'), 1800);
-      }, { rootMargin: '0px 0px -22% 0px' });
-      ojo.observe(pared);
-    }
+    // Las fotos de dentro se cargan al acercarse: al desplegar un renglón ya están
+    const hoja = $('.wz', config);
+    const cargar = () => $$('img', hoja).forEach(i => { i.loading = 'eager'; });
+    if ('IntersectionObserver' in window) {
+      const ojo = new IntersectionObserver(([e]) => { if (e.isIntersecting) { ojo.disconnect(); cargar(); } }, { rootMargin: '700px' });
+      ojo.observe(hoja);
+    } else cargar();
 
     // La web de muestra se viste con el nombre y el oficio del visitante
     const oficios = JSON.parse($('[data-oficios]', config).textContent);
@@ -425,7 +401,7 @@
     const vestir = () => {
       const d = oficios[oficio], i = esRo() ? 1 : 0;
       $$('[data-of]', config).forEach(e => { e.textContent = d.t[e.dataset.of][i]; });
-      $$('[data-foto]', config).forEach(e => { const src = d.fotos[e.dataset.foto][0]; if (e.getAttribute('src') !== src) e.src = src; });
+      $$('[data-foto]', config).forEach(e => { const [src, encuadre] = d.fotos[e.dataset.foto]; if (e.getAttribute('src') !== src) e.src = src; e.style.objectPosition = e.closest('.wz-foto') ? '' : encuadre; });
       $$('.p-marca', config).forEach(m => { m.dataset.logo = oficio; $('svg', m).innerHTML = d.logo; });
       elegirOficio.value = oficio;
       if (oficioDicho) demo.href = `analisis.html?sector=${encodeURIComponent(d.sector)}`;
